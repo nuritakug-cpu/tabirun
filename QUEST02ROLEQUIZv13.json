@@ -1,0 +1,466 @@
+{
+  "version": "1.3",
+  "status": "implementation_proposal",
+  "module": "atsuta_start_assignment",
+  "title": "出陣の儀 ― 歴史五問と五つの問い",
+  "intro": "まず尾張の歴史に挑み、続いて五つの問いに心のままに答えよ。そなたの旅の役目が定まる。",
+  "disclaimer": "旅ランの演出用の役職判定。性格・能力の診断ではなく、走力や安全管理の責任、得点を評価しない。",
+  "id_policy": "以下のroleKeyはこの設計内の仮キー。既存roleId・武将IDは維持し、名称で照合して接続する。",
+  "roles": [
+    {
+      "roleKey": "senpo",
+      "name": "先鋒",
+      "reading": "せんぽう",
+      "theme": "新しい体験に踏み出す力",
+      "resultMessage": "そなたの一歩が、仲間の旅を切り開く。新たな景色を楽しみ、挑戦の喜びを分かち合ってほしい。"
+    },
+    {
+      "roleKey": "yugeki",
+      "name": "遊撃",
+      "reading": "ゆうげき",
+      "theme": "発見と柔軟な発想",
+      "resultMessage": "そなたのひらめきが、旅に新たな彩りを添える。思いがけない発見を楽しんでほしい。"
+    },
+    {
+      "roleKey": "gunshi",
+      "name": "軍師",
+      "reading": "ぐんし",
+      "theme": "考える力と判断",
+      "resultMessage": "そなたの知恵が、物語の奥にある意味を照らす。さまざまな視点から旅を楽しんでほしい。"
+    },
+    {
+      "roleKey": "tsukaiban",
+      "name": "使番",
+      "reading": "つかいばん",
+      "theme": "伝える力とつながり",
+      "resultMessage": "そなたの言葉が、仲間と歴史を結びつける。心に残った物語を分かち合ってほしい。"
+    },
+    {
+      "roleKey": "shingari",
+      "name": "殿",
+      "reading": "しんがり",
+      "theme": "気配りと支え合い",
+      "resultMessage": "そなたの気配りが、仲間と過ごす時間を豊かにする。共に旅を楽しむ心を大切にしてほしい。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "AT-RQ01",
+      "title": "旅の始まり",
+      "prompt": "熱田神宮に集結した。これから始まる旅で、最も心が躍るのは？",
+      "options": [
+        {
+          "id": "A",
+          "text": "まだ走ったことのない道を進むこと",
+          "score": {
+            "senpo": 1
+          }
+        },
+        {
+          "id": "B",
+          "text": "城や武将の歴史がつながること",
+          "score": {
+            "gunshi": 1
+          }
+        },
+        {
+          "id": "C",
+          "text": "仲間と一緒に一日を過ごすこと",
+          "score": {
+            "shingari": 1
+          }
+        },
+        {
+          "id": "D",
+          "text": "予定外の面白い発見に出会うこと",
+          "score": {
+            "yugeki": 1
+          }
+        },
+        {
+          "id": "E",
+          "text": "旅で知った話を仲間と共有すること",
+          "score": {
+            "tsukaiban": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-RQ02",
+      "title": "一枚の古地図",
+      "prompt": "古地図と今の地図を見比べることになった。最初に注目するのは？",
+      "options": [
+        {
+          "id": "A",
+          "text": "仲間にも教えたくなる地名や話",
+          "score": {
+            "tsukaiban": 1
+          }
+        },
+        {
+          "id": "B",
+          "text": "今と昔で変わった意外なところ",
+          "score": {
+            "yugeki": 1
+          }
+        },
+        {
+          "id": "C",
+          "text": "城や街道がその場所にある理由",
+          "score": {
+            "gunshi": 1
+          }
+        },
+        {
+          "id": "D",
+          "text": "これから自分の足で通る道",
+          "score": {
+            "senpo": 1
+          }
+        },
+        {
+          "id": "E",
+          "text": "昔も今も人々が集まる場所",
+          "score": {
+            "shingari": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-RQ03",
+      "title": "殿からの書状",
+      "prompt": "休憩中に、ある武将から謎めいた書状が届いた。どんな楽しみ方をしたい？",
+      "options": [
+        {
+          "id": "A",
+          "text": "手掛かりを整理して意味を読み解く",
+          "score": {
+            "gunshi": 1
+          }
+        },
+        {
+          "id": "B",
+          "text": "仲間と一緒に考える時間を楽しむ",
+          "score": {
+            "shingari": 1
+          }
+        },
+        {
+          "id": "C",
+          "text": "まず自分の直感で答えに挑戦する",
+          "score": {
+            "senpo": 1
+          }
+        },
+        {
+          "id": "D",
+          "text": "解いた人の考えを聞いて共有する",
+          "score": {
+            "tsukaiban": 1
+          }
+        },
+        {
+          "id": "E",
+          "text": "別の読み方や意外な解釈を探す",
+          "score": {
+            "yugeki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-RQ04",
+      "title": "仲間とのひととき",
+      "prompt": "予定どおりの休憩で、少し自由な時間ができた。何をして過ごしたい？",
+      "options": [
+        {
+          "id": "A",
+          "text": "近くの仲間とのんびり会話する",
+          "score": {
+            "shingari": 1
+          }
+        },
+        {
+          "id": "B",
+          "text": "ここまでに知った面白い話を交換する",
+          "score": {
+            "tsukaiban": 1
+          }
+        },
+        {
+          "id": "C",
+          "text": "目に入った景色の面白いところを眺める",
+          "score": {
+            "yugeki": 1
+          }
+        },
+        {
+          "id": "D",
+          "text": "ここまでの歴史を振り返って整理する",
+          "score": {
+            "gunshi": 1
+          }
+        },
+        {
+          "id": "E",
+          "text": "次の区間で楽しみにしていることを考える",
+          "score": {
+            "senpo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-RQ05",
+      "title": "旅の証",
+      "prompt": "旅の終わりに一つだけ心に残せるなら、どんな記憶を選ぶ？",
+      "options": [
+        {
+          "id": "A",
+          "text": "予想もしなかった景色や出来事",
+          "score": {
+            "yugeki": 1
+          }
+        },
+        {
+          "id": "B",
+          "text": "自分が新しいことに挑戦した瞬間",
+          "score": {
+            "senpo": 1
+          }
+        },
+        {
+          "id": "C",
+          "text": "仲間と交わした忘れられない言葉",
+          "score": {
+            "tsukaiban": 1
+          }
+        },
+        {
+          "id": "D",
+          "text": "仲間と過ごした温かな時間",
+          "score": {
+            "shingari": 1
+          }
+        },
+        {
+          "id": "E",
+          "text": "離れた歴史の話が一つにつながった瞬間",
+          "score": {
+            "gunshi": 1
+          }
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "correctAnswers": null,
+    "pointsPerAnswer": 1,
+    "showScores": false,
+    "showRoleMappingDuringQuiz": false,
+    "skipAllowed": true,
+    "historyThreshold": {
+      "minCorrect": 4,
+      "total": 5,
+      "minPercent": 80,
+      "status": "確定（2026-12-08）",
+      "eligibleRoleKey": "gunshi"
+    },
+    "priority": "軍師は「歴史4問以上正解」かつ「パーソナライズで軍師型の点が一番多い（同点含む・0点は除く）」人だけ。",
+    "ranking": "軍師以外4役職は総得点の降順。同点はその役職への最後の投票（Q5→Q1）、それでも同点ならくじ。",
+    "skipFallback": "歴史もパーソナライズも全部飛ばした人は、空いている武将と役職からくじ（軍師は除く）。",
+    "duplicatePolicy": "同じ武将の配下では未使用の役職を優先。使える役職が尽きたとき（41人以上）だけ重複可。資格のない人に軍師は付けない。別の武将の間では重複可。確定済みの参加者は変えない。",
+    "procedure": [
+      "歴史5問の正解数を数える。",
+      "パーソナライズ5問から型ごとの点を出す。",
+      "軍：人数が少ないほうの軍。同数なら答えに合う武将がいるほうの軍。それも同じならくじ。",
+      "武将：その軍で配下が一番少ない武将のうち、合う型2つの点の合計が一番高い武将。同点はくじ。家康・秀吉はその軍の5人目から。",
+      "役職：その武将の配下で未使用の役職のうち、点の順で一番上。軍師は資格がある人だけ先頭に入る。",
+      "確定と保存は一度だけ。再読込・再回答で引き直さない。"
+    ]
+  },
+  "integration": {
+    "trigger": "熱田の開始操作、途中参加者は最初の参加操作時に任意表示",
+    "armyCommander": "軍・武将も答えで決める（2026-12-08 企画者決定）。武将と合う型の対応はQUEST02ASSIGNv3.jsとQUEST02MASTERv24.md 11-5。",
+    "persistence": "participantId単位に歴史回答、正答数、嗜好回答、軍師資格、役職、判定版を保存。正答数は本人と運営の必要範囲のみ。確定済みなら復元。",
+    "missionLookup": "既存CP×武将ID×役職IDに接続。開始時の歴史試問と嗜好判定は、CPの通常歴史クイズ、密命、フォト当番抽選と区別。",
+    "progressGate": false,
+    "endMovie": "既存の氏名・所属・役職表示へ連携。映像の新規カットやBGM変更は不要。",
+    "unchanged": [
+      "所属武将10名と既存ID",
+      "参加者役職5種類と既存ID",
+      "各CP到着時に両軍から1人ずつのフォト当番抽選",
+      "クイズ・密命・撮影の自由参加",
+      "既存エンディング",
+      "熱田密命50案v1.2"
+    ],
+    "scope": "本ファイルは役職判定機能のみの追加資料。QUEST02FINALDATAv1.jsonの全体置換用ではない。既存ID・DB構造と照合して取り込む。"
+  },
+  "documentPurpose": "v1.2を元に、2026-12-08の企画者決定（答えで配下〔軍・武将〕と役職の両方を決める）を反映。問題文・選択肢・配点はv1.2と同じ。判定の実装はQUEST02ASSIGNv3.js。",
+  "ui": {
+    "screen": "1画面1問",
+    "progress": "歴史 1/5〜5/5 → 五つの問い 1/5〜5/5",
+    "singleChoice": true,
+    "backAllowed": true,
+    "skipAllowed": true,
+    "estimatedSeconds": null,
+    "resultTiming": "両ブロックを回答またはスキップした時点で、軍・武将・役職を確定して表示。決まりや正答数は画面に出さない。",
+    "displayNote": "役職は旅の楽しみ方を表すゲーム内の配役です。走力・能力の優劣や責任を示すものではありません。"
+  },
+  "limitations": "旧歴史5問の全原文および軍師の正答率閾値は未確認。既存3問保持、追加2問と80%は今回の提案。パーソナライズ5問はv1.1のまま。Claude側実ファイル未変更。",
+  "historyQuiz": {
+    "title": "出陣試問 ― 歴史五問",
+    "questionCount": 5,
+    "singleChoice": true,
+    "showExplanation": "after_all_answers_locked",
+    "skipAllowed": true,
+    "scoreDenominator": 5,
+    "questions": [
+      {
+        "id": "AT-HQ01",
+        "prompt": "信長が戦勝御礼として熱田神宮に奉納したと伝わるものは？",
+        "options": [
+          {
+            "id": "A",
+            "text": "石鳥居"
+          },
+          {
+            "id": "B",
+            "text": "信長塀"
+          },
+          {
+            "id": "C",
+            "text": "神楽殿"
+          },
+          {
+            "id": "D",
+            "text": "宝物館"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "熱田神宮の公式案内では、信長が桶狭間での勝利への御礼として奉納した築地塀とされる。",
+        "sourceUrl": "https://www.atsutajingu.or.jp/jingu/about/keidai/keidai15.html",
+        "provenance": "旧AT-Q01の内容を保持。第2問の答えを問題文から除いた。"
+      },
+      {
+        "id": "AT-HQ02",
+        "prompt": "信長が熱田神宮で戦勝祈願したと伝わる戦いは？",
+        "options": [
+          {
+            "id": "A",
+            "text": "長篠の戦い"
+          },
+          {
+            "id": "B",
+            "text": "姉川の戦い"
+          },
+          {
+            "id": "C",
+            "text": "桶狭間の戦い"
+          },
+          {
+            "id": "D",
+            "text": "稲生の戦い"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "熱田神宮の公式案内によれば、1560年の桶狭間出陣の際に必勝祈願したとされる。",
+        "sourceUrl": "https://www.atsutajingu.or.jp/jingu/about/keidai/keidai15.html",
+        "provenance": "旧AT-Q02"
+      },
+      {
+        "id": "AT-HQ03",
+        "prompt": "熱田神宮に祀られる三種の神器の一つは？",
+        "options": [
+          {
+            "id": "A",
+            "text": "草薙神剣"
+          },
+          {
+            "id": "B",
+            "text": "八咫鏡"
+          },
+          {
+            "id": "C",
+            "text": "八尺瓊勾玉"
+          },
+          {
+            "id": "D",
+            "text": "天沼矛"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "草薙神剣を御神体とする熱田大神が主祭神。",
+        "sourceUrl": "https://www.atsutajingu.or.jp/jingu/about/enshrined.html",
+        "provenance": "旧AT-Q03"
+      },
+      {
+        "id": "AT-HQ04",
+        "prompt": "清須会議で織田家の後継者となった三法師は、信長の何に当たる？",
+        "options": [
+          {
+            "id": "A",
+            "text": "弟"
+          },
+          {
+            "id": "B",
+            "text": "甥"
+          },
+          {
+            "id": "C",
+            "text": "息子"
+          },
+          {
+            "id": "D",
+            "text": "孫"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "三法師は信長の嫡男・信忠の子で、後の織田秀信。",
+        "sourceUrl": "https://kotobank.jp/word/%E6%B8%85%E9%A0%88%E4%BC%9A%E8%AD%B0-1159706",
+        "provenance": "既存候補Q08を開始用に採用する新規案"
+      },
+      {
+        "id": "AT-HQ05",
+        "prompt": "小牧山城を最初に築いた武将は？",
+        "options": [
+          {
+            "id": "A",
+            "text": "徳川家康"
+          },
+          {
+            "id": "B",
+            "text": "織田信長"
+          },
+          {
+            "id": "C",
+            "text": "羽柴秀吉"
+          },
+          {
+            "id": "D",
+            "text": "織田信雄"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "1563年に信長が小牧山に築城。1584年には家康方が城跡を改修した。",
+        "sourceUrl": "https://www.city.komaki.aichi.jp/admin/soshiki/kyoiku/komakiyama01/1/1/1/1/rekishi/5408.html",
+        "provenance": "既存候補Q10を開始用に採用する新規案"
+      }
+    ],
+    "deduplication": "既存CPクイズと同一内容は二重出題・二重戦功加算しない。既存問題IDへの対応をClaude側で照合する。",
+    "scoreVisibility": "本人のみ。軍師の資格・他者の点数や順位を公開しない。",
+    "gamePoints": false,
+    "notes": "各問1点。初回確定回答のみ採点。未回答0点。全5問を分母とし、スキップによる分母縮小はしない。ヒント・答え合わせは全問確定後。"
+  },
+  "flow": [
+    "熱田集合・開始",
+    "歴史クイズ5問（自由参加）",
+    "パーソナライズ質問5問（自由参加）",
+    "答えから軍・武将・役職を確定（QUEST02ASSIGNv3）",
+    "結果表示",
+    "既存の当日進行へ"
+  ],
+  "validationNote": "v1.2の検証は旧方式（武将はくじ）のもの。v3方式の検証結果はQUEST02MASTERv24.md 11-5を参照。"
+}
