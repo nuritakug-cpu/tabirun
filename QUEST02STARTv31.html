@@ -1,0 +1,1801 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>旅ランクエスト 戦国尾張 出陣の儀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;800&family=Noto+Sans+JP:wght@400;700&family=Yuji+Syuku&display=swap">
+<!--
+  QUEST02STARTv21.html  旅ランクエスト 戦国尾張：タイトル → オープニング → 出陣の儀（歴史五問・五つの問い）→ 結果
+  2026-12-08 作成。v2：曲を QUEST02OPBGMv1.mp3 に変更。v3：オープニングを「開戦の刻」（約25秒・QUEST02_OPENING_DESIGN_v1_0）に作り直し。v4：羽柴軍の旗の画像を追加。v5：武将の影を「闇から五人が一斉に浮かび上がる」見せ方に変更。曲が読めないときも止まらないように。v6：どのスマホでもボタンまで画面に収まるよう、高さに合わせて余白と大きさを調整。v7：配下決定の演出（武将の影が入れ替わり、曲を小節の切れ目でスパッと止めて「決定」）。結果に仕える武将の影を表示。v8：オープニングを曲の小節に合わせ、「出陣の儀」が出る瞬間に曲を止めてタップ待ちに。配下決定を「十人の武将が並ぶ中を光が走り、止まった武将が軍旗を背に大きく現れる」演出に強化。v9：テロップを画像に合わせて直し「。」を削除。「出陣の儀」では効果音を鳴らさず無音にする。タイトル画面では曲を鳴らさない。v10：効果音をすべてやめる。曲が自然に途切れる所（第12小節2拍目）まで流し、消えると同時に暗転して「出陣の儀」。v11：オープニングを曲の区切り（第13小節から始まる8小節のまとまりの終わり＝第21小節の頭）まで流して暗転。場面を曲の変わり目に合わせて配置し直す。配下決定は効果音ありに戻す。v12：曲を切り出した専用の音声（QUEST02OPENINGv1.m4a・QUEST02DECIDEv1.m4a）に替え、止まる位置と効果音のずれ・二重鳴りをなくす。場面の切り替えを拍の頭でパッと替える形に。v15：v12の場面配置のまま、第21小節のシンバルが鳴る直前（フィルが終わって次に入る瞬間）で切る QUEST02OPENINGv4.m4a に変更（v13・v14は長すぎるため不採用）。v16：テロップだけの場面に曲の拍に合わせた光。配下決定は「そなたが仕えるは……」から静かに始める（QUEST02DECIDEv2.m4a：先頭2秒は無音）。決定の音声は別の再生口で鳴らし、結果の画面で曲が戻るように。v17：配下決定の音声を、iPhoneでも確実に鳴るよう「はじめる」を押した時点で先に読み込み、Web Audioで鳴らす（消音スイッチの影響も受けにくくする）。v18：当日の流れを追加（ログイン → 第一待機〔時刻＋GPSで到着〕→ 出陣・先遣・参戦の儀 → 配下決定〔全員の名簿で確定〕→ 第二待機 → 企画者の合図で両軍発表 → いざ出陣／途中参加は参戦）。Firebase の tabirunDay・tabirunDayPrivate を使う（Rules v15）。URLの末尾に #mock を付けると、Firebaseを使わずこの端末だけで試せる。v19：企画者の「リハーサルを始める」を追加（受付をすぐ開き、場所の確認をなくし、見本の武将8人を名簿に入れる）。v20：読み込み中の表示。Firebaseのルールが未適用・通信できないときに、画面に理由を出す。記録できなかったときの理由を画面に出す。v21：到着・着到・配下は、まずこの端末に記録してすぐ先へ進む（通信やルールの問題で止まらない）。送れなかった記録は裏で送り直す。手動の到着は受付時刻の前でも記録できる。tabirun の一番上に置く。v22・v23：到着を旅ラン第一回と同じ方式に（GPSが基本、手動は補助）。v24：両軍発表のあと、フォト担当（各軍1名）を全員の画面で同時に自動抽選 → 一人ずつ密書（熱田50題、QUEST02MISSIONv1.js＋QUEST02MISSIONATv1.json）→ 出陣の支度（フォトミッション・信長塀・写真の送信）。Rules v16。v25：両軍発表を「戦国映画の一場面」に作り直し（第一幕 静寂と鼓動 → 第二幕 連合軍の名乗り → 第三幕 羽柴軍の名乗り → 第四幕 太鼓の一打とともに両軍対峙「布陣完了」の朱印 → 陣立てを保持 → 全員同時にフォト担当の抽選）。音は QUEST02ARMYv2.m4a。朱印を朱肉の質感と押印音に（QUEST02MISSIONv2.js の QMISSION.seal を配下決定・密命の完了でも使う）。二度目からは演出を飛ばせる。v26：両軍発表に専用の背景5枚（QUEST02AMBGMAKU・RENGO・HASHIBA・FACE・JINv1.jpg）。陣立ての名前を横書きの一覧にして読みやすく（名前が下の文字に重ならない）。両軍発表・抽選で止めた曲は、書状の画面で頭から（静かな出だしから）入り直す。v27：朱印を濃く、くっきりさせる（QUEST02MISSIONv3.js）。v28：全員共通の「勝利の証」を写真からクイズに（QUEST02MISSIONATv2.json）。企画者の画面にフォトミッションの撮影状況（担当・撮影済みか・写真）を表示し、撮り残しがあると「運営」ボタンに数を出す。v29：QUEST02MISSIONv3.js が読めないときも、配下決定・両軍発表・出陣の支度が止まらないようにする（朱印は簡易表示に）。v30：両軍発表の最後、曲の終わりの一打で「いざ出陣」の書（QUEST02IZAv1.jpg）を全画面に出し、そこから全員同時にフォト担当の抽選へ。v31：旅ラン本体の第一区間（熱田神宮 → 名古屋城）。行軍の画面（次の目的地・距離・地図・道中の史跡）、東別院・日置神社の通過でクイズ、名古屋城の着陣（GPSが基本・手動は補助）、名古屋城のフォト担当（熱田の担当を除いて全員同じ結果）、問い3つと指令「二つの恩」。データは QUEST02ROUTEv1.json。Rules v17（チェックポイントの到着記録・フォト担当の引き直し）。
+  使うファイル（すべて tabirun の一番上）：
+    QUEST02ASSIGNv3.js / QUEST02ROLEQUIZv13.json / QUEST02TITLEv1.jpg
+    QUEST02KAMONODAv2.png / QUEST02KAMONTOKUGAWAv1.png / QUEST02KAMONHASHIBAv1.png
+    武将の影：QUEST02SIL（NOBUKATSU・IEYASU・TADATSUGU・YASUMASA・NAOMASA・HIDEYOSHI・NOBUYOSHI・TSUNEOKI・NAGAYOSHI・HIDEMASA）v1.png
+    オープニングの絵：QUEST02OPFLAGSv1.jpg / QUEST02OPFLAGHASHIBAv1.jpg / QUEST02OPSILRENGOv1.jpg / QUEST02OPSILHASHIBAv1.jpg
+    QUEST02OPENINGv4.m4a（オープニング用に曲を切り出したもの。第21小節のシンバルの直前で終わる）
+    QUEST02DECIDEv2.m4a（配下決定用：無音2秒＋曲の4小節＋決定の音を1つにしたもの）
+    QUEST02ARMYv2.m4a（両軍発表の第四幕：太鼓の一打＋曲の第21〜29小節＋終わりの一打） / QUEST02MAPBGMv1.m4a（出陣の儀）
+-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f0d0b;color:#f4efe4;font-family:'Noto Sans JP',sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit}
+:root{--u:1vh}
+html.ios .wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 62px)!important}
+@supports (height:1svh){:root{--u:1svh}}   /* --u：ブラウザのバーを除いた画面の高さの1% */
+.screen{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen.on{display:flex}
+.dark{background:#1c1a17}
+.paper{background:#f4efe4;color:#1c1a17}
+.wrap{width:100%;max-width:440px;margin:0 auto;flex:1;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + clamp(58px, calc(var(--u)*12), 100px)) 24px calc(env(safe-area-inset-bottom) + clamp(10px, calc(var(--u)*3), 28px))}
+.serif{font-family:'Noto Serif JP',serif}
+.kicker{font-size:14px;letter-spacing:.3em;color:#c9a24a;text-align:center}
+.btnMain{display:block;flex-shrink:0;width:100%;border:0;background:#a8382a;color:#fff;font-size:20px;font-weight:700;padding:clamp(13px, calc(var(--u)*2.2), 18px) 0;border-radius:12px;letter-spacing:.2em}
+.btnMain:active{filter:brightness(.9)}
+.linkBtn{display:block;flex-shrink:0;width:100%;border:0;background:none;color:#e3c77a;font-size:14px;padding:clamp(10px, calc(var(--u)*2), 16px) 0 0;text-decoration:underline}
+.grow{flex:1}
+.note{font-size:12px;color:#b3aa98;text-align:center;line-height:1.7}
+/* 画面が低くて収まらないときだけ、さらに詰める（JSで .tight を付ける） */
+.screen.tight .w1hero{width:calc(100% + 48px);opacity:.5;height:56px}
+.screen.tight .w1box{padding:8px 14px;gap:4px;margin-top:8px}
+.screen.tight .w1gpsBtn,.screen.tight .manualBtn{padding:8px 0}
+.screen.tight .wrap{padding-top:calc(env(safe-area-inset-top) + 54px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+.screen.tight .steps{padding:10px 18px;gap:6px;margin-top:10px}
+.screen.tight .steps b{width:26px;height:26px;font-size:14px}
+.screen.tight .steps div{font-size:15px}
+.screen.tight p{font-size:14px!important;line-height:1.6!important}
+.screen.tight h1{font-size:28px!important}
+.screen.tight .resKamon{width:56px;height:56px}
+.screen.tight .resCard{padding:10px 18px}
+.screen.tight .resRole div:nth-child(2){font-size:26px!important}
+.screen.tight .review{padding:9px 16px}
+.screen.tight .btnMain{padding:12px 0;font-size:18px}
+.screen.tight .linkBtn{padding-top:8px}
+.screen.tight .note{font-size:11px}
+/* ---- 当日の画面 ---- */
+.btnMain:disabled{background:#4a453c;color:#9a917f}
+.w1bg{position:absolute;inset:0;background:url(QUEST02TITLEv1.jpg) center/cover;filter:blur(16px) brightness(.32);transform:scale(1.15)}
+.w1hero{display:block;width:calc(100% + 48px);max-width:none;margin:clamp(6px, calc(var(--u)*1.5), 16px) -24px 0;height:clamp(64px, calc(var(--u)*17), 200px);object-fit:cover;opacity:.6}
+.w1box{margin-top:clamp(12px, calc(var(--u)*2.4), 20px);width:100%;background:rgba(244,239,228,.08);border:1px solid #4a453c;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.w1row{display:flex;justify-content:space-between;gap:12px;font-size:15px;text-align:left}
+.w1row b{color:#e3c77a;text-align:right}
+.w1sel{margin-top:10px;font-size:13px;color:#cfc6b4;display:flex;align-items:center;gap:8px}
+.w1sel select{font-size:14px;padding:4px 8px;border-radius:8px;background:#2a2722;color:#f4efe4;border:1px solid #4a453c}
+.w2ghost{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 110px) 24px 0;filter:blur(3px);opacity:.3}
+.w2ghost i{display:block;height:76px;border-radius:12px;background:#2a2722;margin-top:12px}
+.w2band{position:absolute;left:0;right:0;top:38%;transform:translateY(-50%);background:rgba(168,56,42,.93);padding:22px 24px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.w2me{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom) + 70px);display:flex;align-items:center;gap:14px;background:#f4efe4;color:#1c1a17;border-radius:14px;padding:12px 16px}
+.w2me img{width:52px;height:52px;object-fit:contain}
+.w2tap{position:absolute;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;font-size:17px;letter-spacing:.2em;color:#e3c77a}
+.w2tap.on{display:flex}
+#army{background:#000;overflow:hidden}
+/* 両軍発表（v25）：黒・墨・深い朱・落ち着いた金。余白を広く、跳ねない、光らせない */
+#army{background:#080706;overflow:hidden}
+.amBg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
+.amBg.a{background-position:22% center;filter:brightness(.55)}
+.amBg.r{background-position:center;filter:brightness(.58)}
+.amBg.h{background-position:62% center;filter:brightness(.6)}
+.amBg.on{opacity:1}
+.amVig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 28%,rgba(0,0,0,.88) 100%);pointer-events:none}
+.amVig.h{background:radial-gradient(ellipse at 50% 42%,transparent 28%,rgba(36,4,2,.9) 100%)}
+.amFade{opacity:0;transition:opacity 1.2s ease}
+.amFade.on{opacity:1}
+.amA1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Noto Serif JP',serif;font-size:clamp(20px, calc(var(--u)*3.3), 24px);letter-spacing:.34em;line-height:2.5;color:#d8ccb4;transition:opacity 1.4s ease}
+.amRoll{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + clamp(64px, calc(var(--u)*11), 96px)) 22px calc(env(safe-area-inset-bottom) + 40px);text-align:center}
+.amKm{display:flex;gap:10px;justify-content:center;height:34px}
+.amKm img{width:34px;height:34px;object-fit:contain;opacity:.85}
+.amTitle{margin-top:12px;font-family:'Noto Serif JP',serif;font-weight:800;font-size:clamp(25px, calc(var(--u)*4.3), 31px);letter-spacing:.3em;padding-left:.3em;color:#efe6d2}
+.amLine{width:0;height:1px;margin:clamp(14px, calc(var(--u)*2.6), 22px) auto;background:#8a7448;transition:width 1.2s ease}
+.amLine.on{width:64px}.amLine.h{background:#8f2a1e}
+.amNames{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;max-width:330px;font-family:'Noto Serif JP',serif;font-size:clamp(16px, calc(var(--u)*2.7), 19px);letter-spacing:.22em;line-height:2;color:#cfc3aa}
+.amNames span{opacity:0;transition:opacity .9s ease}
+.amNames span.on{opacity:1}
+.amNames span.me,.amJn .me{color:#e3c77a}
+.amCur{margin-top:auto;margin-bottom:auto;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.amCurN{font-family:'Noto Serif JP',serif;font-weight:800;font-size:clamp(34px, calc(var(--u)*6), 44px);letter-spacing:.28em;padding-left:.28em;color:#f4efe4;opacity:0;filter:blur(10px);transform:translateY(6px);text-shadow:0 0 30px rgba(0,0,0,.95)}
+.amCurN.on{opacity:1;filter:none;transform:none;transition:opacity .9s ease,filter 1.1s ease,transform 1.1s ease}
+.amCurN.out{opacity:0;filter:blur(4px);transition:opacity .5s ease,filter .5s}
+.amCurN.me{color:#e8c66a}
+.amCurS{margin-top:14px;font-size:12px;letter-spacing:.34em;color:#b89b5e;opacity:0;transition:opacity 1s ease .5s}
+.amCurS.on{opacity:1}.amCurS.h{color:#c9785e}
+.amFace{position:absolute;inset:0;opacity:0}
+.amFace.on{opacity:1}
+.amHalf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.amHalf.L{left:0;background:#0f1116;transform:translateX(-100%)}.amHalf.R{right:0;background:#1a0705;transform:translateX(100%)}
+.amFace.on .amHalf{transform:none}
+.amHalf .amBg{opacity:1}
+.amHalf.L .amBg{background-position:0% center;filter:brightness(.62)}
+.amHalf.R .amBg{background-position:100% center;filter:brightness(.62)}
+.amMid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,#b89b5e,transparent);opacity:0;transition:opacity 1s .4s}
+.amFace.on .amMid{opacity:1}
+.amFin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse 70% 38% at 50% 50%,rgba(0,0,0,.62),transparent 75%)}
+.amFin1{font-size:15px;letter-spacing:.7em;padding-left:.7em;color:#b89b5e;opacity:0;transition:opacity .8s}
+.amFin2{margin-top:10px;font-family:'Noto Serif JP',serif;font-weight:800;font-size:clamp(38px, calc(var(--u)*6.6), 48px);letter-spacing:.3em;padding-left:.3em;color:#f4efe4;text-shadow:0 0 40px #000;opacity:0;transform:scale(1.12);transition:opacity .9s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.amFace.s1 .amFin1{opacity:1}.amFace.s2 .amFin2{opacity:1;transform:none}
+.amSeal{margin-top:clamp(18px, calc(var(--u)*3.4), 30px);width:clamp(112px, calc(var(--u)*19), 150px);height:clamp(112px, calc(var(--u)*19), 150px)}
+.amSeal svg{width:100%;height:100%}
+.amJin{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.amJin.on{opacity:1;pointer-events:auto}
+.amJinBox{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 66px) 14px calc(env(safe-area-inset-bottom) + 24px)}
+html.ios .amJinBox{padding-bottom:calc(env(safe-area-inset-bottom) + 68px)}
+.amJinT{text-align:center;font-size:12px;letter-spacing:.7em;padding-left:.7em;color:#b89b5e}
+.amJinCols{flex:1;min-height:0;display:flex;margin-top:clamp(14px, calc(var(--u)*2.6), 24px)}
+.amJinS{flex:1;min-width:0;text-align:center;overflow:hidden}
+.amJinS b{display:block;font-family:'Noto Serif JP',serif;font-size:clamp(14px, calc(var(--u)*2.4), 16px);font-weight:800;letter-spacing:.12em;color:#e3c77a;padding-bottom:10px;border-bottom:1px solid rgba(184,155,94,.35)}
+.amJinS.R b{color:#e9a08f;border-bottom-color:rgba(184,70,50,.45)}
+.amJinMid{width:1px;margin:0 10px;background:linear-gradient(transparent,#b89b5e 15%,#b89b5e 85%,transparent)}
+.amJn{margin-top:12px;display:flex;flex-direction:column;align-items:center}
+.amJn span{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Noto Serif JP',serif;font-size:var(--jf,18px);line-height:var(--jl,2.1);letter-spacing:.08em;color:#efe6d2}
+.amJinB{flex-shrink:0;text-align:center;padding-top:12px}
+.amGo{font-family:'Yuji Syuku','Noto Serif JP',serif;font-size:clamp(30px, calc(var(--u)*5), 38px);letter-spacing:.3em;padding-left:.3em;color:#efe6d2}
+.amNote{margin:10px 0 0;font-size:11px;color:#9a917f;line-height:1.7}
+.amIza{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.amIza img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.08);filter:blur(8px)}
+.amIza.on{opacity:1}
+.amIza.on img{transform:none;filter:none;transition:transform 1.6s cubic-bezier(.15,.8,.25,1),filter .7s ease}
+.amWait{margin-top:8px;font-size:12px;letter-spacing:.2em;color:#b89b5e}
+.amSkip{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom) + 18px);border:1px solid #4a453c;background:rgba(0,0,0,.4);color:#9a917f;font-size:12px;border-radius:16px;padding:7px 14px;display:none;z-index:5}
+html.ios .amSkip{bottom:calc(env(safe-area-inset-bottom) + 70px)}
+.adStats{margin-top:12px;background:#fff;border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.adStats div small{display:block;font-size:11px;color:#6b6253}
+.adStats div b{font-size:20px}
+.adBtn{flex:1;border:2px solid #1c1a17;background:none;color:#1c1a17;border-radius:12px;padding:11px 0;font-size:15px;font-weight:700}
+.adPhoto{margin-top:12px;background:#fff;border-radius:14px;padding:10px 14px;display:none}
+.adPhoto.on{display:block}
+.adPhoto h3{margin:0 0 6px;font-size:14px}
+.adPhoto .row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #eee5d4;font-size:13px}
+.adPhoto .row:first-of-type{border-top:0}
+.adPhoto .row span{flex:1;min-width:0}
+.adPhoto .ok{color:#2c6b3a;font-weight:700}.adPhoto .ng{color:#a8382a;font-weight:700}
+.adPhoto button{border:1px solid #1c1a17;background:#fbf8f1;border-radius:8px;font-size:12px;padding:5px 9px}
+#adminBtn.warn{border-color:#e05a46;color:#fff;background:#a8382a}
+.phOv{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
+.phOv img{max-width:100%;max-height:75vh;border-radius:8px}
+.phOv button{border:1px solid #e3c77a;background:none;color:#e3c77a;border-radius:10px;font-size:15px;padding:10px 24px}
+.adList{margin-top:12px;background:#fff;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.7;max-height:34vh;overflow:auto}
+#adminBtn{position:fixed;z-index:55;top:calc(env(safe-area-inset-top) + 14px);left:14px;border:1px solid #6b6253;border-radius:20px;padding:8px 14px;font-size:13px;color:#e3c77a;background:rgba(28,26,23,.75)}
+/* BGM */
+#bgmBtn{position:fixed;z-index:50;top:calc(env(safe-area-inset-top) + 14px);right:14px;display:flex;align-items:center;gap:6px;border:1px solid #6b6253;border-radius:20px;padding:8px 14px;font-size:13px;color:#e3c77a;background:rgba(28,26,23,.75)}
+#bgmBtn.off{color:#8a8172;border-color:#4a453c}
+#bgmBtn svg{width:18px;height:18px}
+/* タイトル */
+#title .bg{position:absolute;inset:0;transform:scale(1.15);background:url(QUEST02TITLEv1.jpg) center/cover;filter:blur(16px) brightness(.45)}
+#title .wrap{position:relative;align-items:center;padding-top:calc(env(safe-area-inset-top) + clamp(58px, calc(var(--u)*12), 110px))}
+#title .hero{display:block;width:calc(100% + 48px);max-width:none;margin:clamp(10px, calc(var(--u)*2), 18px) -24px 0;aspect-ratio:1671/941;object-fit:cover}
+.kamonRow{display:flex;gap:18px;justify-content:center;align-items:center}
+.kamonRow img{width:clamp(38px, calc(var(--u)*6.5), 56px);height:clamp(38px, calc(var(--u)*6.5), 56px);object-fit:contain}
+/* オープニング */
+#opening{background:#000;overflow:hidden}
+#opening .skip{position:fixed;z-index:50;top:calc(env(safe-area-inset-top) + 20px);left:16px;border:0;background:rgba(0,0,0,.35);border-radius:16px;color:#e3c77a;font-size:15px;padding:6px 12px}
+.lay{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.lay.on{opacity:1}
+.lay.cut{transition:none}
+.cover{position:absolute;inset:-4%;background-size:cover;background-position:center;transform:scale(1);transition:transform 6s linear}
+.lay.on .cover.zoom{transform:scale(1.1)}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px;text-align:center}
+.bigText{font-family:'Noto Serif JP',serif;font-weight:800;font-size:34px;letter-spacing:.12em;text-shadow:0 3px 14px rgba(0,0,0,.9)}
+.lowText{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 70px);text-align:center}
+.en{font-family:'Noto Serif JP',serif;font-size:14px;letter-spacing:.6em;color:#c9a24a;margin-top:16px}
+.grp{position:absolute;inset:0;transform:scale(1);transition:transform 2.6s ease-out}
+.lay.on .grp{transform:scale(1.03)}
+.grpImg{position:absolute;inset:0;background-size:100% auto;background-position:center;background-repeat:no-repeat;background-color:#000;filter:brightness(.08);transition:filter .5s ease-out}
+.grpImg.lit{filter:brightness(1.05)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.rise{opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease}
+.lay.on .rise{opacity:1;transform:none}
+.fateBtn{margin-top:56px;opacity:0;transition:opacity .8s}
+.fateBtn.show{opacity:1;animation:blink 1.6s ease-in-out .8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+/* 出陣の儀 */
+.steps{margin-top:clamp(14px, calc(var(--u)*3.4), 30px);background:#f4efe4;color:#1c1a17;border-radius:14px;padding:clamp(12px, calc(var(--u)*2.1), 18px) 20px;display:flex;flex-direction:column;gap:clamp(8px, calc(var(--u)*1.6), 14px)}
+.steps div{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:700}
+.steps b{width:32px;height:32px;border-radius:16px;background:#1c1a17;color:#e3c77a;display:flex;align-items:center;justify-content:center}
+.steps b.red{background:#a8382a;color:#fff}
+/* 問い */
+#question{overflow:hidden}
+.qHead{flex-shrink:0;background:#1c1a17;color:#f4efe4;padding:calc(env(safe-area-inset-top) + 22px) 24px 14px}
+.qHead .row{display:flex;gap:12px;align-items:baseline;max-width:392px;margin:0 auto;padding-right:120px}
+.qHead .name{font-family:'Noto Serif JP',serif;font-weight:800;font-size:20px}
+.qHead .count{font-size:15px;color:#e3c77a;font-weight:700}
+.bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px auto 0;max-width:392px}
+.bar i{display:block;height:5px;border-radius:3px;background:#4a453c}
+.bar i.on{background:#c9a24a}
+.qBody{width:100%;max-width:440px;margin:0 auto;padding:20px 24px 12px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;overflow-y:auto}
+.qText{margin:0 0 10px;font-family:'Noto Serif JP',serif;font-weight:600;font-size:21px;line-height:1.6}
+.opt{width:100%;text-align:left;background:#fff;color:#1c1a17;border:2px solid #d8cfbd;border-radius:12px;padding:15px 18px;font-size:17px;line-height:1.5;display:flex;gap:14px;align-items:center}
+.opt .k{font-weight:700;color:#8a7e66}
+.opt.sel{background:#1c1a17;color:#f4efe4;border-color:#1c1a17}
+.opt.sel .k{color:#e3c77a}
+.opt:disabled{opacity:1}
+.qNote{margin:4px 0 0;font-size:13px;color:#6b6253;line-height:1.6}
+.qFoot{flex-shrink:0;background:#ebe3d2;padding:12px 16px calc(env(safe-area-inset-bottom) + 16px);display:flex;gap:10px}
+/* 画面が低いときは詰めて、選択肢が全部見えるようにする */
+#question.tight .qText{font-size:18px;line-height:1.5;margin-bottom:4px}
+#question.tight .opt{padding:11px 16px;font-size:16px}
+#question.tight #qOpts{gap:8px!important}
+#question.tight .qBody{padding-top:14px;gap:8px}
+#question.tighter .qText{font-size:16px}
+#question.tighter .opt{padding:8px 14px;font-size:15px;line-height:1.4}
+#question.tighter .qNote{display:none}
+#question.tighter .qFoot button{padding:11px 0}
+.qFoot button{flex:1;border-radius:12px;padding:14px 0;font-size:16px;font-weight:700;border:2px solid #1c1a17;background:none;color:#1c1a17}
+.qFoot .skipQ{border-color:transparent;color:#6b6253;font-weight:400}
+.qFoot .next{flex:1.4;background:#a8382a;border-color:#a8382a;color:#fff}
+.qFoot .next:disabled{background:#c9b8a8;border-color:#c9b8a8}
+/* 結果 */
+.resKamon{display:block;flex-shrink:0;margin:clamp(6px, calc(var(--u)*1.4), 12px) auto 0;width:clamp(64px, calc(var(--u)*13), 120px);height:clamp(64px, calc(var(--u)*13), 120px);object-fit:contain}
+.resCard{margin-top:clamp(12px, calc(var(--u)*2.6), 22px);background:#f4efe4;color:#1c1a17;border-radius:14px;padding:clamp(12px, calc(var(--u)*2.1), 18px) 20px}
+.resRole{display:flex;align-items:baseline;gap:10px}
+.review{margin-top:clamp(10px, calc(var(--u)*1.7), 14px);flex-shrink:0;width:100%;border:1px solid #4a453c;border-radius:12px;padding:clamp(10px, calc(var(--u)*1.7), 14px) 18px;font-size:15px;display:flex;justify-content:space-between;background:none;color:#f4efe4}
+.reviewBox{display:none;margin-top:10px;background:#2a2722;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7}
+.reviewBox.on{display:block}
+.reviewBox p{margin:0 0 12px}
+.reviewBox .ok{color:#9fd39b}.reviewBox .ng{color:#f0a08f}
+/* 結果の画面 */
+.hero{position:relative;flex-shrink:0;height:clamp(290px, calc(var(--u)*56), 520px);overflow:hidden;background:#000}
+.heroBg{position:absolute;inset:-4%;background-size:cover;background-position:center 30%;filter:brightness(.42) saturate(1.1)}
+.heroRays{position:absolute;left:50%;top:58%;width:760px;height:760px;margin:-380px 0 0 -380px;background:repeating-conic-gradient(rgba(255,226,150,.12) 0 6deg,rgba(255,226,150,0) 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%);animation:spin 30s linear infinite}
+.heroSil{position:absolute;left:50%;bottom:22%;height:74%;aspect-ratio:1;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 0 18px rgba(255,214,120,.55)) drop-shadow(0 8px 24px rgba(0,0,0,.9))}
+.heroShade{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to top,#1c1a17 8%,rgba(28,26,23,.85) 45%,rgba(28,26,23,0))}
+.heroHead{position:absolute;left:16px;top:calc(env(safe-area-inset-top) + 18px);display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#f4e2ad;letter-spacing:.08em;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.heroHead img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+.heroName{position:absolute;left:0;right:0;bottom:8px;text-align:center}
+.heroBusho{margin:2px 0 4px;font-family:'Yuji Syuku','Noto Serif JP',serif;font-weight:400;font-size:min(46px,11vw);line-height:1.15;white-space:nowrap;color:#fff8e6;text-shadow:0 3px 12px rgba(0,0,0,.95)}
+.roleBox{display:flex;gap:14px;align-items:center;background:#f4efe4;color:#1c1a17;border-radius:14px;padding:clamp(10px, calc(var(--u)*1.8), 16px) 16px}
+.roleSeal{flex-shrink:0;width:78px;height:78px;border:4px solid #b8332a;border-radius:8px;color:#b8332a;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-4deg)}
+#rRole{font-family:'Yuji Syuku','Noto Serif JP',serif;font-size:32px;line-height:1}
+#rRoleYomi{font-size:10px;margin-top:4px;letter-spacing:.05em}
+#rMsg{margin:0;font-size:14px;line-height:1.7}
+.screen.tight .hero{height:calc(var(--u)*44)}
+.screen.tight .roleSeal{width:64px;height:64px}
+.screen.tight #rRole{font-size:26px}
+/* テロップの場面の光（拍で脈打つ光・小節の頭で走る光） */
+.pulse{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,120,.55) 0,rgba(255,170,60,.18) 35%,rgba(0,0,0,0) 65%);opacity:0;pointer-events:none}
+.pulse.go{animation:pulse .42s ease-out}
+.pulse.big{animation:pulseBig .8s ease-out}
+@keyframes pulse{0%{opacity:.55;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
+@keyframes pulseBig{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.5)}}
+.sweep{position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0) 0,rgba(255,236,180,.5) 50%,rgba(255,255,255,0) 100%);transform:skewX(-18deg);opacity:0;pointer-events:none}
+.sweep.go{animation:sweep .7s ease-out}
+@keyframes sweep{0%{left:-60%;opacity:1}100%{left:120%;opacity:0}}
+.rvTop.intro{top:40%;font-size:26px}
+.rvTop{transition:opacity .3s,top .7s ease,font-size .7s ease}
+/* 配下決定の演出 */
+#reveal{background:#000;overflow:hidden}
+.rvTop{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 9%);text-align:center;font-family:'Noto Serif JP',serif;font-weight:600;font-size:21px;letter-spacing:.14em;color:#e3c77a;transition:opacity .3s,top .7s ease,font-size .7s ease}
+.rvGrid{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);transition:opacity .25s}
+.rvArmyLbl{text-align:center;font-size:12px;letter-spacing:.2em;color:#9a917f;margin:10px 0 6px}
+.rvRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rvTile{border-radius:10px;padding:6px 2px 5px;text-align:center;background:rgba(255,255,255,.04);border:2px solid transparent;opacity:.32;transition:opacity .08s,transform .08s}
+.rvTile img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.rvTile span{display:block;font-size:10px;color:#f4efe4;white-space:nowrap;margin-top:2px}
+.rvTile.hot{opacity:1;border-color:#e3c77a;background:rgba(227,199,122,.16);transform:scale(1.08);box-shadow:0 0 22px rgba(227,199,122,.55)}
+.rvBig{position:absolute;inset:0;opacity:0;pointer-events:none}
+.rvBig.on{opacity:1}
+.rvBg{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:brightness(.38) saturate(1.1);transform:scale(1.15);transition:transform 5s ease-out}
+.rvBig.on .rvBg{transform:scale(1)}
+.rvRays{position:absolute;left:50%;top:40%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(rgba(255,226,150,.16) 0 6deg,rgba(255,226,150,0) 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rvSil{position:absolute;left:50%;top:40%;width:min(80vw,360px);height:min(80vw,360px);transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,214,120,.65)) drop-shadow(0 10px 30px rgba(0,0,0,.9));opacity:0}
+.rvBig.on .rvSil{animation:slam .5s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes slam{0%{transform:translate(-50%,-50%) scale(2.2);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.rvKamon{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 8%);width:64px;height:64px;margin-left:-32px;object-fit:contain;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8));opacity:0;transition:opacity .6s .9s}
+.rvBig.on .rvKamon{opacity:1}
+.rvStamp{position:absolute;left:50%;top:40%;width:118px;height:118px;margin:-59px 0 0 -59px}
+.rvStamp svg{width:100%;height:100%}
+@keyframes stamp{0%{opacity:0;transform:translate(min(30vw,130px),min(26vw,110px)) rotate(-14deg) scale(2.6)}100%{opacity:.95;transform:translate(min(30vw,130px),min(26vw,110px)) rotate(-14deg) scale(1)}}
+.rvName{position:absolute;left:0;right:0;top:calc(40% + min(40vw,180px) + 4px);text-align:center;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;text-shadow:0 3px 12px rgba(0,0,0,.95)}
+.rvName.on{opacity:1;transform:none}
+.rvNameBig{font-family:'Yuji Syuku','Noto Serif JP',serif;font-size:min(48px,11vw);line-height:1.2;white-space:nowrap;color:#fff8e6}
+.rvFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.rvFlash.go{animation:flash .55s ease-out}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
+.busy{position:fixed;inset:0;z-index:60;background:rgba(15,13,11,.85);display:none;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;font-size:20px;color:#e3c77a}
+.busy.on{display:flex}
+.w1gps{margin-top:10px;width:100%;font-size:13px;color:#cfc6b4;line-height:1.6}
+.w1gps b{color:#e3c77a}
+.w1gpsBtn{margin-top:8px;width:100%;border:1px solid #e3c77a;background:none;color:#e3c77a;font-size:15px;font-weight:700;padding:10px 0;border-radius:10px}
+.manualBtn{display:block;width:100%;margin-top:clamp(14px, calc(var(--u)*3), 26px);border:1px solid #3e3a33;background:none;color:#9a917f;font-size:11px;font-weight:700;padding:9px 0;border-radius:10px}
+.manualBtn span{display:block;margin-top:2px;font-size:9px;font-weight:400;color:#7a7264}
+.cfOv{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:24px}
+.cfCard{width:100%;max-width:360px;background:#f4efe4;color:#1c1a17;border-radius:16px;padding:22px 20px;text-align:center}
+.cfCard h2{margin:6px 0 8px;font-size:19px}
+.cfCard .cfTx{font-size:13px;line-height:1.7;color:#5a5244}
+.cfCard .cfPl{margin:14px 0;padding:10px;border:2px solid #a8382a;border-radius:10px;font-size:18px;font-weight:800;color:#a8382a}
+.cfCard .cfOk{display:block;width:100%;border:0;background:#a8382a;color:#fff;font-size:16px;font-weight:700;padding:14px 0;border-radius:10px}
+.cfCard .cfNo{display:block;width:100%;border:0;background:#e4ddcf;color:#1c1a17;font-size:15px;padding:12px 0;border-radius:10px;margin-top:8px}
+/* v24 フォト担当の抽選・密書・出陣の支度 */
+.lotRow{margin-top:clamp(14px,calc(var(--u)*3),28px);width:100%;display:flex;flex-direction:column;gap:12px}
+.lotBox{border:1px solid #4a453c;border-radius:14px;background:rgba(244,239,228,.06);padding:12px 14px}
+.lotBox.hit{border-color:#e3c77a;box-shadow:0 0 0 2px rgba(227,199,122,.35),0 0 24px rgba(227,199,122,.25)}
+.lotHd{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:#cfc6b4}
+.lotHd img{width:26px;height:26px;object-fit:contain}
+.lotName{margin-top:8px;font-family:'Noto Serif JP',serif;font-weight:800;font-size:clamp(24px,calc(var(--u)*4),30px);min-height:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lotBox.hit .lotName{color:#e3c77a;animation:slamIn .4s cubic-bezier(.2,1.5,.4,1)}
+.lotMsg{margin:16px 0 0;font-size:15px;line-height:1.8;min-height:3.6em}
+.lotMsg b{color:#e3c77a}
+.ltPaper{position:relative;margin-top:clamp(18px,calc(var(--u)*4),36px);width:min(70vw,260px);aspect-ratio:3/4;background:linear-gradient(160deg,#efe6d2,#d9c9a6);border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;transition:transform .5s,opacity .5s}
+.ltPaper img{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:44px;height:44px;object-fit:contain;opacity:.8}
+.ltSeal{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d14a38,#8a2418);color:#f4efe4;display:flex;align-items:center;justify-content:center;font-family:'Yuji Syuku','Noto Serif JP',serif;font-size:40px;box-shadow:0 4px 12px rgba(0,0,0,.4);animation:sealPulse 1.6s ease-in-out infinite}
+@keyframes sealPulse{50%{transform:scale(1.07)}}
+.ltPaper.open{transform:scale(1.25);opacity:0}
+.ltPaper.open .ltSeal{animation:none;transform:scale(1.6) rotate(25deg);opacity:0;transition:transform .35s,opacity .35s}
+.msWrap{padding-top:calc(env(safe-area-inset-top) + 58px)!important}
+#msBox{position:relative;flex:1;min-height:0}
+.hubMe{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:#cfc6b4}
+.hubMe img{width:28px;height:28px;object-fit:contain}
+.hubCards{margin-top:clamp(8px, calc(var(--u)*1.6), 12px);display:flex;flex-direction:column;gap:10px}
+.hubCard{width:100%;text-align:left;border:1px solid #4a453c;border-radius:14px;background:rgba(244,239,228,.07);color:#f4efe4;padding:12px 14px;display:block}
+.hubCard.gold{border-color:#c9a24a}
+.hubCard small{display:block;font-size:11px;letter-spacing:.2em;color:#e3c77a}
+.hubCard b{display:block;margin-top:2px;font-family:'Noto Serif JP',serif;font-size:18px}
+.hubCard p{margin:4px 0 0;font-size:13px;line-height:1.6;color:#cfc6b4}
+.hubTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.chip{flex-shrink:0;font-size:12px;border-radius:10px;padding:3px 9px;border:1px solid #6b6253;color:#cfc6b4}
+.chip.done{border-color:#e3c77a;color:#1c1a17;background:#e3c77a}
+.chip.wait{border-color:#e05a46;color:#ff8a76}
+.shotRow{margin-top:8px;display:flex;align-items:center;gap:10px}
+.shotRow img{width:46px;height:46px;border-radius:8px;object-fit:cover;background:#2a2722;flex-shrink:0}
+.shotRow span{flex:1;font-size:14px}
+.shotRow button{flex-shrink:0;border:1px solid #e3c77a;background:none;color:#e3c77a;border-radius:10px;font-size:14px;font-weight:700;padding:8px 12px}
+.screen.tight .hubCard{padding:8px 12px}.screen.tight .hubCard p{display:none}.screen.tight .hubCard b{font-size:16px}.screen.tight .shotRow{margin-top:5px}.screen.tight .shotRow img{width:34px;height:34px}.screen.tight .shotRow button{padding:6px 10px}.screen.tight #hub .note{display:none}.screen.tight .hubCards{gap:7px}
+/* v31 行軍・着陣 */
+.mcWrap{padding-top:calc(env(safe-area-inset-top) + 60px)!important}
+.mcLeg{text-align:center;font-size:12px;letter-spacing:.3em;color:#b89b5e}
+.mcNext{margin-top:clamp(8px, calc(var(--u)*1.4), 12px);text-align:center}
+.mcNext small{display:block;font-size:11px;letter-spacing:.35em;color:#9a917f}
+.mcNext b{display:block;margin-top:2px;font-family:'Noto Serif JP',serif;font-size:clamp(26px, calc(var(--u)*4.4), 32px);letter-spacing:.12em}
+.mcNext span{display:block;font-size:12px;color:#cfc6b4}
+.mcDist{margin-top:6px;text-align:center;font-family:'Noto Serif JP',serif;font-size:clamp(30px, calc(var(--u)*5.4), 42px);font-weight:800;color:#e3c77a;line-height:1.1}
+.mcDist small{font-size:.45em;margin-left:2px}
+.mcMap{position:relative;flex:1 1 auto;min-height:110px;max-height:300px;margin-top:10px;border-radius:12px;overflow:hidden;background:#1d1b18;border:1px solid #3e3a33}
+.mcMap .leaflet-container{background:#1d1b18}
+.mcMapNote{position:absolute;right:6px;bottom:4px;z-index:500;font-size:9px;color:#6b6253;background:rgba(244,239,228,.85);padding:1px 5px;border-radius:4px}
+.mcPass{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.mcPassRow{display:flex;align-items:center;gap:10px;border:1px solid #3e3a33;border-radius:10px;padding:7px 10px;font-size:13px;color:#cfc6b4;background:rgba(244,239,228,.04);text-align:left;width:100%}
+.mcPassRow b{flex:1;font-weight:700;color:#efe6d2}
+.mcPassRow i{font-style:normal;font-size:11px;border-radius:8px;padding:2px 8px;border:1px solid #6b6253}
+.mcPassRow.on i{background:#e3c77a;border-color:#e3c77a;color:#1c1a17}
+.mcGps{margin-top:8px;font-size:12px;color:#cfc6b4;text-align:center}
+.mcGps b{color:#e3c77a}
+.screen.tight .mcMap{min-height:80px}.screen.tight .mcPass{margin-top:6px}.screen.tight .mcPassRow{padding:5px 10px}
+.cpStory{margin:10px 0 0;font-size:13px;line-height:1.8;color:#cfc6b4;text-align:center}
+.cpPhoto{margin-top:12px;border:1px solid #c9a24a;border-radius:14px;padding:10px 14px;text-align:center}
+.cpPhoto small{display:block;font-size:11px;letter-spacing:.2em;color:#e3c77a}
+.cpPhoto div{margin-top:4px;font-size:15px}
+.cpPhoto b{color:#e3c77a}
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop preload="none" playsinline></audio>
+<audio id="clip" preload="none" playsinline></audio>
+<button id="bgmBtn" type="button" aria-label="BGMを切り替える" onclick="toggleBgm()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path id="bgmWave1" d="M16 9a4 4 0 0 1 0 6"></path><path id="bgmWave2" d="M18.5 6.5a7.5 7.5 0 0 1 0 11"></path></svg><span id="bgmLabel">BGM ON</span></button>
+
+<!-- 1 タイトル -->
+<section id="title" class="screen dark">
+<div style="position:absolute;inset:0;overflow:hidden"><div class="bg"></div></div>
+<div class="wrap">
+<div class="grow" style="flex:.5"></div>
+<div class="kicker" style="color:#e3c77a;letter-spacing:.4em">旅ランクエスト 第二回</div>
+<img class="hero" src="QUEST02TITLEv1.jpg" alt="戦国尾張 熱田から犬山へ">
+<p class="serif" style="margin:clamp(10px, calc(var(--u)*2.6), 22px) 0 0;font-size:18px;letter-spacing:.1em">小牧・長久手の地を駆ける</p>
+<div class="kamonRow" style="margin-top:clamp(10px, calc(var(--u)*3.2), 28px)">
+<img src="QUEST02KAMONODAv2.png" alt="織田木瓜"><img src="QUEST02KAMONTOKUGAWAv1.png" alt="徳川三つ葉葵"><img src="QUEST02KAMONHASHIBAv1.png" alt="羽柴五七桐">
+</div>
+<div class="grow"></div>
+<button class="btnMain" type="button" onclick="startFromTitle()">はじめる</button>
+<p class="note" style="margin:14px 0 0;color:#d8cfbd">音が出ます。右上のボタンでいつでも消せます。</p>
+</div>
+</section>
+
+<!-- 2 オープニング「開戦の刻」（約25秒） -->
+<section id="opening" class="screen" onclick="if(opWaitTap)endOpening()">
+<!-- 0〜4秒：タイトル -->
+<div id="L0" class="lay"><div class="center">
+<div class="kicker rise" style="color:#e3c77a;letter-spacing:.4em">旅ランクエスト 第二回</div>
+<img class="rise" src="QUEST02TITLEv1.jpg" alt="戦国尾張" style="width:calc(100% + 48px);margin-top:18px;transition-delay:.5s">
+<div class="en rise" style="transition-delay:1.2s">SENGOKU OWARI</div>
+</div></div>
+<!-- 4〜9秒：両軍の旗 -->
+<div id="L1" class="lay"><div class="cover zoom" style="background-image:url(QUEST02OPFLAGSv1.jpg)"></div>
+<div class="lowText"><div class="bigText" style="font-size:30px">織田・徳川連合軍</div></div></div>
+<div id="L2" class="lay"><div class="cover zoom" style="background-image:url(QUEST02OPFLAGHASHIBAv1.jpg)"></div>
+<div class="lowText"><div class="bigText" style="font-size:30px">羽柴軍</div></div></div>
+<!-- 9〜14秒：十人の武将の影（並んだ五人に一人ずつ光が当たる） -->
+<div id="L3" class="lay"><div class="grp"><div id="grpR" class="grpImg" style="background-image:url(QUEST02OPSILRENGOv1.jpg)"></div></div><div class="lowText"><div class="bigText rise" style="font-size:22px;transition-duration:.35s">連合軍の五将</div></div></div>
+<div id="L3b" class="lay"><div class="grp"><div id="grpH" class="grpImg" style="background-image:url(QUEST02OPSILHASHIBAv1.jpg)"></div></div><div class="lowText"><div class="bigText rise" style="font-size:22px;transition-duration:.35s">羽柴軍の五将</div></div></div>
+<!-- 14〜19秒：問い -->
+<div id="L4a" class="lay"><div class="pulse"></div><div class="sweep"></div><div class="center"><div class="bigText rise" style="font-size:28px;letter-spacing:.16em;line-height:1.9;transition-duration:.35s">二つの軍<br>十人の武将</div></div></div>
+<div id="L4" class="lay"><div class="pulse"></div><div class="sweep"></div><div class="center"><div class="bigText rise" style="font-size:26px;letter-spacing:.14em;line-height:1.9;transition-duration:.35s">そなたは<br>誰に仕えるのか</div></div></div>
+<!-- 19〜25秒：出陣の儀へ -->
+<div id="L5" class="lay"><div class="center">
+<div id="op5k" class="kicker rise" style="transition-duration:2.4s">第一章　熱田</div>
+<div id="op5t" class="bigText rise" style="font-size:52px;margin-top:14px;transition-duration:2.4s;transition-delay:.3s">出陣の儀</div>
+<div id="fateBtn" class="fateBtn" style="font-size:15px;letter-spacing:.3em;color:#e3c77a">画面をタップして始める</div>
+</div></div>
+<div id="flash" class="flash"></div>
+<button class="skip" type="button" onclick="endOpening()">飛ばす ›</button>
+</section>
+
+<!-- 3 出陣の儀 -->
+<section id="intro" class="screen dark">
+<div class="wrap">
+<div id="inKick" class="kicker">旅ランクエスト 戦国尾張　熱田神宮</div>
+<h1 class="serif" style="margin:clamp(6px, calc(var(--u)*1.6), 14px) 0 0;font-weight:800;font-size:clamp(34px, calc(var(--u)*5.4), 44px);text-align:center;letter-spacing:.08em" id="inH1">出陣の儀</h1>
+<div style="width:64px;height:2px;background:#c9a24a;margin:clamp(10px, calc(var(--u)*2), 18px) auto 0"></div>
+<p style="margin:clamp(12px, calc(var(--u)*2.8), 24px) 0 0;font-size:16px;line-height:1.7;text-align:center">まず尾張の歴史に挑み、<br>続いて五つの問いに<br>心のままに答えよ。<br>そなたの配下と役目が定まる。</p>
+<div class="steps">
+<div><b>一</b>歴史五問</div>
+<div><b>二</b>五つの問い</div>
+<div><b class="red">三</b>配下と役職が決まる</div>
+</div>
+<p class="note" style="margin-top:clamp(10px, calc(var(--u)*2), 18px);font-size:13px;color:#cfc6b4">答えるのも飛ばすのも自由。<br>旅の進み方には関係ありません。</p>
+<div class="grow" style="min-height:24px"></div>
+<button class="btnMain" type="button" onclick="startQuestions()">始める</button>
+<button class="linkBtn" type="button" onclick="skipAll()">すべて飛ばして、くじで決める</button>
+</div>
+</section>
+
+<!-- 4・5 問い（歴史五問・五つの問い 共通） -->
+<section id="question" class="screen paper">
+<div class="qHead">
+<div class="row"><div id="qName" class="name"></div><div id="qCount" class="count"></div></div>
+<div id="qBar" class="bar"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="qBody">
+<p id="qText" class="qText"></p>
+<div id="qOpts" style="display:flex;flex-direction:column;gap:12px"></div>
+<p id="qNote" class="qNote"></p>
+</div>
+<div class="qFoot">
+<button type="button" onclick="qBack()">戻る</button>
+<button type="button" class="skipQ" onclick="qSkip()">飛ばす</button>
+<button type="button" id="qNext" class="next" onclick="qNext()">次へ</button>
+</div>
+</section>
+
+<!-- 6 結果：上半分は軍旗を背に大きな武将の影、下に役職 -->
+<section id="result" class="screen dark">
+<div class="hero">
+<div id="rHeroBg" class="heroBg"></div>
+<div class="heroRays"></div>
+<img id="rSil" class="heroSil" src="" alt="">
+<div class="heroShade"></div>
+<div class="heroHead"><img id="rKamon" src="" alt=""><span id="rArmy"></span></div>
+<div class="heroName">
+<div class="kicker" style="font-size:12px;color:#e3c77a">そなたが仕えるは</div>
+<h1 id="rBusho" class="heroBusho"></h1>
+<div id="rSub" style="font-size:13px;color:#d8cfbd;letter-spacing:.06em"></div>
+</div>
+</div>
+<div class="wrap" style="padding-top:clamp(12px, calc(var(--u)*2.2), 20px)">
+<div class="roleBox">
+<div class="roleSeal"><div id="rRole"></div><div id="rRoleYomi"></div></div>
+<p id="rMsg"></p>
+</div>
+<button id="reviewBtn" class="review" type="button" onclick="toggleReview()"><span>歴史五問の答え合わせ</span><span style="color:#e3c77a" id="reviewArrow">見る ›</span></button>
+<div id="reviewBox" class="reviewBox"></div>
+<p class="note" style="margin-top:clamp(8px, calc(var(--u)*1.5), 12px);text-align:left">役職は旅の楽しみ方を表すゲーム内の配役です。走力・能力の優劣や責任を示すものではありません。</p>
+<div class="grow" style="min-height:14px"></div>
+<button class="btnMain" type="button" onclick="depart()">出陣する</button>
+</div>
+</section>
+
+<!-- 読み込み中・止まったときの理由 -->
+<section id="boot" class="screen dark on">
+<div class="wrap" style="justify-content:center;text-align:center">
+<div class="kicker">旅ランクエスト 戦国尾張</div>
+<p id="bootMsg" style="margin:18px 0 0;font-size:16px;line-height:1.8">読み込んでいます…</p>
+<button id="bootRetry" class="btnMain" type="button" style="margin-top:24px;display:none" onclick="location.reload()">開き直す</button>
+</div>
+</section>
+
+<!-- 0 ログイン -->
+<section id="login" class="screen dark">
+<div class="wrap" style="justify-content:center;text-align:center">
+<div class="kicker">旅ランクエスト 戦国尾張</div>
+<h1 class="serif" style="margin:14px 0 0;font-weight:800;font-size:34px;letter-spacing:.1em">参陣の受付</h1>
+<p style="margin:18px 0 0;line-height:1.8;font-size:15px">参加するには、旅ラン PORTAL と同じアカウントでのログインが必要です。</p>
+<div style="height:36px"></div>
+<button class="btnMain" type="button" onclick="FB.login()">Googleでログイン</button>
+<p class="note" style="margin-top:12px">メールでログインする人は、旅ラン PORTAL のマイページでログインしてから開いてください。</p>
+<p id="loginMsg" class="note" style="margin-top:8px;color:#e3c77a"></p>
+</div>
+</section>
+
+<!-- 第一待機（受付前） -->
+<section id="wait1" class="screen dark">
+<div style="position:absolute;inset:0;overflow:hidden"><div class="w1bg"></div></div>
+<div class="wrap" style="position:relative;align-items:center;text-align:center">
+<div class="grow" style="flex:.4"></div>
+<div class="kicker" style="color:#e3c77a;letter-spacing:.4em">旅ランクエスト 第二回</div>
+<img class="w1hero" src="QUEST02TITLEv1.jpg" alt="戦国尾張">
+<div id="w1Rite" class="serif" style="margin-top:clamp(6px, calc(var(--u)*1.6), 18px);font-weight:800;font-size:clamp(24px, calc(var(--u)*4.2), 30px);letter-spacing:.12em">出陣の儀</div>
+<div class="w1box">
+<div class="w1row"><span>場所</span><b id="w1Place"></b></div>
+<div class="w1row"><span>受付</span><b id="w1Open"></b></div>
+<div class="w1row"><span>ここから</span><b id="w1Dist"></b></div>
+</div>
+<label class="w1sel">参加する場所<select id="w1Sel" onchange="setPoint(Number(this.value))"></select></label>
+<div class="grow"></div>
+<div class="w1gps">GPS　<b id="w1Gps">まだ開始していません</b></div>
+<button id="w1Btn" class="btnMain" type="button" style="margin-top:10px" onclick="w1Main()">GPSを開始する</button>
+<button id="w1GpsBtn" class="linkBtn" type="button" style="font-size:13px;display:none" onclick="startGeo(true)">GPS再取得</button>
+<button class="manualBtn" type="button" onclick="manualArrive()">GPSが反応しない場合は手動で到着確認<span>補助｜GPSを取得できないときだけ使います</span></button>
+<button id="w1Reh" class="btnMain" type="button" style="margin-top:12px;background:#1c1a17;border:2px solid #e3c77a;color:#e3c77a;font-size:16px;display:none" onclick="startRehearsal()">リハーサルを始める（企画者）</button>
+</div>
+</section>
+
+<!-- 第二待機（配下決定後・全体の出陣を待つ） -->
+<section id="wait2" class="screen dark" onclick="w2Tap()">
+<div class="w2ghost"><div class="kicker">両軍発表</div><i></i><i></i><i></i><i></i></div>
+<div class="w2band">
+<div id="w2Title" class="serif" style="font-weight:800;font-size:22px;letter-spacing:.1em">他の武将の参陣を待て</div>
+<div id="w2Info" style="margin-top:10px;font-size:15px"></div>
+<button id="w2Btn" class="btnMain" type="button" style="margin:14px auto 0;max-width:320px;display:none;background:#1c1a17" onclick="event.stopPropagation();atsutaArrive()">着到（熱田神宮に着いた）</button>
+</div>
+<div class="w2me"><img id="w2Kamon" src="" alt=""><div><div style="font-size:12px;color:#6b6253">そなたの配下と役目</div><div id="w2Me" class="serif" style="font-weight:800;font-size:18px"></div></div></div>
+<div id="w2Tap" class="w2tap">画面をタップして待機する</div>
+</section>
+
+<!-- 両軍発表 -->
+<section id="army" class="screen">
+<div id="amBgA" class="amBg a" style="background-image:url(QUEST02AMBGMAKUv1.jpg)"></div>
+<div id="amBgR" class="amBg r" style="background-image:url(QUEST02AMBGRENGOv1.jpg)"></div>
+<div id="amBgH" class="amBg h" style="background-image:url(QUEST02AMBGHASHIBAv1.jpg)"></div>
+<div id="amVig" class="amVig"></div>
+<!-- 第一幕 静寂 -->
+<div id="amA1" class="amA1" style="opacity:0">ここに<br>二つの軍が<br>結成される</div>
+<!-- 第二幕・第三幕 名乗り -->
+<div id="amRoll" class="amRoll amFade">
+<div id="amKm" class="amKm"></div>
+<div id="amTitle" class="amTitle"></div>
+<div id="amLine" class="amLine"></div>
+<div id="amNames" class="amNames"></div>
+<div class="amCur"><div id="amCurN" class="amCurN"></div><div id="amCurS" class="amCurS"></div></div>
+</div>
+<!-- 第四幕 両軍対峙 -->
+<div id="amFace" class="amFace">
+<div class="amHalf L"><div class="amBg" style="background-image:url(QUEST02AMBGFACEv1.jpg)"></div></div>
+<div class="amHalf R"><div class="amBg" style="background-image:url(QUEST02AMBGFACEv1.jpg)"></div></div>
+<div class="amMid"></div>
+<div class="amFin"><div class="amFin1">両 軍</div><div class="amFin2">布陣完了</div><div id="amSeal" class="amSeal"></div></div>
+</div>
+<!-- 陣立て（保持） -->
+<div id="amJin" class="amJin">
+<div class="amBg on" style="background-image:url(QUEST02AMBGJINv1.jpg);filter:brightness(.8)"></div>
+<div class="amJinBox">
+<div class="amJinT">陣 立 て</div>
+<div class="amJinCols">
+<div class="amJinS L"><b>織田・徳川連合軍</b><div id="amJR" class="amJn"></div></div>
+<div class="amJinMid"></div>
+<div class="amJinS R"><b>羽柴軍</b><div id="amJH" class="amJn"></div></div>
+</div>
+<div class="amJinB"><p class="amNote">密命は無理のない範囲で　走行中はスマートフォンの操作を控え、安全な場所で</p><div id="amWait" class="amWait">まもなく、フォト担当の抽選</div></div>
+</div>
+</div>
+<div id="amIza" class="amIza"><img src="QUEST02IZAv1.jpg" alt="いざ出陣"></div>
+<button id="amSkip" class="amSkip" type="button" onclick="amSkipNow()">演出を飛ばす</button>
+</section>
+
+<!-- 参戦（途中参加・発表のあとに決まった人） -->
+<section id="join" class="screen dark">
+<div class="wrap" style="align-items:center;text-align:center">
+<div class="grow" style="flex:.4"></div>
+<div id="jnPlace" class="kicker"></div>
+<div class="serif" style="margin-top:8px;font-weight:800;font-size:40px;letter-spacing:.14em">参戦</div>
+<img id="jnSil" src="" alt="" style="margin-top:16px;width:min(46vw,190px);height:min(46vw,190px);object-fit:contain;filter:drop-shadow(0 0 16px rgba(255,214,120,.5))">
+<div id="jnArmy" style="margin-top:6px;font-size:15px;color:#e3c77a;font-weight:700"></div>
+<div id="jnBusho" class="heroBusho" style="font-size:32px"></div>
+<div id="jnRole" style="margin-top:4px;font-size:16px"></div>
+<p id="jnMsg" style="margin:18px 0 0;font-size:15px;line-height:1.8"></p>
+<div class="grow"></div>
+<button class="btnMain" type="button" onclick="joinGo()">合流する</button>
+</div>
+</section>
+
+<!-- フォト担当の抽選（両軍発表のあと、全員の画面で同時に） -->
+<section id="lot" class="screen dark">
+<div class="wrap" style="align-items:center;text-align:center">
+<div class="grow" style="flex:.35"></div>
+<div class="kicker" style="color:#e3c77a;letter-spacing:.4em">熱田の記録係</div>
+<div class="serif" style="margin-top:6px;font-weight:800;font-size:clamp(28px, calc(var(--u)*4.6), 36px);letter-spacing:.14em">フォト担当 抽選</div>
+<div class="lotRow">
+<div id="lotR" class="lotBox"><div class="lotHd"><img src="QUEST02KAMONODAv2.png" alt="織田木瓜"><img src="QUEST02KAMONTOKUGAWAv1.png" alt="徳川三つ葉葵"><span>織田・徳川連合軍</span></div><div id="lotRN" class="lotName">　</div></div>
+<div id="lotH" class="lotBox"><div class="lotHd"><img src="QUEST02KAMONHASHIBAv1.png" alt="羽柴五七桐"><span>羽柴軍</span></div><div id="lotHN" class="lotName">　</div></div>
+</div>
+<p id="lotMsg" class="lotMsg"></p>
+<div class="grow"></div>
+<button id="lotBtn" class="btnMain" type="button" style="opacity:0;pointer-events:none;transition:opacity .5s" onclick="lotNext()">主君からの書状を受け取る</button>
+</div>
+</section>
+
+<!-- 密書が届く -->
+<section id="letter" class="screen dark" onclick="openSeal()">
+<div class="wrap" style="align-items:center;text-align:center">
+<div class="grow" style="flex:.5"></div>
+<div id="ltFrom" class="kicker" style="color:#e3c77a;letter-spacing:.3em"></div>
+<div id="ltHead" class="serif" style="margin-top:8px;font-weight:800;font-size:30px;letter-spacing:.14em"></div>
+<div id="ltPaper" class="ltPaper"><img id="ltKamon" src="" alt=""><div class="ltSeal">封</div></div>
+<div class="note" style="margin-top:16px">封を押して開く</div>
+<div class="grow"></div>
+</div>
+</section>
+
+<!-- 密命（中身は QUEST02MISSIONv1.js が作る） -->
+<section id="mission" class="screen paper"><div class="wrap msWrap"><div id="msBox"></div></div></section>
+
+<!-- 出陣の支度 -->
+<section id="hub" class="screen dark">
+<div class="wrap">
+<div class="kicker" style="color:#e3c77a;letter-spacing:.4em">熱田神宮</div>
+<div class="serif" style="text-align:center;margin-top:2px;font-weight:800;font-size:clamp(22px, calc(var(--u)*3.8), 28px);letter-spacing:.14em">出陣の支度</div>
+<div id="hubMe" class="hubMe"></div>
+<div id="hubCards" class="hubCards"></div>
+<div class="grow"></div>
+<p class="note" style="margin:10px 0 0">密命も撮影も任意　走行中はスマートフォンの操作を控え、安全な場所で</p>
+<button class="btnMain" type="button" style="margin-top:10px" onclick="depart2()">旅へ出る</button>
+</div>
+</section>
+<!-- 行軍（区間の移動中） -->
+<section id="march" class="screen dark">
+<div class="wrap mcWrap">
+<div id="mcLeg" class="mcLeg"></div>
+<div class="mcNext"><small>次の目的地</small><b id="mcName"></b><span id="mcSub"></span></div>
+<div id="mcDist" class="mcDist">— <small>km</small></div>
+<div id="mcMap" class="mcMap"><div class="mcMapNote">線は位置関係の目安　道順は案内に従う</div></div>
+<div id="mcPass" class="mcPass"></div>
+<div class="mcGps">GPS　<b id="mcGps">まだ開始していません</b></div>
+<button id="mcBtn" class="btnMain" type="button" style="margin-top:8px" onclick="mcMain()">GPSを開始する</button>
+<button id="mcRe" class="linkBtn" type="button" style="font-size:13px;display:none" onclick="startGeo(true)">GPS再取得</button>
+<button class="manualBtn" type="button" style="margin-top:8px" onclick="mcManual()">GPSが反応しない場合は手動で到着確認<span>補助｜GPSを取得できないときだけ使います</span></button>
+</div>
+</section>
+
+<!-- 着陣（チェックポイント） -->
+<section id="cp" class="screen dark">
+<div class="wrap">
+<div id="cpLeg" class="kicker" style="color:#e3c77a;letter-spacing:.4em">着陣</div>
+<div id="cpName" class="serif" style="text-align:center;margin-top:2px;font-weight:800;font-size:clamp(24px, calc(var(--u)*4.2), 30px);letter-spacing:.14em"></div>
+<p id="cpStory" class="cpStory"></p>
+<div id="cpPhoto" class="cpPhoto"></div>
+<div id="cpCards" class="hubCards"></div>
+<div class="grow"></div>
+<p class="note" style="margin:10px 0 0">問いの答えは、補給のときなど安全な場所で　次の地点へ持ち越してよい</p>
+<button id="cpNextBtn" class="btnMain" type="button" style="margin-top:10px" onclick="cpNext()"></button>
+<button class="linkBtn" type="button" style="font-size:12px;color:#9a917f" onclick="showHub()">熱田の記録を見る</button>
+</div>
+</section>
+
+<input id="shotInput" type="file" accept="image/*" capture="environment" style="display:none">
+
+<!-- 運営（企画者だけ） -->
+<section id="admin" class="screen paper">
+<div class="wrap" style="padding-top:calc(env(safe-area-inset-top) + 24px)">
+<div style="font-size:12px;color:#6b6253">企画者だけに見える画面</div>
+<h1 class="serif" style="margin:2px 0 0;font-weight:800;font-size:24px">出陣の操作</h1>
+<div id="adStats" class="adStats"></div>
+<div id="adPhoto" class="adPhoto"></div>
+<div id="adCp" class="adPhoto"></div>
+<button id="adGo" class="btnMain" type="button" style="margin-top:14px" onclick="adGo()">出陣（両軍発表を始める）</button>
+<div style="display:flex;gap:10px;margin-top:10px">
+<button class="adBtn" type="button" onclick="adUndo()">↶ 1つ戻す</button><button class="adBtn" type="button" onclick="adRedo()">進む ↷</button>
+</div>
+<button id="adOpen" class="adBtn" type="button" style="margin-top:10px;width:100%" onclick="adForce()"></button>
+<button class="adBtn" type="button" style="margin-top:10px;width:100%" onclick="startRehearsal()">リハーサルを始める（見本の武将8人を入れる）</button>
+<div id="adList" class="adList"></div>
+<button class="adBtn" type="button" style="margin-top:12px;width:100%;color:#a8382a;border-color:#a8382a" onclick="adReset()">テストの記録をすべて消す</button>
+<button class="adBtn" type="button" style="margin-top:10px;width:100%" onclick="closeAdmin()">閉じる</button>
+</div>
+</section>
+<button id="adminBtn" type="button" onclick="openAdmin()" hidden>運営</button>
+
+<!-- 配下決定の演出 -->
+<section id="reveal" class="screen">
+<div id="rvWrap" style="position:absolute;inset:0">
+<div id="rvTop" class="rvTop">そなたが仕えるは――</div>
+<div id="rvGrid" class="rvGrid">
+<div class="rvArmyLbl">織田・徳川連合軍</div><div id="rvRowR" class="rvRow"></div>
+<div class="rvArmyLbl" style="margin-top:14px">羽柴軍</div><div id="rvRowH" class="rvRow"></div>
+</div>
+<div id="rvBig" class="rvBig">
+<div id="rvBg" class="rvBg"></div>
+<div class="rvRays"></div>
+<img id="rvKamon" class="rvKamon" src="" alt="">
+<img id="rvSil" class="rvSil" src="" alt="">
+<div id="rvStamp" class="rvStamp"></div>
+<div id="rvName" class="rvName">
+<div id="rvArmy" style="font-size:15px;color:#e3c77a;font-weight:700;letter-spacing:.1em"></div>
+<div id="rvBusho" class="rvNameBig"></div>
+<div id="rvRole" style="margin-top:10px;font-size:18px"></div>
+</div>
+</div>
+</div>
+<div id="rvFlash" class="rvFlash"></div>
+</section>
+<div id="busy" class="busy">配下と役目を定めています…</div>
+
+<script src="QUEST02ASSIGNv3.js"></script>
+<script src="QUEST02MISSIONv3.js"></script>
+<script>
+'use strict';
+/* ---- Firebase とのつなぎ（実体は下の module。#mock を付けると端末の中だけで試せる） ---- */
+var FB={user:null,uid:null,admin:false,offset:0,notice:{},plan:null,roster:{},arrive:{},atsuta:{},ctl:{},priv:null,name:'',
+  now:function(){return Date.now()+FB.offset},
+  mineRoster:function(){return (FB.uid&&FB.roster&&FB.roster[FB.uid])||LOCAL.get('roster')},
+  mine:function(k){return (FB.uid&&FB[k]&&FB[k][FB.uid])||LOCAL.get(k)}};
+/* この端末の記録：送信に失敗しても、ここに残して先へ進み、あとで送り直す */
+var LOCAL={key:function(){return 'quest02DayLocal_'+(FB.uid||'x')},
+  all:function(){try{return JSON.parse(localStorage.getItem(LOCAL.key()))||{}}catch(e){return {}}},
+  get:function(k){var a=LOCAL.all();return a[k]||null},
+  set:function(k,v){var a=LOCAL.all();a[k]=v;try{localStorage.setItem(LOCAL.key(),JSON.stringify(a))}catch(e){}},
+  clear:function(){try{localStorage.removeItem(LOCAL.key())}catch(e){}}};
+FB.ready=new Promise(function(res){FB.resolve=res});
+if(/mock/.test(location.hash)){   /* 確認用：Firebaseを使わず、この端末の中だけで動かす */
+  (function(){var K='quest02DayMock',S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||{roster:{},arrive:{},atsuta:{},ctl:{phase:'wait'}};
+    function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+    function pub(k){FB[k]=S[k];setTimeout(function(){window.onFBChange&&window.onFBChange(k)},0)}
+    FB.user={uid:'me'};FB.uid='me';FB.admin=true;FB.name='テスト武将';FB.notice={date:'2027年1月17日（日）',van:{gather:'03:30',start:'03:45'},main:{start:'08:00'},at:{p2:'09:20',p3:'10:40'}};
+    ['roster','arrive','atsuta','ctl'].forEach(function(k){FB[k]=S[k]});
+    FB.login=function(){};
+    FB.arrive=function(point,how,acc){S.arrive.me={point:point,how:how,acc:acc||0,at:FB.now()};save();pub('arrive');return Promise.resolve()};
+    FB.atsutaArrive=function(how){S.atsuta.me={how:how,at:FB.now()};save();pub('atsuta');return Promise.resolve()};
+    FB.saveMine=function(rec){S.roster.me={name:rec.name,army:rec.army,bushoId:rec.bushoId,roleId:rec.roleId,from:rec.from,method:rec.method,decidedAt:FB.now()};save();pub('roster');return Promise.resolve()};
+    FB.setCtl=function(c){c=JSON.parse(JSON.stringify(c));if(c.at==='SERVER')c.at=FB.now();S.ctl=c;save();pub('ctl');return Promise.resolve()};
+    FB.resetAll=function(){localStorage.removeItem(K);return Promise.resolve()};
+    FB.cpArrive=function(id,v){S.cp=S.cp||{};S.cp[FB.uid]=S.cp[FB.uid]||{};S.cp[FB.uid][id]={how:v.how,at:v.at};FB.cp=S.cp;save();return Promise.resolve()};FB.cp=S.cp||{};
+    FB.saveMission=function(id,v){S.mission=S.mission||{};S.mission[id]=v;save();return Promise.resolve()};
+    FB.putPhoto=function(pid,meta,data){S.photoMeta=S.photoMeta||{};S.photoMeta[pid]=Object.assign({uid:FB.uid,at:Date.now()},meta);FB.photoMeta=S.photoMeta;MOCKPH[pid]=data;save();return new Promise(function(r){setTimeout(r,300)})};
+    var MOCKPH={};FB.getPhoto=function(pid){return Promise.resolve(MOCKPH[pid]||null)};
+    FB.photoMeta=S.photoMeta||{};
+    FB.seed=function(add){for(var id in add){S.roster[id]=Object.assign({decidedAt:FB.now()},add[id]);if(add[id].from===0)S.atsuta[id]={how:'manual',at:FB.now()}}save();pub('roster');pub('atsuta');return Promise.resolve()};
+    FB.resolve();FB.resolve=null;
+  })();
+}
+/* ---------- 定数 ---------- */
+var KEY_BGM='quest02StartBgm', KEY_MINE='quest02StartMineV1', KEY_ALL='quest02StartAssignedV1';
+var BGM_TITLE='QUEST02OPENINGv4.m4a', BGM_DECIDE='QUEST02DECIDEv2.m4a', BGM_RITE='QUEST02MAPBGMv1.m4a';
+var KAMON={oda:'QUEST02KAMONODAv2.png',tokugawa:'QUEST02KAMONTOKUGAWAv1.png',hashiba:'QUEST02KAMONHASHIBAv1.png'};
+var KAMON_ALT={oda:'織田木瓜',tokugawa:'徳川三つ葉葵',hashiba:'羽柴五七桐'};
+var ARMY_NAME={rengo:'織田・徳川連合軍',hashiba:'羽柴軍'};
+var BUSHO_INFO={
+  nobukatsu:{yomi:'おだ のぶかつ',theme:'継承と誇り',kamon:'oda'},
+  ieyasu:{yomi:'とくがわ いえやす',theme:'忍耐と戦略',kamon:'tokugawa'},
+  tadatsugu:{yomi:'さかい ただつぐ',theme:'経験と情報収集',kamon:'tokugawa'},
+  yasumasa:{yomi:'さかきばら やすまさ',theme:'知性と工夫',kamon:'tokugawa'},
+  naomasa:{yomi:'いい なおまさ',theme:'団結と突破力',kamon:'tokugawa'},
+  hideyoshi:{yomi:'はしば ひでよし',theme:'知略と決断',kamon:'hashiba'},
+  nobuyoshi:{yomi:'みよし のぶよし',theme:'挑戦と成長',kamon:'hashiba'},
+  tsuneoki:{yomi:'いけだ つねおき',theme:'信頼と絆',kamon:'hashiba'},
+  nagayoshi:{yomi:'もり ながよし',theme:'勇気と行動力',kamon:'hashiba'},
+  hidemasa:{yomi:'ほり ひでまさ',theme:'経験と的確な判断',kamon:'hashiba'}
+};
+/* 十人の武将の影：絵の中の一人ずつの位置（元の絵 1080×1920 の座標） */
+var FIGS={
+  rengo:{img:'QUEST02OPSILRENGOv1.jpg',cx:[130,340,560,780,975],cy:1030,h:600},
+  hashiba:{img:'QUEST02OPSILHASHIBAv1.jpg',cx:[125,320,520,750,965],cy:1000,h:630}
+};
+var BEAT=60/142;   /* 曲のテンポ 142BPM の1拍（秒） */
+
+/* ---------- 状態 ---------- */
+var quiz=null, sceneNo=0, sceneTimer=null;
+var block='history', qNo=0;
+var hist=[null,null,null,null,null], histLocked=[false,false,false,false,false];
+var pers=[null,null,null,null,null];
+
+/* ---------- 画面切り替え ---------- */
+function show(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});
+  window.scrollTo(0,0);
+  setBgmFor(id);
+  fitScreen();
+  var ab=document.getElementById('adminBtn');if(ab)ab.hidden=!FB.admin||['opening','army','reveal','admin'].indexOf(id)>=0;
+  if(id==='wait1')drawWait1();if(id==='wait2')drawWait2();if(id==='admin')drawAdmin();
+}
+/* iPhoneはブラウザの下のバーが画面に重なるので、下に余白を足す */
+if(/iPhone|iPod/.test(navigator.userAgent))document.documentElement.classList.add('ios');
+/* ボタンまで画面に収まらないときだけ詰める（問いの画面は fitQ が担当） */
+function fitScreen(){
+  ['title','intro','result','wait1','join','login','hub','lot','letter','march','cp'].forEach(function(id){
+    var sc=document.getElementById(id);
+    if(!sc.classList.contains('on'))return;
+    sc.classList.remove('tight');
+    if(sc.scrollHeight>sc.clientHeight+1)sc.classList.add('tight');
+  });
+}
+window.addEventListener('resize',fitScreen);
+
+/* ---------- BGM ---------- */
+var bgmRestart=false, bgm=document.getElementById('bgm'), bgmOn=true, bgmUnlocked=false, bgmSrc='';
+try{bgmOn=localStorage.getItem(KEY_BGM)!=='off'}catch(e){}
+function drawBgmBtn(){
+  var b=document.getElementById('bgmBtn');
+  b.classList.toggle('off',!bgmOn);
+  document.getElementById('bgmLabel').textContent=bgmOn?'BGM ON':'BGM OFF';
+  document.getElementById('bgmWave1').style.display=bgmOn?'':'none';
+  document.getElementById('bgmWave2').style.display=bgmOn?'':'none';
+}
+function wantedSrc(id){return id==='opening'?BGM_TITLE:['intro','question','result','wait2','join','letter','mission','hub','cp'].indexOf(id)>=0?BGM_RITE:null}
+var bgmManual=false;   /* 配下決定の演出中は、曲をこの演出が直接動かす */
+var currentScreen='title';
+function setBgmFor(id){currentScreen=id;syncBgm()}
+function syncBgm(){
+  if(bgmManual)return;
+  var want=wantedSrc(currentScreen);
+  if(!bgmOn||!bgmUnlocked||!want){bgm.pause();return}
+  if(bgmSrc!==want){bgmSrc=want;bgm.loop=(want===BGM_RITE);bgm.src=want;try{bgm.load()}catch(e){}}
+  else if(bgmRestart){try{bgm.currentTime=0}catch(e){}}
+  bgmRestart=false;
+  var p=bgm.play();if(p&&p.catch)p.catch(function(){});
+}
+/* ---------- 配下決定の音声：iPhoneで確実に鳴らすため、最初のタップで準備して先に読み込む ---------- */
+var AC=null, decideBuf=null, decideLoading=false, armyLoading=false;
+function ensureAC(){
+  try{
+    if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();
+      try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
+    if(AC.state==='suspended')AC.resume();
+    var b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);   /* 無音を一瞬鳴らして準備 */
+    if(!decideBuf&&!decideLoading){decideLoading=true;
+      fetch(BGM_DECIDE).then(function(r){return r.arrayBuffer()}).then(function(ab){
+        AC.decodeAudioData(ab,function(buf){decideBuf=buf},function(){decideLoading=false});
+      }).catch(function(){decideLoading=false});}
+    if(!armyBuf&&!armyLoading){armyLoading=true;
+      fetch('QUEST02ARMYv2.m4a').then(function(r){return r.arrayBuffer()}).then(function(ab){
+        AC.decodeAudioData(ab,function(buf){armyBuf=buf},function(){armyLoading=false});
+      }).catch(function(){armyLoading=false});}
+  }catch(e){}
+}
+document.addEventListener('touchend',ensureAC,{passive:true});document.addEventListener('click',ensureAC);
+function toggleBgm(){
+  bgmOn=!bgmOn;bgmUnlocked=true;
+  try{localStorage.setItem(KEY_BGM,bgmOn?'on':'off')}catch(e){}
+  drawBgmBtn();syncBgm();
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)bgm.pause();else syncBgm()});
+drawBgmBtn();
+
+/* ---------- タイトル・オープニング「開戦の刻」 ---------- */
+var opTimers=[];
+['QUEST02OPFLAGSv1.jpg','QUEST02OPFLAGHASHIBAv1.jpg','QUEST02OPSILRENGOv1.jpg','QUEST02OPSILHASHIBAv1.jpg'].forEach(function(u){var i=new Image();i.src=u});
+function startFromTitle(){bgmUnlocked=true;if(bgmSrc===BGM_TITLE){try{bgm.currentTime=0}catch(e){}}show('opening');runOpening();}
+function only(id,soft){   /* 場面の切り替えは拍の頭でパッと替える（soft のときだけふわっと） */
+  var ls=['L0','L1','L2','L3','L3b','L4a','L4','L5'].map(function(x){return document.getElementById(x)});
+  if(!soft)ls.forEach(function(l){l.style.transition='none'});
+  ls.forEach(function(l){l.classList.toggle('on',l.id===id)});
+  if(!soft)setTimeout(function(){ls.forEach(function(l){l.style.transition=''})},40);
+}
+function flash(){var f=document.getElementById('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+/* 武将の影：闇の中から五人を浮かび上がらせる */
+function lit(id,on){document.getElementById(id).classList.toggle('lit',on)}
+/* 曲（142BPM）の小節の頭に合わせて場面を替える。数字は曲の中の秒 */
+var OBAR=4*60/142, OBAR0=0.4525, opWaitTap=false, opRun=0;
+var OP_END=35.933;   /* QUEST02OPENINGv4.m4a の長さ。ここで音が消える */
+function ob(n,beat){return OBAR0+n*OBAR+(beat||0)*OBAR/4}
+function runOpening(){
+  var run=++opRun; opWaitTap=false;
+  document.getElementById('fateBtn').classList.remove('show');
+  only(null);
+  var ev=[
+    [ob(0),function(){only('L0',true)}],
+    [ob(3),function(){only('L1')}],
+    [ob(5),function(){only('L2')}],
+    [ob(7),function(){lit('grpR',false);only('L3')}],[ob(8),function(){lit('grpR',true);flash()}],
+    [ob(10),function(){lit('grpH',false);only('L3b')}],[ob(11),function(){lit('grpH',true);flash()}],
+    [ob(13),function(){only('L4a')}],
+    [ob(17),function(){only('L4')}],
+    [OP_END-0.01,function(){only(null);bgmManual=true}],      /* 音が消えると同時に暗転 */
+    [OP_END+1.5,function(){only('L5',true)}],                  /* しばらくして、浮かび上がる */
+    [OP_END+4.0,function(){opWaitTap=true;document.getElementById('fateBtn').classList.add('show')}]
+  ];
+  var i=0, t0=performance.now(), endedAt=0;
+  function clock(){   /* 曲が鳴っていれば曲の時間、鳴っていなければ時計 */
+    if(bgmOn&&bgmSrc===BGM_TITLE){
+      if(bgm.ended){if(!endedAt)endedAt=performance.now();return OP_END+(performance.now()-endedAt)/1000}
+      if(!bgm.paused&&bgm.currentTime>0)return bgm.currentTime;
+    }
+    return (performance.now()-t0)/1000;
+  }
+  (function tick(){
+    if(run!==opRun||currentScreen!=='opening')return;
+    var t=clock();
+    while(i<ev.length&&t>=ev[i][0]){ev[i][1]();i++}
+    beatFx(t);
+    if(i<ev.length)requestAnimationFrame(tick);
+  })();
+}
+/* テロップだけの場面で、拍ごとに光を脈打たせ、小節の頭で光を走らせる */
+var lastBeat=-1;
+function beatFx(t){
+  var lay=['L4a','L4'].map(function(x){return document.getElementById(x)}).filter(function(l){return l.classList.contains('on')})[0];
+  if(!lay)return;
+  var b=Math.floor((t-OBAR0)/(OBAR/4)+0.001);
+  if(b===lastBeat)return;lastBeat=b;
+  var pu=lay.querySelector('.pulse');pu.className='pulse';void pu.offsetWidth;pu.className='pulse '+(b%4===0?'big':'go');
+  if(b%4===0){var sw=lay.querySelector('.sweep');sw.className='sweep';void sw.offsetWidth;sw.className='sweep go'}
+}
+function endOpening(){opRun++;opWaitTap=false;bgmManual=false;show('intro')}
+
+/* ---------- 問い ---------- */
+function startQuestions(){block='history';qNo=0;show('question');drawQ()}
+function curList(){return block==='history'?quiz.historyQuiz.questions:quiz.questions}
+function drawQ(){
+  var list=curList(), q=list[qNo];
+  document.getElementById('qName').textContent=block==='history'?'歴史五問':'五つの問い';
+  document.getElementById('qCount').textContent=(qNo+1)+' / 5';
+  document.querySelectorAll('#qBar i').forEach(function(i,n){i.classList.toggle('on',n<=qNo)});
+  document.getElementById('qText').textContent=q.prompt;
+  var chosen=block==='history'?hist[qNo]:pers[qNo], locked=block==='history'&&histLocked[qNo];
+  var box=document.getElementById('qOpts');box.innerHTML='';
+  q.options.forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.className='opt'+(chosen===o.id?' sel':'');
+    if(block==='history'){var k=document.createElement('span');k.className='k';k.textContent=o.id;b.appendChild(k)}
+    b.appendChild(document.createTextNode(o.text));
+    if(locked)b.disabled=true;
+    else b.onclick=function(){if(block==='history')hist[qNo]=o.id;else pers[qNo]=o.id;drawQ()};
+    box.appendChild(b);
+  });
+  document.getElementById('qNote').textContent=block==='history'
+    ?(locked?'この問いの答えは確定しています。答え合わせは結果の画面で見られます。':'答え合わせは五問すべてに答えたあとに見られます。')
+    :'正解はありません。心のままに選んでください。';
+  document.getElementById('qNext').disabled=(chosen==null)&&!locked;
+  fitQ();
+}
+/* 選択肢がはみ出すときは、文字と余白を2段階まで小さくする */
+function fitQ(){
+  var sc=document.getElementById('question'), body=document.querySelector('#question .qBody');
+  if(!sc.classList.contains('on'))return;
+  sc.classList.remove('tight','tighter');
+  if(body.scrollHeight>body.clientHeight+1){sc.classList.add('tight');
+    if(body.scrollHeight>body.clientHeight+1)sc.classList.add('tighter');}
+}
+window.addEventListener('resize',fitQ);
+function qNext(){
+  if(block==='history'){histLocked[qNo]=true}
+  advance();
+}
+function qSkip(){
+  if(block==='history'){if(!histLocked[qNo]){hist[qNo]=null;histLocked[qNo]=true}}
+  else pers[qNo]=null;
+  advance();
+}
+function advance(){
+  if(qNo<4){qNo++;drawQ();window.scrollTo(0,0);return}
+  if(block==='history'){block='personal';qNo=0;drawQ();window.scrollTo(0,0);return}
+  decide(false);
+}
+function qBack(){
+  if(qNo>0){qNo--;drawQ();return}
+  if(block==='personal'){block='history';qNo=4;drawQ();return}
+  show('intro');
+}
+function skipAll(){hist=[null,null,null,null,null];histLocked=[true,true,true,true,true];pers=[null,null,null,null,null];decide(true)}
+
+/* ---------- 配下と役職を決める（一度だけ） ---------- */
+/* 配下決定の演出：曲（142BPM）の第27小節から4小節流し、第31小節の頭で止めて「決定」 */
+var BAR=4*60/142, RV_LEN=6.761;   /* QUEST02DECIDEv1.m4a：この秒数で曲が止まり、決定の音が鳴る */
+var SIL={nobukatsu:'QUEST02SILNOBUKATSUv1.png',ieyasu:'QUEST02SILIEYASUv1.png',tadatsugu:'QUEST02SILTADATSUGUv1.png',yasumasa:'QUEST02SILYASUMASAv1.png',naomasa:'QUEST02SILNAOMASAv1.png',
+  hideyoshi:'QUEST02SILHIDEYOSHIv1.png',nobuyoshi:'QUEST02SILNOBUYOSHIv1.png',tsuneoki:'QUEST02SILTSUNEOKIv1.png',nagayoshi:'QUEST02SILNAGAYOSHIv1.png',hidemasa:'QUEST02SILHIDEMASAv1.png'};
+Object.keys(SIL).forEach(function(k){var i=new Image();i.src=SIL[k]});
+/* 光が走る順：上の段（連合軍）を左から右、下の段（羽柴軍）を右から左 */
+var RING=['nobukatsu','ieyasu','tadatsugu','yasumasa','naomasa','hidemasa','nagayoshi','tsuneoki','nobuyoshi','hideyoshi'];
+var FLAG={rengo:'QUEST02OPFLAGSv1.jpg',hashiba:'QUEST02OPFLAGHASHIBAv1.jpg'};
+function buildGrid(){
+  var rows={rengo:document.getElementById('rvRowR'),hashiba:document.getElementById('rvRowH')};
+  if(rows.rengo.children.length)return;
+  QUEST02ASSIGN.BUSHO.forEach(function(b){
+    var t=document.createElement('div');t.className='rvTile';t.id='rvT_'+b.id;
+    var im=document.createElement('img');im.src=SIL[b.id];im.alt=b.name;t.appendChild(im);
+    var sp=document.createElement('span');sp.textContent=b.name.replace('（秀次）','');t.appendChild(sp);
+    rows[b.army].appendChild(t);
+  });
+}
+/* 長い名前（三好信吉（秀次）など）も1行に収まる大きさにする */
+function fitName(el,name,max){var w=Math.min(window.innerWidth,440)-32;el.style.fontSize=Math.min(max,Math.floor(w/(name.length+1.1)))+'px'}
+function playReveal(rec){
+  buildGrid();
+  var grid=document.getElementById('rvGrid'),top=document.getElementById('rvTop'),big=document.getElementById('rvBig');
+  var st=document.getElementById('rvStamp'),nm=document.getElementById('rvName');
+  grid.style.opacity=1;top.style.opacity=1;big.className='rvBig';st.className='rvStamp';st.innerHTML=sealHTML('決定',-8);nm.className='rvName';
+  function fillBig(){   /* 同時に決まった人と重なって決め直したときも、最後の値で描く */
+    var b=QUEST02ASSIGN.BUSHO.filter(function(x){return x.id===rec.bushoId})[0];
+    var role=quiz.roles.filter(function(x){return x.roleKey===rec.roleId})[0];
+    var info=BUSHO_INFO[rec.bushoId];
+    document.getElementById('rvBg').style.backgroundImage='url('+FLAG[rec.army]+')';
+    var km=document.getElementById('rvKamon');km.src=KAMON[info.kamon];km.alt=KAMON_ALT[info.kamon];
+    var sl=document.getElementById('rvSil');sl.src=SIL[rec.bushoId];sl.alt=b.name+'の影';
+    document.getElementById('rvArmy').textContent=ARMY_NAME[rec.army];
+    document.getElementById('rvBusho').innerHTML=esc(b.name)+'<span style="font-size:.5em;margin-left:.2em">配下</span>';
+    fitName(document.getElementById('rvBusho'),b.name,48);
+    document.getElementById('rvRole').innerHTML='役職　<b style="color:#ff6b55;font-size:1.35em">'+esc(role.name)+'</b><span style="font-size:.8em;color:#cfc6b4">（'+esc(role.reading)+'）</span>';
+  }
+  fillBig();
+  bgmManual=true;show('reveal');
+  /* まず「そなたが仕えるは……」だけを静かに見せ、2秒後に武将が並ぶ */
+  top.textContent='そなたが仕えるは……';top.classList.add('intro');grid.style.opacity=0;
+  var useAudio=bgmOn, clip=document.getElementById('clip'), waSrc=null, waStart=0;
+  bgm.pause();      /* 出陣の儀の曲は止めておき、結果の画面でそのまま再開する */
+  if(useAudio&&AC&&decideBuf){      /* 先に読み込んだ音声を Web Audio で鳴らす */
+    try{if(AC.state==='suspended')AC.resume();waSrc=AC.createBufferSource();waSrc.buffer=decideBuf;waSrc.connect(AC.destination);
+      waStart=AC.currentTime+0.05;waSrc.start(waStart)}catch(e){waSrc=null}
+  }
+  if(useAudio&&!waSrc){              /* 読み込みが間に合わなかったときの予備 */
+    clip.src=BGM_DECIDE;try{clip.load()}catch(e){}
+    var p=clip.play();if(p&&p.catch)p.catch(function(){});
+  }
+  var LEAD=2.0, shown=false;
+  /* 光の歩み：2小節は八分音符、3小節目は四分音符、4小節目は二分音符で止まる */
+  var E=BAR/8, steps=[];
+  for(var i=0;i<16;i++)steps.push(i*E);
+  for(var j=0;j<4;j++)steps.push(2*BAR+j*BAR/4);
+  steps.push(3*BAR);steps.push(3*BAR+BAR/2);
+  var n=steps.length, startIdx=0;
+  var t0=performance.now(), dur=RV_LEN*1000, done=false, cur=-1;
+  function elapsed(){   /* 武将が並ぶ瞬間を0とする */
+    if(waSrc&&AC.state==='running')return (AC.currentTime-waStart-LEAD)*1000;
+    if(useAudio&&!clip.paused&&clip.currentTime>0)return (clip.currentTime-LEAD)*1000;
+    return performance.now()-t0-LEAD*1000;
+  }
+  function tick(){
+    if(done)return;
+    var e=elapsed();
+    if(e<0){requestAnimationFrame(tick);return}
+    if(!shown){shown=true;top.classList.remove('intro');grid.style.opacity=1;startIdx=((RING.indexOf(rec.bushoId)-(n-1))%10+10)%10}
+    if(e>=dur){cut();return}
+    var k=0;while(k+1<n&&steps[k+1]*1000<=e)k++;
+    if(k!==cur){cur=k;var id=RING[(startIdx+k)%10];
+      document.querySelectorAll('.rvTile.hot').forEach(function(x){x.classList.remove('hot')});
+      document.getElementById('rvT_'+id).classList.add('hot');}
+    requestAnimationFrame(tick);
+  }
+  function cut(){
+    done=true;
+    /* 曲の停止と決定の音は音声ファイルの中に入っている */
+    fillBig();grid.style.opacity=0;top.style.opacity=0;
+    var f=document.getElementById('rvFlash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+    big.className='rvBig on';
+    var w=document.getElementById('rvWrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');
+    setTimeout(function(){var sv=st.firstChild;if(sv){sv.classList.add('press');if(bgmOn)setTimeout(function(){sealSnd()},290)}},900);   /* 一拍おいてから押す */
+    setTimeout(function(){nm.className='rvName on'},850);
+    setTimeout(function(){bgmManual=false;drawResult(FB.mineRoster()||rec)},5200);
+  }
+  requestAnimationFrame(tick);
+}
+function drawResult(rec){
+  var b=QUEST02ASSIGN.BUSHO.filter(function(x){return x.id===rec.bushoId})[0];
+  var info=BUSHO_INFO[rec.bushoId], role=quiz.roles.filter(function(x){return x.roleKey===rec.roleId})[0];
+  var k=document.getElementById('rKamon');k.src=KAMON[info.kamon];k.alt=KAMON_ALT[info.kamon];
+  var sv=document.getElementById('rSil');sv.src=SIL[rec.bushoId];sv.alt=b.name+'の影';
+  document.getElementById('rArmy').textContent=ARMY_NAME[rec.army];
+  document.getElementById('rBusho').innerHTML=esc(b.name)+'<span style="font-size:.45em;margin-left:.25em">配下</span>';
+  document.getElementById('rHeroBg').style.backgroundImage='url('+FLAG[rec.army]+')';
+  fitName(document.getElementById('rBusho'),b.name,46);
+  document.getElementById('rSub').textContent=info.yomi+'　'+info.theme;
+  document.getElementById('rRole').textContent=role.name;
+  document.getElementById('rRoleYomi').textContent=role.reading;
+  document.getElementById('rMsg').textContent=role.resultMessage;
+  /* 答え合わせ（本人だけ） */
+  var qs=quiz.historyQuiz.questions, h=rec.history||((FB.priv||LOCAL.get('priv'))&&(FB.priv||LOCAL.get('priv')).history?(FB.priv||LOCAL.get('priv')).history.split(',').map(function(x){return x||null}):[]), html='';
+  var answered=h.some(function(x){return x!=null});
+  document.getElementById('reviewBtn').style.display=answered?'flex':'none';
+  qs.forEach(function(q,i){
+    var right=q.options.filter(function(o){return o.id===q.correctAnswer})[0].text;
+    var mineOpt=q.options.filter(function(o){return o.id===h[i]})[0];
+    var mark=h[i]==null?'<span>飛ばした</span>':(h[i]===q.correctAnswer?'<span class="ok">正解</span>':'<span class="ng">ちがう答え（'+esc(mineOpt.text)+'）</span>');
+    html+='<p><b>第'+(i+1)+'問</b>　'+mark+'<br>'+esc(q.prompt)+'<br>答え：'+esc(right)+'<br><span style="color:#cfc6b4">'+esc(q.explanation)+'</span></p>';
+  });
+  document.getElementById('reviewBox').innerHTML=html;
+  document.getElementById('reviewBox').classList.remove('on');
+  document.getElementById('reviewArrow').textContent='見る ›';
+  show('result');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toggleReview(){var b=document.getElementById('reviewBox');b.classList.toggle('on');document.getElementById('reviewArrow').textContent=b.classList.contains('on')?'閉じる':'見る ›'}
+/* ====================================================================
+   当日の受付・待機・両軍発表（Firebase の tabirunDay/quest02 を使う）
+   ==================================================================== */
+var PT=[  /* 地点（QUEST02CPv2.json と同じ値。p0 阿久比は座標未定のため位置の確認なし） */
+  {n:'阿久比',lat:null,lng:null},
+  {n:'熱田神宮 東門',lat:35.124820,lng:136.9096856},
+  {n:'名古屋城',lat:35.1868206,lng:136.8995961},
+  {n:'清洲城',lat:35.2173151,lng:136.8422930},
+  {n:'岩倉',lat:35.2781224,lng:136.8739253},
+  {n:'小牧山城',lat:35.2924831,lng:136.9134216}
+];
+var RADIUS=80, OPEN_BEFORE=30*60*1000, KEY_POINT='quest02DayPoint';
+var DAY={point:1};
+function riteName(p){return p===0?'先遣の儀':p===1?'出陣の儀':'参戦の儀'}
+function riteChapter(p){return p===0?'先遣　阿久比':p===1?'第一章　熱田':'参戦　'+PT[p].n}
+function applyRite(){
+  var p=DAY.point;
+  document.getElementById('w1Rite').textContent=riteName(p);
+  document.getElementById('inKick').textContent='旅ランクエスト 戦国尾張　'+PT[p].n.replace(' 東門','');
+  document.getElementById('inH1').textContent=riteName(p);
+  document.getElementById('op5k').textContent=riteChapter(p);
+  document.getElementById('op5t').textContent=riteName(p);
+}
+/* ---- 時刻（第三回軍議の告知を正とする。端末の時計ではなくサーバーの時計） ---- */
+function hm(ms){var d=new Date(ms);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function eventDay(){var d=(FB.notice&&FB.notice.date)||'',m=d.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);return m?[+m[1],+m[2]-1,+m[3]]:null}
+function hmToMs(t){var day=eventDay();if(!day||!/^\d\d:\d\d$/.test(t||''))return null;var a=t.split(':');return new Date(day[0],day[1],day[2],+a[0],+a[1]).getTime()}
+function openAt(p){var N=FB.notice||{};
+  if(p===0){var g=hmToMs(N.van&&N.van.gather),s=hmToMs(N.van&&N.van.start);return g!=null?g:(s!=null?s-OPEN_BEFORE:null)}
+  if(p===1){var s1=hmToMs(N.main&&N.main.start);return s1!=null?s1-OPEN_BEFORE:null}
+  var a=hmToMs(N.at&&N.at['p'+p]);return a!=null?a-OPEN_BEFORE:null}
+function isOpen(p){if(FB.ctl&&FB.ctl.forceOpen)return true;var o=openAt(p);return o!=null&&FB.now()>=o}
+function departAt(){return hmToMs(FB.notice&&FB.notice.main&&FB.notice.main.start)}
+/* ---- GPS（旅ラン第一回と同じ方式） ----
+   本人のタップで開始。低精度の監視＋高精度の取得を併用。
+   目的地から50m以内・精度50m以内を2回続けて確認したら「到着を認定する」が押せる。自動では進めない。
+   GPSが取れなくても、手動の到着確認でいつでも進める。 */
+var GEO_R=50, GEO_ACC=50;
+var geoW=null, geo=null, geoErr=0, geoUser=false, geoCnt=0, geoLastT=0, geoKey='', geoReady=false, geoMsg='まだ開始していません';
+function geoTarget(){if(currentScreen==='march'){var C=mcCp();return C&&C.lat!=null?C:null}var P=PT[currentScreen==='wait2'?1:DAY.point];return P&&P.lat!=null?P:null}
+function geoKeyNow(){return currentScreen==='march'?'m'+(LOCAL.get('leg')||''):(currentScreen==='wait2'?1:DAY.point)+''}
+function geoPos(pos){
+  geo={lat:pos.coords.latitude,lng:pos.coords.longitude,acc:isFinite(pos.coords.accuracy)?pos.coords.accuracy:999,t:pos.timestamp||Date.now()};geoErr=0;
+  checkPass();var T=geoTarget(),key=geoKeyNow();
+  if(key!==geoKey){geoKey=key;geoCnt=0;geoLastT=0;geoReady=false}
+  if(!T){geoMsg='GPS接続 OK';refreshGeo();return}
+  var d=distM(geo.lat,geo.lng,T.lat,T.lng);
+  if(geo.acc<=GEO_ACC&&d<=GEO_R){
+    if(geoLastT===0||geo.t-geoLastT>=800){geoCnt++;geoLastT=geo.t}
+    if(geoCnt>=2)geoReady=true;
+    geoMsg=geoReady?'到着を確認しました｜認定ボタンを押してください':'到着確認中 '+geoCnt+'/2';
+  }else{
+    if(!geoReady){geoCnt=0;geoLastT=0}
+    geoMsg=geoReady?'到着を確認しました｜認定ボタンを押してください':geo.acc>GEO_ACC?'GPS接続 OK｜精度が上がるのを待っています':d<=100?'まもなく到着｜あと約'+Math.round(d)+'m':'GPS接続 OK｜目的地へ接近中';
+  }
+  refreshGeo();
+}
+function geoFail(e){
+  geoErr=(e&&e.code)||1;
+  geoMsg=geoErr===1?(geo?'位置情報を一時的に取得できません｜GPS再取得を押してください':'位置情報が許可されていません｜手動で到着確認できます'):'GPS検索中｜再取得しています';
+  refreshGeo();
+}
+function refreshGeo(){drawWait1();drawWait2();drawMarch()}
+function startGeo(fromUser){
+  if(fromUser)geoUser=true;
+  if(!geoUser)return;
+  if(!window.isSecureContext||!navigator.geolocation){geoMsg='この画面ではGPSを使えません｜手動で到着確認できます';refreshGeo();return}
+  if(geoW!=null){if(!fromUser)return;try{navigator.geolocation.clearWatch(geoW)}catch(e){}geoW=null}
+  geoMsg='GPSを検索しています…';refreshGeo();
+  try{geoW=navigator.geolocation.watchPosition(geoPos,geoFail,{enableHighAccuracy:false,timeout:60000,maximumAge:5000})}catch(e){geoW=null}
+  try{navigator.geolocation.getCurrentPosition(geoPos,function(e){
+      if(e&&e.code===1){geoFail(e);return}
+      try{navigator.geolocation.getCurrentPosition(geoPos,geoFail,{enableHighAccuracy:true,timeout:30000,maximumAge:0})}catch(_){}
+    },{enableHighAccuracy:false,timeout:12000,maximumAge:10000})}catch(e){}
+  setTimeout(function(){if(!geoUser)return;try{navigator.geolocation.getCurrentPosition(geoPos,function(e){if(e&&e.code===1)geoFail(e)},{enableHighAccuracy:true,timeout:30000,maximumAge:0})}catch(e){}},1200);
+}
+function stopGeo(){if(geoW!=null){try{navigator.geolocation.clearWatch(geoW)}catch(e){}geoW=null}geoReady=false;geoCnt=0;geoLastT=0;geoKey=''}
+function distM(a,b,c,d){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(s))}
+function nearInfo(p){var P=PT[p];
+  if(FB.ctl&&FB.ctl.forceOpen)return {ok:true,txt:'リハーサル中は確認なし'};
+  if(P.lat==null)return {ok:true,txt:'位置の確認なし'};
+  if(!geo)return {ok:false,txt:geoUser?'位置を確かめています':'GPSを開始すると表示'};
+  var d=distM(geo.lat,geo.lng,P.lat,P.lng);
+  return {ok:geoReady,txt:d<1000?'約'+Math.max(10,Math.round(d/10)*10)+'m':'約'+(d/1000).toFixed(1)+'km'}}
+/* ---- 手動の到着確認（第一回と同じ二段階。いつでも押せる） ---- */
+function closeCf(){var o=document.getElementById('cfOv');if(o)o.remove()}
+function openCf(title,place,okLabel,onOk){
+  closeCf();var o=document.createElement('div');o.id='cfOv';o.className='cfOv';
+  o.innerHTML='<div class="cfCard"><div style="font-size:11px;letter-spacing:.2em;color:#a8382a;font-weight:700">手動の到着確認</div><h2>'+esc(title)+'</h2><div class="cfTx">GPSが反応しない場合だけ使ってください<br>地点名を確かめてから確定してください</div><div class="cfPl">'+esc(place)+'</div><button class="cfOk" type="button">'+esc(okLabel)+'</button><button class="cfNo" type="button">キャンセル</button></div>';
+  o.querySelector('.cfOk').onclick=function(){closeCf();onOk()};
+  o.querySelector('.cfNo').onclick=closeCf;
+  document.body.appendChild(o);
+}
+/* ---- 第一待機 ---- */
+function initialPoint(){
+  var o=null;try{o=localStorage.getItem(KEY_POINT)}catch(e){}
+  if(o!=null&&/^[0-5]$/.test(o))return Number(o);
+  var f=FB.plan&&FB.plan.from;return (typeof f==='number'&&f>=0&&f<=5)?f:1}
+function setPoint(p){DAY.point=p;try{localStorage.setItem(KEY_POINT,String(p))}catch(e){}applyRite();drawWait1()}
+function drawWait1(){
+  if(currentScreen!=='wait1')return;
+  var p=DAY.point,sel=document.getElementById('w1Sel');
+  if(!sel.options.length)PT.forEach(function(P,i){var o=document.createElement('option');o.value=i;o.textContent=(i===0?'阿久比（先遣隊）':i===1?'熱田神宮（本隊）':P.n+'（途中参加）');sel.appendChild(o)});
+  sel.value=String(p);
+  document.getElementById('w1Place').textContent=PT[p].n;
+  var o=openAt(p),open=isOpen(p),n=nearInfo(p);
+  var left=o==null?0:o-FB.now(),od=o==null?null:new Date(o);
+  document.getElementById('w1Open').textContent=open?'受付中':o==null?'時刻の発表を待っています':left>12*3600e3?(od.getMonth()+1)+'月'+od.getDate()+'日 '+hm(o)+'から':hm(o)+'から（あと'+Math.max(1,Math.ceil(left/60000))+'分）';
+  document.getElementById('w1Dist').textContent=n.txt;
+  var noGps=PT[p].lat==null||(FB.ctl&&FB.ctl.forceOpen);
+  /* 基本はGPS。主ボタンは「GPSを開始する」→「到着を認定する」と変わる。受付の時刻では止めない（時刻は案内だけ） */
+  var btn=document.getElementById('w1Btn'),needStart=!noGps&&!geoUser;
+  btn.textContent=needStart?'GPSを開始する':'到着を認定する';
+  btn.disabled=!needStart&&!n.ok;
+  document.getElementById('w1Gps').textContent=noGps?n.txt:geoMsg;
+  document.getElementById('w1GpsBtn').style.display=(!noGps&&geoUser&&!n.ok)?'block':'none';
+  document.getElementById('w1Reh').style.display=(FB.admin&&!(FB.ctl&&FB.ctl.forceOpen))?'block':'none';
+}
+setInterval(function(){drawWait1();drawWait2()},15000);
+var arriving=false;
+function doArrive(how){
+  if(arriving)return;arriving=true;document.getElementById('w1Btn').disabled=true;   /* 二重押し防止 */
+  /* まずこの端末に記録して、すぐ儀式へ進む。送信は裏で行う（失敗しても止めない） */
+  LOCAL.set('arrive',{point:DAY.point,how:how,acc:Math.round((geo&&geo.acc)||0),at:FB.now()});
+  arriving=false;stopGeo();show('title');
+  pushPending();
+}
+function w1Main(){if(document.getElementById('w1Btn').textContent==='GPSを開始する'){startGeo(true);return}doArrive('gps')}
+function manualArrive(){openCf('手動で到着を認定しますか？',PT[DAY.point].n,'この地点への到着を確定する',function(){doArrive('manual')})}
+/* ---- 送れていない記録を送り直す（10秒ごと） ---- */
+var pushing=false;
+function pushPending(){
+  if(pushing||!FB.uid||!FB.arrive)return;pushing=true;var jobs=[];
+  var a=LOCAL.get('arrive');if(a&&!(FB.arrive&&FB.arrive[FB.uid]))jobs.push(FB.arrive(a.point,a.how,a.acc).catch(function(){}));
+  var t=LOCAL.get('atsuta');if(t&&!(FB.atsuta&&FB.atsuta[FB.uid]))jobs.push(FB.atsutaArrive(t.how,t.acc).catch(function(){}));
+  var r=LOCAL.get('roster');if(r&&!(FB.roster&&FB.roster[FB.uid]))jobs.push(FB.saveMine(r,LOCAL.get('priv')).catch(function(){}));
+  if(FB.cpArrive){Object.keys(LOCAL.all()).forEach(function(k){if(!/^cp_p\d$/.test(k))return;var v=LOCAL.get(k);if(v.sent)return;var id=k.slice(3);
+    jobs.push(FB.cpArrive(id,v).then(function(){var cur=LOCAL.get(k);if(cur){cur.sent=true;LOCAL.set(k,cur)}}).catch(function(){}))})}
+  if(FB.saveMission&&window.MS){var all=LOCAL.all();Object.keys(all).forEach(function(k){if(k.indexOf('ms_')!==0)return;var v=all[k];if(v.sentAt===v.at)return;var id=k.slice(3);
+    jobs.push(FB.saveMission(id,{state:v.state,ok:v.ok==null?null:v.ok,ans:v.ans||'',at:v.at}).then(function(){var cur=LOCAL.get(k);if(cur&&cur.at===v.at){cur.sentAt=v.at;LOCAL.set(k,cur)}}).catch(function(){}))})}
+  if(FB.putPhoto&&window.PHOTOS){PHOTOS.forEach(function(p){if(p.sent||!p.data||p.busy)return;p.busy=true;var r2=FB.mineRoster()||{};
+    jobs.push(FB.putPhoto(p.pid,{kind:p.kind,mission:p.mission,slot:p.slot,name:(r2.name||FB.name||'').slice(0,20),army:r2.army||'',bushoId:r2.bushoId||''},p.data).then(function(){p.busy=false;markSent(p.pid)},function(){p.busy=false}))})}
+  Promise.all(jobs).then(function(){pushing=false})}
+setInterval(pushPending,10000);
+/* ---- 配下を決める（全員の名簿を見て、一人ずつ確定） ---- */
+function rosterList(exceptMe){var out=[];for(var u in FB.roster){if(exceptMe&&u===FB.uid)continue;var r=FB.roster[u];out.push({id:u,army:r.army,bushoId:r.bushoId,roleId:r.roleId,decidedAt:r.decidedAt||0})}return out}
+var myRec=null;
+function decide(skippedAll){
+  if(FB.mineRoster()){drawResult(FB.mineRoster());return}   /* 確定済みなら引き直さない */
+  var anyHist=hist.some(function(x){return x!=null});
+  var useHist=(skippedAll||!anyHist)?null:hist, usePers=skippedAll?null:pers;
+  var r=QUEST02ASSIGN.assign({quiz:quiz,assigned:rosterList(true),history:useHist,personal:usePers});
+  myRec={army:r.army,bushoId:r.bushoId,roleId:r.roleId,from:DAY.point,method:r.method,name:FB.name,history:hist,personal:pers};
+  playReveal(myRec);
+  var priv={historyCorrect:r.historyCorrect,gunshiEligible:r.gunshiEligible,history:hist.map(function(x){return x||''}).join(','),personal:pers.map(function(x){return x||''}).join(',')};
+  LOCAL.set('roster',{name:myRec.name,army:myRec.army,bushoId:myRec.bushoId,roleId:myRec.roleId,from:myRec.from,method:myRec.method,decidedAt:FB.now()});LOCAL.set('priv',priv);
+  FB.saveMine(myRec,priv).then(function(){setTimeout(function(){checkConflict(useHist,usePers)},600)})
+    .catch(function(){/* 送れなくても先へ進む。あとで送り直す */});
+}
+/* 同時に決まった人と重なったときだけ、先に決まった人を優先して決め直す */
+function checkConflict(useHist,usePers){
+  var me=FB.roster[FB.uid];if(!me)return;
+  var all=rosterList(false),total=all.length;
+  var earlier=all.filter(function(x){return x.id!==FB.uid&&(x.decidedAt<me.decidedAt||(x.decidedAt===me.decidedAt&&x.id<FB.uid))});
+  var clash=earlier.some(function(x){return x.bushoId===me.bushoId&&(total<=10||x.roleId===me.roleId)});
+  if(!clash)return;
+  var r=QUEST02ASSIGN.assign({quiz:quiz,assigned:earlier,history:useHist,personal:usePers});
+  myRec.army=r.army;myRec.bushoId=r.bushoId;myRec.roleId=r.roleId;
+  FB.saveMine(myRec,null).catch(function(){});
+}
+/* ---- 出陣する（結果の画面のボタン） ---- */
+function depart(){
+  var r=FB.mineRoster();if(!r)return;
+  var c=FB.ctl||{};
+  if(r.from>=2||(c.phase==='reveal'&&!(r.decidedAt<=c.at))){showJoin(r);return}
+  if(c.phase==='reveal'){afterReveal();return}
+  show('wait2');drawWait2();
+}
+/* ================= v24 両軍発表のあと ================= */
+var LOT_LEN=6.8, MS=null, msCur=null;   /* 抽選の開始は lotAt()（両軍発表の時刻表の最後） */
+function afterReveal(){   /* 出陣の合図が出たあとの行き先（読み込み直しても同じ所へ） */
+  var c=FB.ctl||{},el=(FB.now()-c.at)/1000;
+  if(LOCAL.get('lotSeen')){showHub();return}
+  if(el>=lotAt()){showLot();return}
+  playArmy();
+}
+/* フォト担当：両軍から1名ずつ。合図の時刻と名簿から計算するので、全員の画面で同じ結果になる */
+function hashStr(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return x>>>0}
+function photoPick(){var c=FB.ctl||{},M=armyMembers(),out={};
+  ['rengo','hashiba'].forEach(function(a){var ids=M[a].map(function(r){return r.id}).sort();
+    out[a]=ids.length?M[a].filter(function(r){return r.id===ids[hashStr(String(c.at)+'|'+a+'|'+(c.photoSeq||0))%ids.length]})[0]:null;
+    out[a+'All']=M[a]});return out}
+function amPhoto(){var P=photoPick();return (P.rengo&&P.rengo.id===FB.uid)||(P.hashiba&&P.hashiba.id===FB.uid)}
+var lotRun=0;
+function showLot(){
+  amStopSound();bgmRestart=true;var run=++lotRun,c=FB.ctl||{},P=photoPick(),t0=c.at+lotAt()*1000;
+  bgmManual=false;show('lot');
+  var btn=document.getElementById('lotBtn');btn.style.opacity=0;btn.style.pointerEvents='none';
+  var msg=document.getElementById('lotMsg');msg.innerHTML='';
+  var side=[['rengo','lotR','lotRN',3.4],['hashiba','lotH','lotHN',4.8]];
+  side.forEach(function(s){document.getElementById(s[1]).classList.remove('hit')});
+  var lastTick=0;
+  (function tick(){
+    if(run!==lotRun||currentScreen!=='lot')return;
+    var t=(FB.now()-t0)/1000;
+    side.forEach(function(s){var all=P[s[0]+'All'],box=document.getElementById(s[1]),nm=document.getElementById(s[2]);
+      if(!all.length){nm.textContent='（参陣なし）';return}
+      if(t>=s[3]){if(!box.classList.contains('hit')){box.classList.add('hit');nm.textContent=P[s[0]].name||'名無しの武将';try{QMISSION.se('seal')}catch(e){}}return}
+      var speed=t<1.5?70:t<s[3]-.8?130:260,k=Math.floor(Math.max(0,t)*1000/speed);
+      nm.textContent=(all[k%all.length].name||'名無しの武将');
+      if(k!==lastTick){lastTick=k;if(s[0]==='hashiba'||t<s[3]){try{QMISSION.se('tick')}catch(e){}}}});
+    if(t>=5.4&&!msg.innerHTML){msg.innerHTML=amPhoto()?'<b>そなたがフォト担当だ</b><br>熱田の姿を、両軍の記録として残せ':'両軍の記録係が決まった<br>そなたには、主君から密書が届いている'}
+    if(t>=LOT_LEN){btn.style.opacity=1;btn.style.pointerEvents='auto';return}
+    requestAnimationFrame(tick);
+  })();
+}
+function lotNext(){LOCAL.set('lotSeen',FB.now());openLetter()}
+/* ---- 自分の密書 ---- */
+function myItem(){var r=FB.mineRoster();if(!MS||!r)return null;
+  return MS.items.filter(function(x){return x.bushoId===r.bushoId&&x.roleId===r.roleId})[0]||null}
+function msState(id){return LOCAL.get('ms_'+id)}
+function msSave(id,rec){rec.at=FB.now();LOCAL.set('ms_'+id,rec);pushPending()}
+function bushoName(id){var b=QUEST02ASSIGN.BUSHO.filter(function(x){return x.id===id})[0];return b?b.name:''}
+function openLetter(){
+  var it=myItem();if(!it){showHub();return}
+  var st=msState(it.id);if(st&&(st.state==='done'||st.state==='skip')){showHub();return}
+  var r=FB.mineRoster();
+  document.getElementById('ltFrom').textContent=bushoName(r.bushoId)+'より';
+  document.getElementById('ltHead').textContent=it.label+'が届いた';
+  var k=document.getElementById('ltKamon');k.src=KAMON[BUSHO_INFO[r.bushoId].kamon];k.alt=KAMON_ALT[BUSHO_INFO[r.bushoId].kamon];
+  document.getElementById('ltPaper').classList.remove('open');
+  if(!st)msSave(it.id,{state:'opened'});
+  show('letter');
+}
+var sealing=false;
+function openSeal(){if(sealing||currentScreen!=='letter')return;sealing=true;ensureAC();try{QMISSION.se('seal')}catch(e){}
+  document.getElementById('ltPaper').classList.add('open');
+  setTimeout(function(){sealing=false;var it=myItem();if(it)openMission(it,false);else showHub()},550)}
+function openMission(it,isCommon){
+  var r=FB.mineRoster(),st=msState(it.id);
+  if(msCur){try{msCur.leave()}catch(e){}msCur=null}
+  if(!window.QMISSION){alert('密命の部品を読み込めませんでした。通信が戻ったら開き直してください');showHub();return}
+  show('mission');
+  var kick=isCommon?'全員への'+it.label:(bushoName(r.bushoId)+'より　'+it.label);
+  if(!st||st.state==='opened')msSave(it.id,{state:'doing'});
+  msCur=QMISSION.mount(document.getElementById('msBox'),it,{kicker:kick,backLabel:'出陣の支度へ',
+    showDone:(st&&(st.state==='done'||st.state==='skip'))?st:null,
+    onPhoto:function(file,item){return queuePhoto(file,{kind:item.common?'common':'secret',mission:item.id,slot:''})},
+    onFinish:function(res){msSave(it.id,{state:res.state,ok:res.ok,ans:String(res.ans||'').slice(0,200)})},
+    onBack:function(){showHub()}});
+  fitScreen();
+}
+/* ---- 出陣の支度 ---- */
+function showHub(){
+  var r=FB.mineRoster();if(!r){show('title');return}
+  bgmManual=false;show('hub');drawHub();
+}
+function stLabel(st){return !st||st.state==='opened'||st.state==='doing'?['未着手',''] :st.state==='skip'?['見送り','']:['完了','done']}
+function drawHub(){
+  if(currentScreen!=='hub')return;
+  var r=FB.mineRoster(),it=myItem(),box=document.getElementById('hubCards');box.innerHTML='';
+  var kk=BUSHO_INFO[r.bushoId].kamon,role=quiz.roles.filter(function(x){return x.roleKey===r.roleId})[0];
+  document.getElementById('hubMe').innerHTML='<img src="'+KAMON[kk]+'" alt="'+KAMON_ALT[kk]+'"><span>'+esc(bushoName(r.bushoId))+' 配下　<b style="color:#ff6b55">'+esc(role?role.name:'')+'</b></span>';
+  function card(cls,small,title,text,chip,onclick){var b=document.createElement('button');b.type='button';b.className='hubCard '+cls;
+    b.innerHTML='<div class="hubTop"><div><small>'+esc(small)+'</small><b>'+esc(title)+'</b></div>'+(chip?'<span class="chip '+chip[1]+'">'+esc(chip[0])+'</span>':'')+'</div>'+(text?'<p>'+esc(text)+'</p>':'');
+    if(onclick)b.onclick=onclick;box.appendChild(b);return b}
+  if(it){var st=msState(it.id);card('gold',bushoName(r.bushoId)+'より　'+it.label,it.title,it.secret?'仲間に知られずに果たせ':'',stLabel(st),function(){
+      var s2=msState(it.id);if(!s2||s2.state==='opened')openLetter();else openMission(it,false)})}
+  else if(!MS)card('','密書','読み込めませんでした','通信が戻ったら、開き直すと届きます',null,null);
+  if(amPhoto()&&MS){var pm=MS.photoMission,c=card('gold','フォトミッション',pm.title,pm.short||pm.text,null,null);c.style.cursor='default';
+    pm.shots.forEach(function(sh){var q=photoFor('photo',sh.slot),row=document.createElement('div');row.className='shotRow';
+      row.innerHTML='<img alt="" '+(q&&q.thumb?'src="'+q.thumb+'"':'')+'><span>'+esc(sh.t)+'<br><small style="color:'+(q?(q.sent?'#e3c77a':'#ff8a76'):'#9a917f')+'">'+(q?(q.sent?'送信済み':'送信待ち（自動で送り直します）'):'まだ撮っていない')+'</small></span>';
+      var b=document.createElement('button');b.type='button';b.textContent=q?'撮り直す':'撮る';b.onclick=function(e){e.stopPropagation();pickShot({kind:'photo',mission:pm.id,slot:sh.slot})};
+      row.appendChild(b);c.appendChild(row)})}
+  if(MS&&MS.common){var cm=MS.common;card('','全員への'+cm.label,cm.title,cm.short||'',stLabel(msState(cm.id)),function(){openMission(cm,true)})}
+  fitScreen();
+}
+/* ---- 写真：小さくして、この端末に残してから送る ---- */
+var PHOTOS=[];   /* {pid,kind,mission,slot,data,thumb,sent} */
+function photoFor(kind,slot){var a=PHOTOS.concat(LOCAL.get('photos')||[]).filter(function(p){return p.kind===kind&&p.slot===slot});return a.length?a[a.length-1]:null}
+var shotMeta=null;
+function pickShot(meta){shotMeta=meta;var i=document.getElementById('shotInput');i.value='';i.click()}
+document.getElementById('shotInput').onchange=function(){var f=this.files&&this.files[0];if(!f||!shotMeta)return;var m=shotMeta;shotMeta=null;queuePhoto(f,m).then(drawHub,drawHub);setTimeout(drawHub,50)};
+function queuePhoto(file,meta){
+  if(!window.QMISSION)return Promise.reject(new Error('no QMISSION'));
+  return QMISSION.shrink(file,1280,.72).then(function(data){
+    return QMISSION.shrink(file,160,.6).then(function(th){return [data,th]},function(){return [data,'']})}).then(function(v){
+    var pid=(FB.uid||'x').slice(0,10)+'_'+Date.now().toString(36);
+    var rec={pid:pid,kind:meta.kind,mission:meta.mission||'',slot:meta.slot||'',data:v[0],thumb:v[1],sent:false,at:FB.now()};
+    PHOTOS=PHOTOS.filter(function(p){return !(p.kind===rec.kind&&p.slot===rec.slot&&p.mission===rec.mission&&p.sent)});
+    PHOTOS.push(rec);try{localStorage.setItem('quest02Photo_'+pid,rec.data)}catch(e){}   /* 送る前に閉じても残るように（入らなければ送るまで画面の中だけ） */
+    var keep=(LOCAL.get('photos')||[]).filter(function(p){return !(p.kind===rec.kind&&p.slot===rec.slot&&p.mission===rec.mission)});
+    keep.push({pid:pid,kind:rec.kind,mission:rec.mission,slot:rec.slot,thumb:rec.thumb,sent:false,at:rec.at});LOCAL.set('photos',keep);
+    pushPending();return rec});
+}
+function restorePhotos(){if(restorePhotos.done)return;restorePhotos.done=true;(LOCAL.get('photos')||[]).forEach(function(p){if(p.sent)return;var d=null;try{d=localStorage.getItem('quest02Photo_'+p.pid)}catch(e){}if(d)PHOTOS.push(Object.assign({},p,{data:d}))})}
+function markSent(pid){try{localStorage.removeItem('quest02Photo_'+pid)}catch(e){}PHOTOS.forEach(function(p){if(p.pid===pid){p.sent=true;p.data=null}});
+  var a=LOCAL.get('photos')||[];a.forEach(function(p){if(p.pid===pid)p.sent=true});LOCAL.set('photos',a);drawHub()}
+/* ---- 参戦（発表のあとに熱田で決まった人は、密書から） ---- */
+function joinGo(){var r=FB.mineRoster();if(r&&r.from<=1){LOCAL.set('lotSeen',FB.now());openLetter()}else depart2()}
+/* ================= v31 旅ラン本体：区間（行軍）とチェックポイント（着陣） ================= */
+var ROUTE=null;
+function legNow(){var id=LOCAL.get('leg');return ROUTE&&id?ROUTE.legs.filter(function(l){return l.id===id})[0]:null}
+function mcCp(){var L=legNow();return L&&ROUTE.cps[L.to]?ROUTE.cps[L.to]:null}
+function depart2(){   /* 「旅へ出る」 */
+  var r=FB.mineRoster();if(!r){show('title');return}
+  if(!ROUTE){alert('旅のデータを読み込めませんでした。通信が戻ったら開き直してください');return}
+  if(r.from>=2){   /* 途中参加：合流した地点から */
+    var cpId='p'+r.from;if(ROUTE.cps[cpId]){if(!cpArrived(cpId))LOCAL.set('cp_'+cpId,{how:'join',acc:0,at:FB.now()});pushPending();showCp(cpId);return}
+    alert('この地点からの区間は、これから作ります');return}
+  if(!LOCAL.get('leg')){LOCAL.set('leg','L1');LOCAL.set('legStart_L1',FB.now())}
+  showMarch();
+}
+function cpArrived(id){return !!LOCAL.get('cp_'+id)}
+/* ---- 行軍 ---- */
+var mcMapObj=null,mcMe=null,mcLoading=false;
+function showMarch(){var L=legNow();if(!L){showHub();return}
+  if(cpArrived(L.to)){showCp(L.to);return}
+  bgmManual=false;show('march');drawMarch();loadMap();if(geoUser)startGeo()}
+function drawMarch(){if(currentScreen!=='march')return;var L=legNow(),C=mcCp();if(!L||!C)return;
+  document.getElementById('mcLeg').textContent=L.title+'　'+L.name;
+  document.getElementById('mcName').textContent=C.n;document.getElementById('mcSub').textContent=C.sub||'';
+  var d=geo?distM(geo.lat,geo.lng,C.lat,C.lng):null;
+  document.getElementById('mcDist').innerHTML=d==null?'— <small>km</small>':d<1000?Math.round(d/10)*10+'<small>m</small>':(d/1000).toFixed(1)+'<small>km</small>';
+  var box=document.getElementById('mcPass');box.innerHTML='';
+  L.pass.forEach(function(v){var on=!!LOCAL.get('pass_'+v.id),b=document.createElement('button');b.type='button';b.className='mcPassRow'+(on?' on':'');
+    var st=msState(v.quiz),qd=st&&(st.state==='done'||st.state==='skip');
+    b.innerHTML='<b>'+esc(v.n)+'</b><i>'+(on?(qd?'問い 済':'問いが届いた'):'通過で問い')+'</i>';
+    b.onclick=function(){if(on)openQuiz(v.quiz,'march');else alert('近くを通ると問いが届きます（画面を開いている間）。\n通れなかった問いは、名古屋城で届きます。')};box.appendChild(b)});
+  var noGps=FB.ctl&&FB.ctl.forceOpen,btn=document.getElementById('mcBtn'),needStart=!noGps&&!geoUser;
+  btn.textContent=needStart?'GPSを開始する':'到着を認定する';btn.disabled=!needStart&&!(noGps||geoReady);
+  document.getElementById('mcGps').textContent=noGps?'リハーサル中は確認なし':geoMsg;
+  document.getElementById('mcRe').style.display=(!noGps&&geoUser&&!geoReady)?'block':'none';
+  if(mcMapObj&&geo&&window.L){if(!mcMe)mcMe=window.L.circleMarker([geo.lat,geo.lng],{radius:7,color:'#fff',weight:2,fillColor:'#3d8bfd',fillOpacity:1}).addTo(mcMapObj);else mcMe.setLatLng([geo.lat,geo.lng])}
+}
+function mcMain(){var b=document.getElementById('mcBtn');if(b.textContent==='GPSを開始する'){startGeo(true);return}cpArrive('gps')}
+function mcManual(){var C=mcCp();if(C)openCf('手動で到着を認定しますか？',C.n,'この地点への到着を確定する',function(){cpArrive('manual')})}
+function cpArrive(how){var L=legNow();if(!L)return;
+  LOCAL.set('cp_'+L.to,{how:how,acc:Math.round((geo&&geo.acc)||0),at:FB.now()});
+  L.pass.forEach(function(v){if(!LOCAL.get('pass_'+v.id))LOCAL.set('pass_'+v.id,{how:'cp',at:FB.now()})});   /* 通れなかった問いもここで届く */
+  stopGeo();pushPending();showCp(L.to,true)}
+/* 道中の史跡：近くを通ったら問いが届く（止まらなくてよい。答えは後でよい） */
+function checkPass(){var L=legNow();if(!L||!geo||geo.acc>120)return;
+  L.pass.forEach(function(v){if(LOCAL.get('pass_'+v.id))return;if(distM(geo.lat,geo.lng,v.lat,v.lng)<=v.r){LOCAL.set('pass_'+v.id,{how:'gps',at:FB.now()});try{QMISSION.se('ok')}catch(e){}}})}
+/* 地図（第一回と同じ Leaflet。読めなくても進行は止めない） */
+function loadMap(){if(mcMapObj){setTimeout(function(){mcMapObj.invalidateSize()},100);return}if(mcLoading)return;mcLoading=true;
+  var css=document.createElement('link');css.rel='stylesheet';css.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
+  var js=document.createElement('script');js.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+  js.onload=function(){try{var L=legNow(),C=mcCp(),A=PT[1],Lf=window.L;
+    mcMapObj=Lf.map('mcMap',{zoomControl:false,attributionControl:true}).setView([C.lat,C.lng],13);
+    Lf.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(mcMapObj);
+    var pts=[[A.lat,A.lng]].concat(L.pass.map(function(v){return [v.lat,v.lng]})).concat([[C.lat,C.lng]]);
+    Lf.polyline(pts,{color:'#c9a24a',weight:3,dashArray:'6 8',opacity:.9}).addTo(mcMapObj);
+    function pin(ll,t,col){Lf.circleMarker(ll,{radius:7,color:'#1c1a17',weight:2,fillColor:col,fillOpacity:1}).addTo(mcMapObj).bindTooltip(t,{permanent:true,direction:'right',className:'mcTip'})}
+    pin([A.lat,A.lng],'熱田','#9a917f');L.pass.forEach(function(v){pin([v.lat,v.lng],v.n.replace(/（.*）/,''),'#e3c77a')});pin([C.lat,C.lng],C.n,'#c0281a');
+    mcMapObj.fitBounds(pts,{padding:[26,26]});drawMarch()}catch(e){}};
+  js.onerror=function(){mcLoading=false;var m=document.getElementById('mcMap');if(m)m.style.display='none'};document.head.appendChild(js)}
+/* ---- 着陣（チェックポイント） ---- */
+function cpPhotoPick(cpId){   /* 熱田など、それまでの担当を除いて、全員同じ結果になる抽選 */
+  var c=FB.ctl||{},seq=(c.ps&&c.ps[cpId])||0,n=+cpId.slice(1),prev=photoPick(),out={};
+  ['rengo','hashiba'].forEach(function(a){
+    var all=[];for(var u in FB.roster){var r=FB.roster[u];if(r.army===a&&r.from<=n)all.push(Object.assign({id:u},r))}
+    var pool=all.filter(function(r){return !(prev[a]&&prev[a].id===r.id)});if(!pool.length)pool=all;
+    var ids=pool.map(function(r){return r.id}).sort();
+    out[a]=ids.length?pool.filter(function(r){return r.id===ids[hashStr(String(c.at)+'|'+cpId+'|'+a+'|'+seq)%ids.length]})[0]:null});
+  return out}
+function amCpPhoto(cpId){var P=cpPhotoPick(cpId);return (P.rengo&&P.rengo.id===FB.uid)||(P.hashiba&&P.hashiba.id===FB.uid)}
+var cpCur=null;
+function showCp(cpId,fresh){cpCur=cpId;bgmManual=false;if(fresh)bgmRestart=true;show('cp');drawCp()}
+function drawCp(){if(currentScreen!=='cp'||!ROUTE)return;var id=cpCur,C=ROUTE.cps[id];if(!C)return;
+  var L=ROUTE.legs.filter(function(l){return l.to===id})[0];
+  document.getElementById('cpLeg').textContent=(L?L.title+'　':'')+'着陣';
+  document.getElementById('cpName').textContent=C.n;document.getElementById('cpStory').textContent=C.story||'';
+  var P=cpPhotoPick(id),ph=document.getElementById('cpPhoto');
+  ph.innerHTML='<small>'+esc(C.n)+'の記録係</small><div>連合　<b>'+esc(P.rengo?P.rengo.name:'なし')+'</b>　／　羽柴　<b>'+esc(P.hashiba?P.hashiba.name:'なし')+'</b></div>';
+  var box=document.getElementById('cpCards');box.innerHTML='';
+  function card(cls,small,title,text,chip,fn){var b=document.createElement('button');b.type='button';b.className='hubCard '+cls;
+    b.innerHTML='<div class="hubTop"><div><small>'+esc(small)+'</small><b>'+esc(title)+'</b></div>'+(chip?'<span class="chip '+chip[1]+'">'+esc(chip[0])+'</span>':'')+'</div>'+(text?'<p>'+esc(text)+'</p>':'');
+    if(fn)b.onclick=fn;box.appendChild(b);return b}
+  if(amCpPhoto(id)){var pm=C.photo,c=card('gold','フォトミッション　そなたが記録係',pm.title,pm.short,null,null);c.style.cursor='default';
+    pm.shots.forEach(function(sh){var q=photoFor('photo',sh.slot),row=document.createElement('div');row.className='shotRow';
+      row.innerHTML='<img alt="" '+(q&&q.thumb?'src="'+q.thumb+'"':'')+'><span>'+esc(sh.t)+'<br><small style="color:'+(q?(q.sent?'#e3c77a':'#ff8a76'):'#9a917f')+'">'+(q?(q.sent?'送信済み':'送信待ち（自動で送り直します）'):'まだ撮っていない')+'</small></span>';
+      var b=document.createElement('button');b.type='button';b.textContent=q?'撮り直す':'撮る';b.onclick=function(e){e.stopPropagation();pickShot({kind:'photo',mission:'CP-'+id.toUpperCase(),slot:sh.slot})};row.appendChild(b);c.appendChild(row)})}
+  var qs=(L?L.pass.map(function(v){return v.quiz}):[]).concat(C.quizzes),done=qs.filter(function(q){var s=msState(q);return s&&(s.state==='done'||s.state==='skip')}).length;
+  card('','問い　'+done+' / '+qs.length,C.n+'の問い',qs.length+'問　道中の史跡の問いも含む',null,function(){openQuizList(id)});
+  (C.order||[]).forEach(function(oid){var it=ROUTE.items[oid];card('',it.label,it.title,'',stLabel(msState(oid)),function(){openQuiz(oid,'cp')})});
+  document.getElementById('cpNextBtn').textContent=C.next+'へ（準備中）';
+  fitScreen()}
+function openQuizList(id){var C=ROUTE.cps[id],L=ROUTE.legs.filter(function(l){return l.to===id})[0];
+  var qs=(L?L.pass.map(function(v){return v.quiz}):[]).concat(C.quizzes),next=qs.filter(function(q){var s=msState(q);return !(s&&(s.state==='done'||s.state==='skip'))})[0];
+  openQuiz(next||qs[0],'cp')}
+function openQuiz(qid,back){var it=ROUTE&&ROUTE.items[qid];if(!it)return;if(!window.QMISSION){alert('部品を読み込めませんでした');return}
+  if(msCur){try{msCur.leave()}catch(e){}msCur=null}
+  var st=msState(qid);show('mission');if(!st||st.state==='opened')msSave(qid,{state:'doing'});
+  var C=ROUTE.cps[cpCur]||mcCp(),L=ROUTE.legs.filter(function(l){return C&&l.to===cpCur})[0];
+  var qs=back==='cp'&&L?L.pass.map(function(v){return v.quiz}).concat(C.quizzes):[];
+  var rest=function(){return qs.filter(function(q){var s=msState(q);return q!==qid&&!(s&&(s.state==='done'||s.state==='skip'))})};
+  msCur=QMISSION.mount(document.getElementById('msBox'),it,{kicker:it.label==='問い'?'問い':it.label,backLabel:back==='cp'?(rest().length?'次の問いへ':'着陣の画面へ'):'行軍の画面へ',
+    showDone:(st&&(st.state==='done'||st.state==='skip'))?st:null,
+    onFinish:function(res){msSave(qid,{state:res.state,ok:res.ok,ans:String(res.ans||'').slice(0,200)})},
+    onBack:function(){if(back==='cp'){var r=rest();if(r.length)openQuiz(r[0],'cp');else showCp(cpCur)}else showMarch()}});
+  fitScreen()}
+function cpNext(){alert('次の区間（'+((ROUTE.cps[cpCur]||{}).next||'')+'へ）は、これから作ります')}
+/* ---- 第二待機 ---- */
+function drawWait2(){
+  if(currentScreen!=='wait2')return;
+  var r=FB.mineRoster();if(!r)return;
+  var c=FB.ctl||{};
+  if(c.phase==='reveal'&&r.from<=1&&r.decidedAt<=c.at){afterReveal();return}   /* 合図がもう出ていたら両軍発表へ */
+  var b=QUEST02ASSIGN.BUSHO.filter(function(x){return x.id===r.bushoId})[0],role=quiz.roles.filter(function(x){return x.roleKey===r.roleId})[0];
+  var k=document.getElementById('w2Kamon');k.src=KAMON[BUSHO_INFO[r.bushoId].kamon];k.alt='';
+  document.getElementById('w2Me').innerHTML=esc(b.name)+' 配下　<span style="color:#a8382a">'+esc(role.name)+'</span>';
+  var n=rosterList(false).filter(function(x){var rr=FB.roster[x.id];return rr.from<=1}).length,d=departAt();
+  var needAtsuta=r.from===0&&!FB.mine('atsuta');
+  document.getElementById('w2Title').textContent=needAtsuta?'熱田神宮で本隊と合流せよ':'他の武将の参陣を待て';
+  document.getElementById('w2Info').innerHTML=(d?'出陣予定　<b>'+hm(d)+'</b>　　':'')+'参陣済み　<b>'+n+'名</b>'+(needAtsuta?'<br><span style="font-size:13px">熱田まで '+esc(nearInfo(1).txt)+'</span>':'');
+  document.getElementById('w2Btn').style.display=needAtsuta?'block':'none';
+  if(needAtsuta)startGeo();
+  document.getElementById('w2Btn').textContent=geoReady?'着到を認定する（熱田神宮）':'着到（熱田神宮に着いた）';
+  document.getElementById('w2Tap').classList.toggle('on',!(AC&&AC.state==='running'));
+}
+function w2Tap(){ensureAC();bgmUnlocked=true;syncBgm();setTimeout(drawWait2,300)}
+function atsutaArrive(){
+  if(nearInfo(1).ok){atsutaSave('gps');return}
+  if(!geoUser)startGeo(true);   /* 押したついでにGPSも始める */
+  openCf('手動で着到を認定しますか？','熱田神宮 東門','着到を確定する',function(){atsutaSave('manual')});
+}
+function atsutaSave(how){LOCAL.set('atsuta',{how:how,acc:Math.round((geo&&geo.acc)||0),at:FB.now()});stopGeo();drawWait2();pushPending()}
+/* ---- 両軍発表（企画者の合図。全員の画面で同じ時刻に進む） ---- */
+/* 密命の部品（QUEST02MISSIONv3.js）が読めなくても止めない */
+function sealHTML(t,rot){if(window.QMISSION&&QMISSION.seal)return QMISSION.seal(t,{rot:rot});
+  return '<svg class="qseal" viewBox="0 0 120 120" style="opacity:1;transform:rotate('+rot+'deg)"><rect x="9" y="9" width="102" height="102" rx="7" fill="none" stroke="#c0281a" stroke-width="8"/><text x="60" y="'+(t.length>1?54:78)+'" text-anchor="middle" font-size="44" font-weight="900" fill="#c0281a">'+t.charAt(0)+'</text>'+(t.length>1?'<text x="60" y="100" text-anchor="middle" font-size="44" font-weight="900" fill="#c0281a">'+t.charAt(1)+'</text>':'')+'</svg>'}
+function sealSnd(){try{window.QMISSION&&QMISSION.sealSound()}catch(e){}}
+var armyBuf=null, amRun=0, amNodes=[];
+function armyMembers(){var c=FB.ctl||{},out={rengo:[],hashiba:[]};
+  for(var u in FB.roster){var r=FB.roster[u];if(r.from<=1&&r.decidedAt<=c.at)out[r.army].push(Object.assign({id:u},r))}
+  ['rengo','hashiba'].forEach(function(a){out[a].sort(function(x,y){return (x.decidedAt-y.decidedAt)||(x.id<y.id?-1:1)})});return out}
+/* 演出の時刻表（合図の時刻からの秒）。人数で決まるので、全員の画面で同じになる */
+var AM_BAR=4*60/142, AM_MUSIC=13.52;
+function amPlan(M){
+  function dur(n){return n<=6?2.0:n<=10?1.6:1.2}
+  var P={a1:0,a1in:1.0,a1out:4.4};
+  P.a2=5.6;P.dR=dur(M.rengo.length);P.n2=P.a2+3.2;P.a2e=P.n2+M.rengo.length*P.dR+2.5;
+  P.a3=P.a2e+0.8;P.dH=dur(M.hashiba.length);P.n3=P.a3+3.2;P.a3e=P.n3+M.hashiba.length*P.dH+3.0;
+  P.a4=P.a3e+0.9;P.s1=P.a4+0.5;P.s2=P.a4+1.0;P.seal=P.a4+2*AM_BAR;P.jin=P.a4+4*AM_BAR;
+  P.iza=P.a4+AM_MUSIC;P.lot=P.iza+7;return P}
+function lotAt(){return amPlan(armyMembers()).lot}
+/* 鼓動：低い太鼓の「ドクン」（音の素材は使わず、その場で作る） */
+function heartbeat(t){try{[0,.27].forEach(function(dt,k){var o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();
+    o.type='triangle';o.frequency.setValueAtTime(k?84:96,t+dt);o.frequency.exponentialRampToValueAtTime(46,t+dt+.2);lp.type='lowpass';lp.frequency.value=420;
+    g.gain.setValueAtTime(.001,t+dt);g.gain.exponentialRampToValueAtTime(k?.42:.7,t+dt+.012);g.gain.exponentialRampToValueAtTime(.001,t+dt+.38);
+    o.connect(lp);lp.connect(g);g.connect(AC.destination);o.start(t+dt);o.stop(t+dt+.42);amNodes.push(o)})}catch(e){}}
+function amStopSound(){amNodes.forEach(function(n){try{n.stop()}catch(e){}});amNodes=[]}
+function bushoRole(r){var b=QUEST02ASSIGN.BUSHO.filter(function(x){return x.id===r.bushoId})[0],role=quiz.roles.filter(function(x){return x.roleKey===r.roleId})[0];return (b?b.name:'')+' 配下　'+(role?role.name:'')}
+function jinFill(M){
+  [['rengo','amJR'],['hashiba','amJH']].forEach(function(x){var el=document.getElementById(x[1]),n=M[x[0]].length;el.innerHTML='';
+    el.style.setProperty('--jf',(n<=6?19:n<=10?17:n<=16?15:13)+'px');el.style.setProperty('--jl',n<=10?'2.1':'1.75');
+    M[x[0]].forEach(function(r){var sp=document.createElement('span');sp.textContent=r.name||'名無しの武将';if(r.id===FB.uid)sp.className='me';el.appendChild(sp)})})}
+var amSkipped=false;
+function amSkipNow(){amSkipped=true;amStopSound();document.getElementById('amSkip').style.display='none'}
+function playArmy(){
+  var run=++amRun,c=FB.ctl||{},M=armyMembers(),P=amPlan(M);
+  amSkipped=false;amStopSound();
+  bgmManual=true;bgm.pause();stopGeo();show('army');
+  var $=function(id){return document.getElementById(id)};
+  ['amBgA','amBgR','amBgH'].forEach(function(id){$(id).classList.remove('on')});$('amVig').className='amVig';
+  $('amA1').style.opacity=0;$('amRoll').classList.remove('on');$('amFace').className='amFace';$('amJin').classList.remove('on');$('amSeal').innerHTML='';$('amIza').classList.remove('on');
+  jinFill(M);
+  $('amSkip').style.display=LOCAL.get('armySeen')?'block':'none';
+  var el0=(FB.now()-c.at)/1000, base=performance.now()-el0*1000;
+  /* 音：第一〜三幕は鼓動だけ、第四幕で太鼓の一打と曲 */
+  if(bgmOn&&AC){try{if(AC.state==='suspended')AC.resume();var now=AC.currentTime;
+    for(var bt=1.2;bt<P.a3e;bt+=1.75){if(bt>el0+.05)heartbeat(now+(bt-el0))}
+    if(armyBuf&&el0<P.a4+AM_MUSIC){var src=AC.createBufferSource();src.buffer=armyBuf;src.connect(AC.destination);
+      if(el0<P.a4)src.start(now+(P.a4-el0));else src.start(now+.03,el0-P.a4);amNodes.push(src)}}catch(e){}}
+  var act=-1,shown=-1,sealed=false;
+  function rollSetup(army){var R=army==='rengo';
+    $('amKm').innerHTML=R?'<img src="QUEST02KAMONODAv2.png" alt="織田木瓜"><img src="QUEST02KAMONTOKUGAWAv1.png" alt="徳川三つ葉葵">':'<img src="QUEST02KAMONHASHIBAv1.png" alt="羽柴五七桐">';
+    $('amTitle').textContent=R?'織田・徳川連合軍':'羽柴軍';$('amLine').className='amLine'+(R?'':' h');$('amCurS').className='amCurS'+(R?'':' h');
+    $('amNames').innerHTML='';$('amCurN').className='amCurN';$('amCurN').textContent='';$('amCurS').textContent='';
+    M[army].forEach(function(r){var sp=document.createElement('span');sp.textContent=r.name||'名無しの武将';if(r.id===FB.uid)sp.className='me';$('amNames').appendChild(sp)});
+    [$('amKm'),$('amTitle')].forEach(function(e){e.style.transition='opacity 1.4s ease';e.style.opacity=0});shown=-1}
+  (function tick(){
+    if(run!==amRun||currentScreen!=='army'){if(run===amRun)amStopSound();return}
+    var t=(performance.now()-base)/1000;
+    if(amSkipped&&t<P.jin)t=Math.max(t,P.jin);   /* 飛ばしたら陣立てへ（抽選の時刻は全員同じ） */
+    var a=t<P.a2?1:t<P.a3?2:t<P.a4?3:t<P.jin?4:t<P.iza?5:6;
+    if(a!==act){act=a;
+      $('amA1').style.opacity=0;$('amRoll').classList.remove('on');$('amBgA').classList.remove('on');
+      if(a===2||a===3){var army=a===2?'rengo':'hashiba';rollSetup(army);$('amBgR').classList.toggle('on',a===2);$('amBgH').classList.toggle('on',a===3);$('amVig').className='amVig'+(a===3?' h':'');
+        setTimeout(function(){if(run===amRun)$('amRoll').classList.add('on')},50)}
+      else{$('amBgR').classList.remove('on');$('amBgH').classList.remove('on')}
+      if(a===4){$('amFace').className='amFace on';$('amVig').className='amVig'}
+      if(a===5){$('amFace').className='amFace';$('amJin').classList.add('on');LOCAL.set('armySeen',1);$('amSkip').style.display='none'}
+      if(a>=4)LOCAL.set('armySeen',1);
+      $('amIza').classList.toggle('on',a===6);if(a===6){$('amSkip').style.display='none'}
+    }
+    if(a===1){$('amA1').style.opacity=(t>=P.a1in&&t<P.a1out)?1:0;$('amBgA').classList.toggle('on',t>=0.4&&t<P.a1out+0.4)}
+    if(a===2||a===3){var army=a===2?'rengo':'hashiba',st=a===2?P.a2:P.a3,n0=a===2?P.n2:P.n3,d=a===2?P.dR:P.dH,L=M[army];
+      if(t>=st+1.0){$('amKm').style.opacity=1;$('amTitle').style.opacity=1}
+      if(t>=st+2.2)$('amLine').classList.add('on');
+      var en=a===2?P.a2e:P.a3e;if(t>=en){$('amRoll').classList.remove('on');$('amBgR').classList.remove('on');$('amBgH').classList.remove('on')}
+      var i=Math.floor((t-n0)/d);if(t<n0)i=-1;
+      if(i!==shown){
+        var names=$('amNames').children;
+        for(var k=0;k<names.length;k++)names[k].classList.toggle('on',k<Math.min(i,L.length));
+        if(i>=0&&i<L.length){var r=L[i],cn=$('amCurN'),cs=$('amCurS');cn.className='amCurN'+(r.id===FB.uid?' me':'');cs.classList.remove('on');
+          cn.textContent=r.name||'名無しの武将';cs.textContent=bushoRole(r);void cn.offsetWidth;cn.classList.add('on');cs.classList.add('on')}
+        else if(i>=L.length){$('amCurN').classList.add('out');$('amCurS').classList.remove('on');for(var k2=0;k2<names.length;k2++)names[k2].classList.add('on')}
+        shown=i}}
+    if(a===4){var f=$('amFace');f.className='amFace on'+(t>=P.s1?' s1':'')+(t>=P.s2?' s2':'');
+      if(!sealed&&t>=P.seal-0.35){sealed=true;$('amSeal').innerHTML=sealHTML('布陣',-5);
+        var sv=$('amSeal').firstChild;if(t<P.seal+0.5){sv.classList.add('press');if(bgmOn)setTimeout(function(){sealSnd()},290)}else sv.classList.add('still')}}
+    if(a===5)$('amWait').textContent='まもなく、フォト担当の抽選';
+    if(t>=P.lot){showLot();return}
+    requestAnimationFrame(tick);
+  })();
+}
+/* ---- 参戦 ---- */
+function showJoin(r){
+  var b=QUEST02ASSIGN.BUSHO.filter(function(x){return x.id===r.bushoId})[0],role=quiz.roles.filter(function(x){return x.roleKey===r.roleId})[0];
+  var started=FB.ctl&&FB.ctl.phase==='reveal';
+  document.getElementById('jnPlace').textContent=PT[r.from]?PT[r.from].n.replace(' 東門','')+'にて':'';
+  var s=document.getElementById('jnSil');s.src=SIL[r.bushoId];s.alt=b.name+'の影';
+  document.getElementById('jnArmy').textContent=ARMY_NAME[r.army];
+  document.getElementById('jnBusho').innerHTML=esc(b.name)+'<span style="font-size:.5em"> 配下</span>';fitName(document.getElementById('jnBusho'),b.name,36);
+  document.getElementById('jnRole').innerHTML='役職　<b style="color:#ff6b55">'+esc(role.name)+'</b>';
+  document.getElementById('jnMsg').innerHTML=started?'本隊はすでに出陣している<br>ここから合流し、共に犬山を目指せ':'本隊がここに着いたら合流し<br>共に犬山を目指せ';
+  show('join');
+}
+/* ---- リハーサル（企画者）：受付をすぐ開き、場所の確認をなくし、見本の武将を名簿に入れる ---- */
+var SAMPLE=['見本 たろう','見本 はなこ','見本 じろう','見本 さくら','見本 けんた','見本 みどり','見本 ゆうき','見本 あおい'];
+function startRehearsal(){
+  if(!confirm('リハーサルを始めます。\n・受付をすぐに開きます\n・場所（GPS）の確認をなくします\n・見本の武将8人を名簿に入れます\n\n終わったら「運営」→「テストの記録をすべて消す」で消せます。'))return;
+  var c=FB.ctl||{};var as=rosterList(false),add={};
+  SAMPLE.forEach(function(n,i){
+    var r=QUEST02ASSIGN.assign({quiz:quiz,assigned:as,history:null,personal:null});
+    var id='sample'+(i+1);as.push({id:id,army:r.army,bushoId:r.bushoId,roleId:r.roleId});
+    add[id]={name:n,army:r.army,bushoId:r.bushoId,roleId:r.roleId,from:i<2?0:1,method:'lottery'};
+  });
+  FB.seed(add).then(function(){return adSet({phase:c.phase||'wait',forceOpen:true,seq:c.seq||0,at:c.at||0})})
+    .then(function(){drawWait1()}).catch(function(e){alert('始められませんでした（'+((e&&e.code)||'')+'）')});
+}
+/* ---- 運営 ---- */
+var adPast=[],adFut=[],adPrev='title';
+function openAdmin(){adPrev=currentScreen;show('admin');drawAdmin()}
+function closeAdmin(){show(adPrev==='admin'?'title':adPrev)}
+function drawAdmin(){
+  if(currentScreen!=='admin')return;
+  var c=FB.ctl||{},all=rosterList(false),arr=FB.arrive||{},cnt=[0,0,0,0,0,0];
+  for(var u in arr){var p=arr[u].point;if(p>=0&&p<=5)cnt[p]++}
+  var main=all.filter(function(x){return FB.roster[x.id].from<=1});
+  var van=all.filter(function(x){return FB.roster[x.id].from===0}),vanIn=van.filter(function(x){return FB.atsuta[x.id]}).length;
+  var d=departAt();
+  document.getElementById('adStats').innerHTML=
+    '<div><small>出陣予定</small><b>'+(d?hm(d):'未定')+'</b></div>'+
+    '<div><small>いまの状態</small><b>'+(c.phase==='reveal'?'出陣済み（'+hm(c.at)+'）':'待機中')+'</b></div>'+
+    '<div><small>到着の受付</small><b>'+Object.keys(arr).length+'名</b></div>'+
+    '<div><small>配下が決まった（本隊・先遣）</small><b>'+main.length+'名</b></div>'+
+    '<div><small>先遣隊の熱田着到</small><b>'+vanIn+' / '+van.length+'名</b></div>'+
+    '<div><small>途中参加で決まった</small><b>'+(all.length-main.length)+'名</b></div>'+
+    (c.phase==='reveal'?(function(){var P=photoPick();return '<div><small>フォト担当</small><b>'+esc((P.rengo?P.rengo.name:'なし')+'・'+(P.hashiba?P.hashiba.name:'なし'))+'</b></div>'})():'')+
+    '<div><small>届いた写真</small><b>'+Object.keys(FB.photoMeta||{}).length+'枚</b></div>';
+  drawAdPhoto();drawAdCp();
+  var g=document.getElementById('adGo');g.disabled=c.phase==='reveal';g.textContent=c.phase==='reveal'?'出陣済み':'出陣（両軍発表を始める）';
+  document.getElementById('adOpen').textContent=c.forceOpen?'リハーサルを終える（受付を時刻どおりに戻す）':'受付を今すぐ開く（場所の確認もなし）';
+  var L=all.sort(function(a,b){return a.decidedAt-b.decidedAt}).map(function(x){var r=FB.roster[x.id],b=QUEST02ASSIGN.BUSHO.filter(function(y){return y.id===r.bushoId})[0],role=quiz.roles.filter(function(y){return y.roleKey===r.roleId})[0];
+    return esc(r.name||'')+'　'+(r.army==='rengo'?'連合':'羽柴')+'・'+esc(b.name)+'・'+esc(role.name)+'　<span style="color:#6b6253">'+esc(PT[r.from]?PT[r.from].n:'')+'</span>'});
+  document.getElementById('adList').innerHTML=L.length?L.join('<br>'):'まだ誰も決まっていません';
+}
+/* フォトミッションの撮影状況（企画者だけ）。撮り残しがあれば「運営」ボタンに数を出す */
+function photoStatus(){var c=FB.ctl||{};if(c.phase!=='reveal'||!MS)return null;
+  var P=photoPick(),meta=FB.photoMeta||{},rows=[],miss=0;
+  MS.photoMission.shots.forEach(function(sh){['rengo','hashiba'].forEach(function(a){
+    var got=Object.keys(meta).filter(function(k){var m=meta[k];return m.kind==='photo'&&m.slot===sh.slot&&m.army===a}).sort(function(x,y){return (meta[y].at||0)-(meta[x].at||0)});
+    if(!P[a])return;if(!got.length)miss++;
+    rows.push({slot:sh.slot,t:sh.t,army:a,who:P[a].name||'名無しの武将',pid:got[0]||null,at:got.length?meta[got[0]].at:null})})});
+  return {rows:rows,miss:miss}}
+function drawAdPhoto(){var box=document.getElementById('adPhoto'),st=photoStatus();
+  if(!st){box.classList.remove('on');return}box.classList.add('on');
+  box.innerHTML='<h3>フォトミッション（熱田の記録）</h3>'+st.rows.map(function(r){
+    return '<div class="row"><span>'+esc(r.t)+'<br><small style="color:#6b6253">'+(r.army==='rengo'?'連合':'羽柴')+'　'+esc(r.who)+'</small></span>'+
+      (r.pid?'<b class="ok">撮影済み</b><button type="button" onclick="adShowPhoto(\''+r.pid+'\')">見る</button>':'<b class="ng">未</b>')+'</div>'}).join('');
+  updAdminBadge()}
+function drawAdCp(){var box=document.getElementById('adCp'),c=FB.ctl||{};if(!ROUTE||c.phase!=='reveal'){box.classList.remove('on');return}box.classList.add('on');
+  var h='<h3>チェックポイント</h3>';Object.keys(ROUTE.cps).forEach(function(id){var C=ROUTE.cps[id],arr=FB.cp||{},n=0;for(var u in arr)if(arr[u][id])n++;
+    var P=cpPhotoPick(id),meta=FB.photoMeta||{};
+    h+='<div class="row"><span>'+esc(C.n)+'　到着 '+n+'名<br><small style="color:#6b6253">記録係　連合 '+esc(P.rengo?P.rengo.name:'なし')+'・羽柴 '+esc(P.hashiba?P.hashiba.name:'なし')+'</small></span><button type="button" onclick="adRedraw(\''+id+'\')">引き直す</button></div>';
+    C.photo.shots.forEach(function(sh){['rengo','hashiba'].forEach(function(a){var got=Object.keys(meta).filter(function(k){var m=meta[k];return m.kind==='photo'&&m.slot===sh.slot&&m.army===a});
+      h+='<div class="row"><span>'+esc(sh.t)+'　<small style="color:#6b6253">'+(a==='rengo'?'連合':'羽柴')+'</small></span>'+(got.length?'<b class="ok">撮影済み</b><button type="button" onclick="adShowPhoto(\''+got[got.length-1]+'\')">見る</button>':'<b class="ng">未</b>')+'</div>'})})});
+  box.innerHTML=h}
+function adRedraw(id){if(!confirm((ROUTE.cps[id]||{}).n+'の記録係を引き直します（両軍とも）'))return;var c=JSON.parse(JSON.stringify(FB.ctl||{phase:'wait'}));c.ps=c.ps||{};c.ps[id]=(c.ps[id]||0)+1;adSet(c)}
+function updAdminBadge(){var b=document.getElementById('adminBtn');if(!FB.admin||!b)return;var st=photoStatus();
+  if(st&&st.miss){b.classList.add('warn');b.textContent='運営　撮影 残り'+st.miss}else{b.classList.remove('warn');b.textContent='運営'}}
+setInterval(updAdminBadge,5000);
+function adShowPhoto(pid){if(!FB.getPhoto)return;var o=document.createElement('div');o.className='phOv';o.innerHTML='<div style="color:#cfc6b4;font-size:14px">読み込み中…</div>';
+  var close=document.createElement('button');close.type='button';close.textContent='閉じる';close.onclick=function(){o.remove()};o.appendChild(close);document.body.appendChild(o);
+  FB.getPhoto(pid).then(function(d){o.firstChild.outerHTML=d?'<img src="'+d+'" alt="">':'<div style="color:#cfc6b4">写真を読めませんでした</div>'},function(){o.firstChild.textContent='写真を読めませんでした'})}
+function adSet(next){adPast.push(JSON.stringify(FB.ctl||{phase:'wait'}));adFut=[];return FB.setCtl(next)}
+function adGo(){if((FB.ctl||{}).phase==='reveal')return;var c=FB.ctl||{};adSet({phase:'reveal',forceOpen:!!c.forceOpen,seq:(c.seq||0)+1,at:'SERVER'})}
+function adUndo(){if(!adPast.length){alert('これ以上は戻せません');return}adFut.push(JSON.stringify(FB.ctl||{phase:'wait'}));FB.setCtl(JSON.parse(adPast.pop()))}
+function adRedo(){if(!adFut.length){alert('これ以上は進めません');return}adPast.push(JSON.stringify(FB.ctl||{phase:'wait'}));FB.setCtl(JSON.parse(adFut.pop()))}
+function adForce(){var c=FB.ctl||{phase:'wait'};var n=JSON.parse(JSON.stringify(c));n.forceOpen=!c.forceOpen;if(!n.phase)n.phase='wait';adSet(n)}
+function adReset(){if(!confirm('受付・配下・合図など、当日の記録をすべて消します。'))return;if(!confirm('本当に消しますか？（元に戻せません）'))return;FB.resetAll().then(function(){LOCAL.clear();location.reload()},function(){LOCAL.clear();location.reload()})}
+/* ---- Firebase からの知らせ ---- */
+var booted=false;
+function onFBChange(kind){
+  if(!booted||!quiz)return;
+  document.getElementById('adminBtn').hidden=!FB.admin||['opening','army','reveal','admin'].indexOf(currentScreen)>=0;
+  if(kind==='user'){routeInitial();return}
+  if(kind==='ctl'){
+    var c=FB.ctl||{},r=FB.mineRoster();
+    if(c.phase==='reveal'&&currentScreen==='wait2'&&r&&r.decidedAt<=c.at)afterReveal();
+    if(c.phase!=='reveal'&&['army','lot'].indexOf(currentScreen)>=0)show('wait2');
+  }
+  drawWait1();drawWait2();drawAdmin();drawCp();
+}
+function bootFail(msg){document.getElementById('bootMsg').innerHTML=msg;document.getElementById('bootRetry').style.display='block';show('boot')}
+function routeInitial(){
+  if(!FB.user){show('login');return}
+  restorePhotos();
+  if(FB.denied&&FB.admin&&!window._warned){window._warned=true;alert('（企画者だけに出る知らせ）\n当日の記録の置き場所が読めません。Firebase のルールが v17 になっていない可能性があります。\nこのままでも一人ずつの流れは進めますが、ほかの人の名簿や出陣の合図は届きません。')}
+  var r=FB.mineRoster();
+  if(r){var c=FB.ctl||{};
+    if(LOCAL.get('leg')||(r.from>=2&&LOCAL.get('cp_p'+r.from))){var go=function(){var L=legNow();if(r.from>=2&&!L){showCp('p'+r.from);return}if(L&&cpArrived(L.to))showCp(L.to);else showMarch()};if(ROUTE)go();else setTimeout(function(){ROUTE?go():showHub()},1500);return}
+    if(LOCAL.get('lotSeen')){showHub();return}if(c.phase==='reveal'){depart()}else drawResult(r);return}
+  var a=FB.mine('arrive');
+  if(a){DAY.point=a.point;applyRite();show('title');return}
+  DAY.point=initialPoint();applyRite();show('wait1');startGeo();drawWait1();
+}
+
+/* ---------- 起動 ---------- */
+fetch('QUEST02ROUTEv1.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){ROUTE=d}).catch(function(){ROUTE=null});
+fetch('QUEST02MISSIONATv2.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){MS=d}).catch(function(){MS=null});
+Promise.all([
+  fetch('QUEST02ROLEQUIZv13.json',{cache:'no-cache'}).then(function(r){return r.json()}),
+  FB.ready
+]).then(function(v){quiz=v[0];booted=true;routeInitial()}).catch(function(){
+  bootFail('読み込めませんでした。<br>通信を確かめて、開き直してください。');
+});
+setTimeout(function(){if(!booted)bootFail('読み込みに時間がかかっています。<br>通信を確かめて、開き直してください。')},20000);
+</script>
+<script type="module">
+/* Firebase：ポータル・軍議と同じ設定・同じアプリ名（ログインを引き継ぐ） */
+if(!/mock/.test(location.hash)){
+const {initializeApp}=await import("https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js");
+const {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult}=await import("https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js");
+const {getDatabase,ref,get,set,update,onValue,serverTimestamp}=await import("https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js");
+const app=initializeApp({
+  apiKey:'AIzaSyB0DLoOQa5MQ67jGj6GmqO7XgwrbvQnLl4',
+  authDomain:'sports-live-hub-aichi.firebaseapp.com',
+  databaseURL:'https://sports-live-hub-aichi-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId:'sports-live-hub-aichi',
+  storageBucket:'sports-live-hub-aichi.firebasestorage.app',
+  messagingSenderId:'931508195062',
+  appId:'1:931508195062:web:90881ea409003f909c66d7'
+},'tabirunPortal');
+const auth=getAuth(app),db=getDatabase(app),Q='quest02',BASE='tabirunDay/'+Q;
+const FB=window.FB;
+onValue(ref(db,'.info/serverTimeOffset'),s=>{FB.offset=Number(s.val())||0});
+const subs=[];
+function listen(path,key){return new Promise(res=>{let first=true;subs.push(onValue(ref(db,path),s=>{FB[key]=s.val()||{};if(first){first=false;res()}else window.onFBChange&&window.onFBChange(key)},e=>{FB[key]={};FB.denied=String(e&&e.message||e);if(first){first=false;res()}}))})}
+FB.login=async()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  try{await signInWithPopup(auth,p)}catch(e){
+    if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await signInWithRedirect(auth,p)}catch(e2){}}
+    else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'){const m=document.getElementById('loginMsg');if(m)m.textContent='ログインできませんでした（'+e.code+'）'}}};
+getRedirectResult(auth).catch(()=>{});
+FB.arrive=(point,how,acc)=>set(ref(db,BASE+'/arrive/'+FB.uid),{point,how,acc:Math.min(100000,Math.round(acc||0)),at:serverTimestamp()});
+FB.atsutaArrive=(how,acc)=>set(ref(db,BASE+'/atsuta/'+FB.uid),{how,acc:Math.min(100000,Math.round(acc||0)),at:serverTimestamp()});
+FB.saveMine=(rec,priv)=>{const up={};
+  up[BASE+'/roster/'+FB.uid]={name:(rec.name||'名無しの武将').slice(0,20),army:rec.army,bushoId:rec.bushoId,roleId:rec.roleId,from:rec.from,method:rec.method||'answers',decidedAt:serverTimestamp()};
+  if(priv)up['tabirunDayPrivate/'+Q+'/'+FB.uid]={...priv,at:serverTimestamp()};
+  return update(ref(db),up)};
+FB.seed=add=>{const up={};for(const id in add){up[BASE+'/roster/'+id]={...add[id],decidedAt:serverTimestamp()};if(add[id].from===0)up[BASE+'/atsuta/'+id]={how:'manual',acc:0,at:serverTimestamp()}}return update(ref(db),up)};
+FB.setCtl=c=>{const v={...c};if(v.at==='SERVER')v.at=serverTimestamp();return set(ref(db,BASE+'/ctl'),v)};
+FB.resetAll=()=>Promise.all([set(ref(db,BASE),null),set(ref(db,'tabirunDayPrivate/'+Q),null),set(ref(db,'tabirunDayMission/'+Q),null),set(ref(db,'tabirunDayPhoto/'+Q),null),set(ref(db,'tabirunDayPhotoMeta/'+Q),null)]);
+FB.cpArrive=(id,v)=>set(ref(db,BASE+'/cp/'+FB.uid+'/'+id),{how:v.how==='join'?'manual':v.how,acc:Math.min(100000,v.acc||0),at:serverTimestamp()});
+FB.getPhoto=(pid)=>get(ref(db,'tabirunDayPhoto/'+Q+'/'+pid+'/data')).then(s=>s.val());
+FB.saveMission=(id,v)=>{const o={state:v.state,at:serverTimestamp()};if(typeof v.ok==='boolean')o.ok=v.ok;if(v.ans)o.ans=String(v.ans).slice(0,200);return set(ref(db,'tabirunDayMission/'+Q+'/'+FB.uid+'/'+id),o)};
+FB.putPhoto=(pid,meta,data)=>{const m={uid:FB.uid,kind:meta.kind,mission:meta.mission||'',slot:meta.slot||'',name:meta.name||'',army:meta.army||'',bushoId:meta.bushoId||'',at:serverTimestamp()};
+  const up={};up['tabirunDayPhoto/'+Q+'/'+pid]={uid:FB.uid,data:data,at:serverTimestamp()};up['tabirunDayPhotoMeta/'+Q+'/'+pid]=m;return update(ref(db),up)};
+let started=false;
+onAuthStateChanged(auth,async u=>{
+  if(u&&u.isAnonymous)u=null;
+  FB.user=u;FB.uid=u?u.uid:null;FB.admin=false;
+  try{const n=await get(ref(db,'tabirunQuests/'+Q+'/notice'));FB.notice=n.val()||{}}catch(e){FB.notice={}}
+  if(u){
+    try{FB.admin=(await get(ref(db,'tabirunAdmins/'+u.uid))).val()===true}catch(e){}
+    try{FB.plan=(await get(ref(db,'tabirunMarch/'+Q+'/plans/'+u.uid))).val()}catch(e){FB.plan=null}
+    let nm='';try{nm=((await get(ref(db,'tabirunMarch/'+Q+'/answers/'+u.uid+'/name'))).val())||''}catch(e){}
+    FB.name=(nm||u.displayName||'名無しの武将').slice(0,20);
+    try{FB.priv=(await get(ref(db,'tabirunDayPrivate/'+Q+'/'+u.uid))).val()}catch(e){FB.priv=null}
+    if(!started){started=true;await Promise.all([listen(BASE+'/roster','roster'),listen(BASE+'/arrive','arrive'),listen(BASE+'/atsuta','atsuta'),listen(BASE+'/ctl','ctl'),listen(BASE+'/cp','cp')]);
+      if(FB.admin)onValue(ref(db,'tabirunDayPhotoMeta/'+Q),s=>{FB.photoMeta=s.val()||{};window.drawAdmin&&window.drawAdmin();window.updAdminBadge&&window.updAdminBadge()},()=>{})}
+  }
+  FB.resolve&&FB.resolve();FB.resolve=null;
+  window.onFBChange&&window.onFBChange('user');
+});
+}
+</script>
+</body>
+</html>
