@@ -1,0 +1,1615 @@
+{
+ "version": "QUEST02MISSIONATv1",
+ "note": "熱田・出陣コンテンツ50題（2026-12-09 指示書）＋信長塀（全員共通）＋フォトミッション。label＝参加者に見せる名称。source＝史実・伝承・創作",
+ "items": [
+  {
+   "id": "AT-01",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nobukatsu",
+   "army": "rengo",
+   "roleId": "senpo",
+   "title": "父の残した塀",
+   "type": "choice",
+   "text": "熱田神宮には、父・織田信長が奉納したと伝わる塀がある。その塀に使われている材料を確かめよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "伝承",
+   "hint": "塀の上に何が積み重なっているかを見よ。見当たらなければ、厚い土の壁に屋根の材料を重ねたもの",
+   "done": "信長塀は、桶狭間の戦いの勝利の御礼として信長が奉納したと伝わる。土と石灰を油で練り固め、瓦を厚く積み重ねて造られている",
+   "options": [
+    "土と瓦",
+    "木と鉄",
+    "ガラスと石"
+   ],
+   "answer": 0,
+   "observe": true,
+   "label": "指令"
+  },
+  {
+   "id": "AT-02",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nobukatsu",
+   "army": "rengo",
+   "roleId": "yugeki",
+   "title": "二つの家",
+   "type": "slots",
+   "text": "信雄の出生と養子入りに関わる家を、空欄に置け",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "生まれたのは父・信長の家",
+   "done": "信雄は信長の子として織田家に生まれ、伊勢の北畠家に養子として入った。二つの家の名を背負った武将である",
+   "tiles": [
+    "織田家",
+    "北畠家",
+    "徳川家"
+   ],
+   "slots": [
+    "①",
+    "②"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "figure": {
+    "kind": "graph",
+    "nodes": [
+     {
+      "id": "c",
+      "t": "織田信雄",
+      "x": 150,
+      "y": 40,
+      "me": 1
+     },
+     {
+      "id": "a",
+      "blank": 0,
+      "x": 70,
+      "y": 125
+     },
+     {
+      "id": "b",
+      "blank": 1,
+      "x": 230,
+      "y": 125
+     }
+    ],
+    "edges": [
+     [
+      "c",
+      "a",
+      "生まれた家"
+     ],
+     [
+      "c",
+      "b",
+      "養子に入った家"
+     ]
+    ]
+   },
+   "label": "試練"
+  },
+  {
+   "id": "AT-03",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nobukatsu",
+   "army": "rengo",
+   "roleId": "gunshi",
+   "title": "織田家の系図",
+   "type": "choice",
+   "text": "信長の子の並びに空欄がある。入る武将を選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "信秀は信長の父、信玄は甲斐の武田の当主",
+   "done": "信長の子のうち、信忠が長男、信雄と信孝が続く。信雄と信孝の生まれた順には諸説がある",
+   "options": [
+    "信雄",
+    "信秀",
+    "信玄"
+   ],
+   "answer": 0,
+   "figure": {
+    "kind": "graph",
+    "nodes": [
+     {
+      "id": "p",
+      "t": "織田信長",
+      "x": 150,
+      "y": 32
+     },
+     {
+      "id": "a",
+      "t": "信忠",
+      "x": 55,
+      "y": 128
+     },
+     {
+      "id": "b",
+      "blank": 0,
+      "x": 150,
+      "y": 128
+     },
+     {
+      "id": "c",
+      "t": "信孝",
+      "x": 245,
+      "y": 128
+     }
+    ],
+    "edges": [
+     [
+      "p",
+      "a",
+      ""
+     ],
+     [
+      "p",
+      "b",
+      ""
+     ],
+     [
+      "p",
+      "c",
+      ""
+     ]
+    ]
+   },
+   "label": "試練"
+  },
+  {
+   "id": "AT-04",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nobukatsu",
+   "army": "rengo",
+   "roleId": "tsukaiban",
+   "title": "我が名を記せ",
+   "type": "slots",
+   "text": "札を並べ、主君「織田信雄」の読み方を完成させよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "「信」は「のぶ」と読む",
+   "done": "「信雄」は「のぶかつ」と読む。主君の名、しかと記した",
+   "tiles": [
+    "のぶ",
+    "かつ",
+    "ただ",
+    "まさ"
+   ],
+   "slots": [
+    "織田　①",
+    "②"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "figure": {
+    "kind": "name",
+    "t": "織田信雄"
+   },
+   "letter": "此度の出陣　主君 織田信雄の名のもとに　熱田より発つべし",
+   "label": "試練"
+  },
+  {
+   "id": "AT-05",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nobukatsu",
+   "army": "rengo",
+   "roleId": "shingari",
+   "title": "父の面影",
+   "type": "photo",
+   "text": "信長ゆかりの場所や物を一つ、任務の目的を仲間に知られず撮影せよ。見つからなければ、熱田神宮の印象的な風景でもよい",
+   "secret": true,
+   "photo": true,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "父の面影を、旅の記録として残した",
+   "label": "密命"
+  },
+  {
+   "id": "AT-06",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "ieyasu",
+   "army": "rengo",
+   "roleId": "senpo",
+   "title": "竹千代の旅路",
+   "type": "slots",
+   "text": "幼い竹千代が過ごした地を、古い順に並べよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "生まれたのは岡崎城",
+   "done": "竹千代は岡崎城で生まれ、幼いころ尾張の織田家のもとで人質として過ごし、その後は駿府の今川家のもとで育った",
+   "tiles": [
+    "駿府",
+    "岡崎",
+    "尾張"
+   ],
+   "slots": [
+    "一",
+    "二",
+    "三"
+   ],
+   "answer": [
+    1,
+    2,
+    0
+   ],
+   "figure": {
+    "kind": "map",
+    "note": "位置関係の模式図",
+    "pts": [
+     {
+      "t": "尾張",
+      "x": 80,
+      "y": 45
+     },
+     {
+      "t": "岡崎",
+      "x": 150,
+      "y": 95
+     },
+     {
+      "t": "駿府",
+      "x": 250,
+      "y": 130
+     }
+    ]
+   },
+   "label": "試練"
+  },
+  {
+   "id": "AT-07",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "ieyasu",
+   "army": "rengo",
+   "roleId": "yugeki",
+   "title": "三つの名前",
+   "type": "slots",
+   "text": "家康が名乗った名を、古い順に並べよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "幼いころの名から始まる",
+   "done": "幼名は竹千代。元服して元信、のちに元康、そして家康と名を改めた。ここでは代表的な三つを選んでいる",
+   "tiles": [
+    "家康",
+    "竹千代",
+    "元康"
+   ],
+   "slots": [
+    "一",
+    "二",
+    "三"
+   ],
+   "answer": [
+    1,
+    2,
+    0
+   ],
+   "label": "試練"
+  },
+  {
+   "id": "AT-08",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "ieyasu",
+   "army": "rengo",
+   "roleId": "gunshi",
+   "title": "忍耐の一手",
+   "type": "reaction",
+   "text": "印が次々と現れる。金色の印が現れるまで待ち、金色の印だけを押せ",
+   "secret": false,
+   "photo": false,
+   "timed": true,
+   "source": "創作",
+   "hint": "",
+   "done": "幼いころを人質として過ごした家康は、待つことを知る武将として語られる（この遊びは創作）",
+   "mode": "gold",
+   "label": "試練"
+  },
+  {
+   "id": "AT-09",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "ieyasu",
+   "army": "rengo",
+   "roleId": "tsukaiban",
+   "title": "三つの葉",
+   "type": "rotate",
+   "text": "葉を回し、三枚が等しい間隔（120度ずつ）に並ぶようにせよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "一枚目は動かない。二枚目と三枚目を回す",
+   "done": "徳川家の家紋「三つ葉葵」をもとにした模式図。実際の家紋とは形が異なる",
+   "label": "試練"
+  },
+  {
+   "id": "AT-10",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "ieyasu",
+   "army": "rengo",
+   "roleId": "shingari",
+   "title": "出陣の誓い",
+   "type": "action",
+   "text": "出発の前に、仲間の一人へ自然に励ましの言葉をかけよ。任務であることを悟られるな",
+   "secret": true,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "家康は、家臣と深く結びついた主君として知られる。その結びつきは、のちに徳川の強さとして語り継がれた",
+   "label": "密命"
+  },
+  {
+   "id": "AT-11",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "tadatsugu",
+   "army": "rengo",
+   "roleId": "senpo",
+   "title": "消えた書状",
+   "type": "choice",
+   "text": "三人の家臣が報告した。全員が真実を述べており、書状を持つのは一人だけ。持っているのは誰か",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "甲は持っていない。丙の言葉も真実である",
+   "done": "書状は乙の懐にあった。回収して封をし直した（この話は創作）",
+   "figure": {
+    "kind": "quotes",
+    "q": [
+     [
+      "甲",
+      "私は書状を持っていない"
+     ],
+     [
+      "乙",
+      "甲の言葉は真実だ"
+     ],
+     [
+      "丙",
+      "甲か乙が書状を持っている"
+     ]
+    ]
+   },
+   "options": [
+    "甲",
+    "乙",
+    "丙"
+   ],
+   "answer": 1,
+   "label": "試練"
+  },
+  {
+   "id": "AT-12",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "tadatsugu",
+   "army": "rengo",
+   "roleId": "yugeki",
+   "title": "海老すくい",
+   "type": "action",
+   "text": "仲間との会話の中で、自然に「海老」という言葉を使え。任務であることを悟られるな",
+   "secret": true,
+   "photo": false,
+   "timed": false,
+   "source": "伝承",
+   "hint": "",
+   "done": "酒井忠次は「海老すくい」という踊りが得意だったと伝わる",
+   "label": "密命"
+  },
+  {
+   "id": "AT-13",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "tadatsugu",
+   "army": "rengo",
+   "roleId": "gunshi",
+   "title": "徳川の重臣",
+   "type": "slots",
+   "text": "札を置き、主君と家臣の組み合わせを完成させよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "忠次は徳川の家臣",
+   "done": "酒井忠次は家康の幼いころから仕えた重臣。のちに徳川四天王の一人に数えられる",
+   "tiles": [
+    "徳川家康",
+    "酒井忠次",
+    "羽柴秀吉"
+   ],
+   "slots": [
+    "主君",
+    "家臣"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "figure": {
+    "kind": "graph",
+    "nodes": [
+     {
+      "id": "a",
+      "blank": 0,
+      "x": 150,
+      "y": 35
+     },
+     {
+      "id": "b",
+      "blank": 1,
+      "x": 150,
+      "y": 130
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b",
+      "主君と家臣"
+     ]
+    ]
+   },
+   "label": "試練"
+  },
+  {
+   "id": "AT-14",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "tadatsugu",
+   "army": "rengo",
+   "roleId": "tsukaiban",
+   "title": "三つの報告",
+   "type": "slots",
+   "text": "報告札を、目撃・伝聞・推測に分けよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "自分の目で見たのが目撃、人から聞いたのが伝聞",
+   "done": "見たのか、聞いたのか、思ったのか。使番は、報告の確かさを伝え分けた（この報告は創作）",
+   "tiles": [
+    "目撃",
+    "伝聞",
+    "推測"
+   ],
+   "slots": [
+    "「赤い旗を見た」",
+    "「赤い旗を見たと聞いた」",
+    "「赤い旗だと思う」"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "tileStyle": "long",
+   "label": "試練"
+  },
+  {
+   "id": "AT-15",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "tadatsugu",
+   "army": "rengo",
+   "roleId": "shingari",
+   "title": "支える者",
+   "type": "photo",
+   "text": "仲間が出陣の支度をしている様子を、任務の目的を知られず撮影せよ。持ち物や支度の風景でもよい",
+   "secret": true,
+   "photo": true,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "支える者の姿を、旅の記録として残した",
+   "note": "人を写すときは本人の気持ちに配慮する",
+   "label": "密命"
+  },
+  {
+   "id": "AT-16",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "yasumasa",
+   "army": "rengo",
+   "roleId": "senpo",
+   "title": "若き日の学び",
+   "type": "memory",
+   "text": "四つの道具を覚えよ。ひとつが消える",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "伝承",
+   "hint": "",
+   "done": "榊原康政は若いころから学問に励み、字が上手だったと伝わる",
+   "mode": "missing",
+   "icons": [
+    "筆",
+    "書物",
+    "扇",
+    "刀"
+   ],
+   "label": "試練"
+  },
+  {
+   "id": "AT-17",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "yasumasa",
+   "army": "rengo",
+   "roleId": "yugeki",
+   "title": "二つの姿",
+   "type": "choice",
+   "text": "上から見ると円、横から見ると正方形に見える立体はどれか",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "横から見て角があるもの",
+   "done": "高さと直径が等しい円柱は、上から見ると円、横から見ると正方形に見える",
+   "options": [
+    "球",
+    "立方体",
+    "円柱"
+   ],
+   "answer": 2,
+   "optFig": [
+    "sphere",
+    "cube",
+    "cylinder"
+   ],
+   "label": "試練"
+  },
+  {
+   "id": "AT-18",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "yasumasa",
+   "army": "rengo",
+   "roleId": "gunshi",
+   "title": "欠けた印章",
+   "type": "choice",
+   "text": "印章の並びの「？」に入るものを選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "列ごとに形がそろっている",
+   "done": "列は形、行は数。欠けた印章は「□□□」であった",
+   "options": [
+    "□□□",
+    "△△△",
+    "○○○"
+   ],
+   "answer": 0,
+   "figure": {
+    "kind": "grid",
+    "rows": [
+     [
+      "○",
+      "△",
+      "□"
+     ],
+     [
+      "○○",
+      "△△",
+      "□□"
+     ],
+     [
+      "○○○",
+      "△△△",
+      "？"
+     ]
+    ]
+   },
+   "label": "試練"
+  },
+  {
+   "id": "AT-19",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "yasumasa",
+   "army": "rengo",
+   "roleId": "tsukaiban",
+   "title": "筆の力",
+   "type": "slots",
+   "text": "四枚の札を並べ、四字の言葉を完成させよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "伝承",
+   "hint": "学問と武芸の両方に優れること",
+   "done": "文武両道。康政は武勇だけでなく、学問や筆にも優れた武将として語られる",
+   "tiles": [
+    "武",
+    "道",
+    "文",
+    "両"
+   ],
+   "slots": [
+    "①",
+    "②",
+    "③",
+    "④"
+   ],
+   "answer": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "label": "試練"
+  },
+  {
+   "id": "AT-20",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "yasumasa",
+   "army": "rengo",
+   "roleId": "shingari",
+   "title": "知恵の証",
+   "type": "check",
+   "text": "境内で、文字が刻まれた石碑か案内板を一つ見つけよ。写真は撮らなくてよい",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "石碑や案内板には、この地の歴史が刻まれている",
+   "observe": true,
+   "btn": "見つけた",
+   "label": "指令"
+  },
+  {
+   "id": "AT-21",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "naomasa",
+   "army": "rengo",
+   "roleId": "senpo",
+   "title": "赤備えの軍列",
+   "type": "pick",
+   "text": "赤・黒・金の駒が混ざっている。赤い駒をすべて選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "",
+   "done": "井伊直政の軍は、武具を赤で統一した「赤備え」で知られる",
+   "label": "試練"
+  },
+  {
+   "id": "AT-22",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "naomasa",
+   "army": "rengo",
+   "roleId": "yugeki",
+   "title": "赤を探せ",
+   "type": "photo",
+   "text": "境内で赤いものを一つ見つけ、任務の目的を知られず撮影せよ。対象は自由",
+   "secret": true,
+   "photo": true,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "赤の一枚を、旅の記録として残した",
+   "label": "密命"
+  },
+  {
+   "id": "AT-23",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "naomasa",
+   "army": "rengo",
+   "roleId": "gunshi",
+   "title": "若き日の出会い",
+   "type": "choice",
+   "text": "幼いころに苦難を経験した井伊直政が、若くして仕えた主君を選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "のちに徳川四天王の一人に数えられる",
+   "done": "直政は幼いころ苦難の中で育ち、十五歳のころ家康に見いだされて仕えた",
+   "options": [
+    "織田信長",
+    "徳川家康",
+    "羽柴秀吉"
+   ],
+   "answer": 1,
+   "label": "試練"
+  },
+  {
+   "id": "AT-24",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "naomasa",
+   "army": "rengo",
+   "roleId": "tsukaiban",
+   "title": "赤の封印",
+   "type": "reaction",
+   "text": "色の違う印が次々と現れる。赤い印だけを三回押し、書状を開封せよ",
+   "secret": false,
+   "photo": false,
+   "timed": true,
+   "source": "創作",
+   "hint": "",
+   "done": "封印は解かれた（この遊びは創作）",
+   "mode": "red3",
+   "label": "試練"
+  },
+  {
+   "id": "AT-25",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "naomasa",
+   "army": "rengo",
+   "roleId": "shingari",
+   "title": "若武者の挨拶",
+   "type": "action",
+   "text": "普段あまり話さない参加者に、自分から自然に声をかけよ。任務であることを悟られるな",
+   "secret": true,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "新しい仲間に声をかけることも、若武者の勇気である",
+   "label": "密命"
+  },
+  {
+   "id": "AT-26",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "hideyoshi",
+   "army": "hashiba",
+   "roleId": "senpo",
+   "title": "草履取りの知恵",
+   "type": "choice",
+   "text": "寒い朝、主君の草履を温めるために、秀吉が行ったと伝わる工夫を選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "伝承",
+   "hint": "自分の体温を使った",
+   "done": "寒い朝、主君の草履を懐で温めていたという逸話がある。史実かどうかは分からないが、秀吉の機転を伝える話として親しまれている",
+   "options": [
+    "懐で温めた",
+    "水に浸した",
+    "日なたに置いた"
+   ],
+   "answer": 0,
+   "cardStyle": true,
+   "label": "試練"
+  },
+  {
+   "id": "AT-27",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "hideyoshi",
+   "army": "hashiba",
+   "roleId": "yugeki",
+   "title": "瓢箪の馬印",
+   "type": "choice",
+   "text": "秀吉にゆかりのある馬印の形を選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "伝承",
+   "hint": "お題の名に答えがある",
+   "done": "秀吉は瓢箪の形の馬印を用いたと伝わる",
+   "options": [
+    "瓢箪形",
+    "円形",
+    "菱形"
+   ],
+   "answer": 0,
+   "optFig": [
+    "gourd",
+    "circle",
+    "diamond"
+   ],
+   "label": "試練"
+  },
+  {
+   "id": "AT-28",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "hideyoshi",
+   "army": "hashiba",
+   "roleId": "gunshi",
+   "title": "二人の先輩",
+   "type": "slots",
+   "text": "丹羽長秀と柴田勝家の名から一字ずつ選び、「羽柴」を完成させよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "伝承",
+   "hint": "丹羽から一字、柴田から一字",
+   "done": "「羽柴」の名は、織田家の重臣・丹羽長秀と柴田勝家から一字ずつ取ったという説がある",
+   "tiles": [
+    "丹",
+    "羽",
+    "長",
+    "秀",
+    "柴",
+    "田",
+    "勝",
+    "家"
+   ],
+   "slots": [
+    "①",
+    "②"
+   ],
+   "answer": [
+    1,
+    4
+   ],
+   "label": "試練"
+  },
+  {
+   "id": "AT-29",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "hideyoshi",
+   "army": "hashiba",
+   "roleId": "tsukaiban",
+   "title": "出世の足跡",
+   "type": "slots",
+   "text": "秀吉の歩みを、古い順に並べよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "まず主君に仕えるところから",
+   "done": "信長に仕えた秀吉は、長浜城主となり、のちに中国地方の攻略を任された",
+   "tiles": [
+    "長浜城主となる",
+    "中国地方の攻略を任される",
+    "信長に仕える"
+   ],
+   "slots": [
+    "一",
+    "二",
+    "三"
+   ],
+   "answer": [
+    2,
+    0,
+    1
+   ],
+   "tileStyle": "long",
+   "label": "試練"
+  },
+  {
+   "id": "AT-30",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "hideyoshi",
+   "army": "hashiba",
+   "roleId": "shingari",
+   "title": "人たらしの一手",
+   "type": "action",
+   "text": "出発までに、仲間の一人を自然に笑顔にせよ。任務の内容は明かすな",
+   "secret": true,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "人の心をつかむ力で、秀吉は多くの味方を得たと語られる",
+   "label": "密命"
+  },
+  {
+   "id": "AT-31",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nobuyoshi",
+   "army": "hashiba",
+   "roleId": "senpo",
+   "title": "叔父と甥",
+   "type": "choice",
+   "text": "秀吉の姉の子にあたる人物を選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "名前に「三好」がある",
+   "done": "三好信吉（のちの秀次）は秀吉の姉の子。秀吉にとっては甥にあたる",
+   "options": [
+    "三好信吉",
+    "森長可",
+    "池田恒興"
+   ],
+   "answer": 0,
+   "figure": {
+    "kind": "graph",
+    "nodes": [
+     {
+      "id": "s",
+      "t": "秀吉の姉",
+      "x": 85,
+      "y": 35
+     },
+     {
+      "id": "h",
+      "t": "羽柴秀吉",
+      "x": 215,
+      "y": 35
+     },
+     {
+      "id": "c",
+      "blank": 0,
+      "x": 85,
+      "y": 130
+     }
+    ],
+    "edges": [
+     [
+      "s",
+      "h",
+      "姉と弟"
+     ],
+     [
+      "s",
+      "c",
+      ""
+     ]
+    ]
+   },
+   "label": "試練"
+  },
+  {
+   "id": "AT-32",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nobuyoshi",
+   "army": "hashiba",
+   "roleId": "yugeki",
+   "title": "二つの家",
+   "type": "slots",
+   "text": "信吉に関わる二つの家を、空欄に置け",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "名乗った名字が答えのひとつ",
+   "done": "信吉は秀吉の甥として生まれ、三好家に養子として入り「三好信吉」と名乗った",
+   "tiles": [
+    "羽柴家",
+    "三好家",
+    "池田家"
+   ],
+   "slots": [
+    "①",
+    "②"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "figure": {
+    "kind": "graph",
+    "nodes": [
+     {
+      "id": "c",
+      "t": "三好信吉",
+      "x": 150,
+      "y": 40,
+      "me": 1
+     },
+     {
+      "id": "a",
+      "blank": 0,
+      "x": 70,
+      "y": 125
+     },
+     {
+      "id": "b",
+      "blank": 1,
+      "x": 230,
+      "y": 125
+     }
+    ],
+    "edges": [
+     [
+      "c",
+      "a",
+      "叔父 秀吉の家"
+     ],
+     [
+      "c",
+      "b",
+      "養子に入った家"
+     ]
+    ]
+   },
+   "label": "試練"
+  },
+  {
+   "id": "AT-33",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nobuyoshi",
+   "army": "hashiba",
+   "roleId": "gunshi",
+   "title": "若き将の年齢",
+   "type": "slider",
+   "text": "1568年生まれの信吉は、1584年に数え年で何歳か",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "数え年は、生まれた年を一歳として数える",
+   "done": "1584年、信吉は数え年十七歳。若くして大きな期待を背負った武将である",
+   "min": 10,
+   "max": 30,
+   "start": 20,
+   "answer": 17,
+   "unit": "歳",
+   "label": "試練"
+  },
+  {
+   "id": "AT-34",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nobuyoshi",
+   "army": "hashiba",
+   "roleId": "tsukaiban",
+   "title": "初めての書状",
+   "type": "memory",
+   "text": "三通の書状の宛名を覚えよ。伏せたあと、三好信吉の書状の位置を選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "宛名を見失わぬことも、使番の務めである（この遊びは創作）",
+   "mode": "position",
+   "names": [
+    "三好信吉",
+    "羽柴秀吉",
+    "堀秀政"
+   ],
+   "target": 0,
+   "label": "試練"
+  },
+  {
+   "id": "AT-35",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nobuyoshi",
+   "army": "hashiba",
+   "roleId": "shingari",
+   "title": "新たな仲間",
+   "type": "photo",
+   "text": "今日初めて知った景色や、初めて気づいたものを一枚撮影せよ。任務の目的は仲間に明かすな",
+   "secret": true,
+   "photo": true,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "初めての一枚を、旅の記録として残した",
+   "label": "密命"
+  },
+  {
+   "id": "AT-36",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "tsuneoki",
+   "army": "hashiba",
+   "roleId": "senpo",
+   "title": "乳兄弟の縁",
+   "type": "choice",
+   "text": "池田恒興の母が乳母を務めたとされる人物を選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "尾張の武将",
+   "done": "恒興の母は信長の乳母を務め、恒興と信長は乳兄弟として育った",
+   "options": [
+    "織田信長",
+    "徳川家康",
+    "羽柴秀吉"
+   ],
+   "answer": 0,
+   "label": "試練"
+  },
+  {
+   "id": "AT-37",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "tsuneoki",
+   "army": "hashiba",
+   "roleId": "yugeki",
+   "title": "蝶の対称図",
+   "type": "choice",
+   "text": "蝶の左の羽がある。左右対称になる右の羽を選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "鏡に映したように、左右を反転させたもの",
+   "done": "池田家ゆかりの蝶の紋をもとにした模式図。実際の家紋とは形が異なる",
+   "options": [
+    "一",
+    "二",
+    "三"
+   ],
+   "answer": 0,
+   "mirror": true,
+   "label": "試練"
+  },
+  {
+   "id": "AT-38",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "tsuneoki",
+   "army": "hashiba",
+   "roleId": "gunshi",
+   "title": "主従のつながり",
+   "type": "slots",
+   "text": "人物の間の関係を、空欄に置け",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "長可の妻は恒興の娘",
+   "done": "恒興は信長の家臣。森長可の妻は恒興の娘で、恒興は長可の義父にあたる",
+   "tiles": [
+    "主君と家臣",
+    "義父と婿",
+    "兄と弟"
+   ],
+   "slots": [
+    "①",
+    "②"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "tileStyle": "long",
+   "figure": {
+    "kind": "graph",
+    "nodes": [
+     {
+      "id": "n",
+      "t": "織田信長",
+      "x": 150,
+      "y": 30
+     },
+     {
+      "id": "t",
+      "t": "池田恒興",
+      "x": 80,
+      "y": 130,
+      "me": 1
+     },
+     {
+      "id": "m",
+      "t": "森長可",
+      "x": 235,
+      "y": 130
+     }
+    ],
+    "edges": [
+     [
+      "n",
+      "t",
+      {
+       "blank": 0
+      }
+     ],
+     [
+      "t",
+      "m",
+      {
+       "blank": 1
+      }
+     ]
+    ]
+   },
+   "label": "試練"
+  },
+  {
+   "id": "AT-39",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "tsuneoki",
+   "army": "hashiba",
+   "roleId": "tsukaiban",
+   "title": "託された言葉",
+   "type": "action",
+   "text": "仲間の一人に、自然な形で「頼りにしている」と伝えよ。任務の内容は明かすな",
+   "secret": true,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "信頼の言葉は、仲間の背を押す",
+   "label": "密命"
+  },
+  {
+   "id": "AT-40",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "tsuneoki",
+   "army": "hashiba",
+   "roleId": "shingari",
+   "title": "絆の証",
+   "type": "photo",
+   "text": "二人以上の仲間が協力して出陣の支度をしている場面を、任務の目的を知られず記録せよ。持ち物などでもよい",
+   "secret": true,
+   "photo": true,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "絆の証を、旅の記録として残した",
+   "note": "人を写すときは本人の気持ちに配慮する",
+   "label": "密命"
+  },
+  {
+   "id": "AT-41",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nagayoshi",
+   "army": "hashiba",
+   "roleId": "senpo",
+   "title": "十三歳の当主",
+   "type": "choice",
+   "text": "1558年生まれの森長可は、1570年に父を失い、家を継いだ。そのときの数え年を選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "数え年は、生まれた年を一歳として数える",
+   "done": "長可は父・森可成を亡くし、数え年十三歳で森家を継いだ",
+   "options": [
+    "11歳",
+    "13歳",
+    "15歳"
+   ],
+   "answer": 1,
+   "label": "試練"
+  },
+  {
+   "id": "AT-42",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nagayoshi",
+   "army": "hashiba",
+   "roleId": "yugeki",
+   "title": "鬼武蔵の印",
+   "type": "slots",
+   "text": "三枚の札を並べ、森長可の異名を完成させよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "伝承",
+   "hint": "恐れられた者の呼び名",
+   "done": "森長可は、その勇猛さから「鬼武蔵」と呼ばれた",
+   "tiles": [
+    "武",
+    "蔵",
+    "鬼"
+   ],
+   "slots": [
+    "①",
+    "②",
+    "③"
+   ],
+   "answer": [
+    2,
+    0,
+    1
+   ],
+   "label": "試練"
+  },
+  {
+   "id": "AT-43",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nagayoshi",
+   "army": "hashiba",
+   "roleId": "gunshi",
+   "title": "森家の兄弟",
+   "type": "choice",
+   "text": "信長に近く仕えた「蘭丸」にあたる人物を選べ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "史実",
+   "hint": "名字が「森」",
+   "done": "森可成の子には、可隆・長可・成利（蘭丸）らがいる",
+   "options": [
+    "森成利",
+    "池田恒興",
+    "堀秀政"
+   ],
+   "answer": 0,
+   "figure": {
+    "kind": "graph",
+    "nodes": [
+     {
+      "id": "p",
+      "t": "森可成",
+      "x": 150,
+      "y": 32
+     },
+     {
+      "id": "a",
+      "t": "可隆",
+      "x": 55,
+      "y": 128
+     },
+     {
+      "id": "b",
+      "t": "長可",
+      "x": 150,
+      "y": 128
+     },
+     {
+      "id": "c",
+      "blank": 0,
+      "x": 245,
+      "y": 128
+     }
+    ],
+    "edges": [
+     [
+      "p",
+      "a",
+      ""
+     ],
+     [
+      "p",
+      "b",
+      ""
+     ],
+     [
+      "p",
+      "c",
+      ""
+     ]
+    ]
+   },
+   "figNote": "森家の兄弟の一部を示した系図",
+   "label": "試練"
+  },
+  {
+   "id": "AT-44",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nagayoshi",
+   "army": "hashiba",
+   "roleId": "tsukaiban",
+   "title": "森の印章",
+   "type": "place",
+   "text": "三枚の「木」の札を置き、「森」の字を完成させよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "上に一つ、下に二つ",
+   "done": "「森」の印、ここに押す（この印章は創作）",
+   "label": "試練"
+  },
+  {
+   "id": "AT-45",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "nagayoshi",
+   "army": "hashiba",
+   "roleId": "shingari",
+   "title": "鬼の証",
+   "type": "photo",
+   "text": "境内で力強さを感じるものを一つ見つけ、任務の目的を知られず撮影せよ。大木・石・建物など対象は自由",
+   "secret": true,
+   "photo": true,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "力強い一枚を、旅の記録として残した",
+   "label": "密命"
+  },
+  {
+   "id": "AT-46",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "hidemasa",
+   "army": "hashiba",
+   "roleId": "senpo",
+   "title": "名人の支度",
+   "type": "memory",
+   "text": "四つの道具の並びを覚えよ。隠したあと、元の順に並べ直せ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "伝承",
+   "hint": "",
+   "done": "堀秀政は、何事も手際よくこなす実務の名人として知られた",
+   "mode": "order",
+   "icons": [
+    "書状",
+    "地図",
+    "軍旗",
+    "扇"
+   ],
+   "label": "試練"
+  },
+  {
+   "id": "AT-47",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "hidemasa",
+   "army": "hashiba",
+   "roleId": "yugeki",
+   "title": "名人の異名",
+   "type": "slots",
+   "text": "札を並べ、堀秀政の異名を完成させよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "伝承",
+   "hint": "名人＋通称（久太郎）",
+   "done": "秀政の通称は久太郎。何をさせても上手にこなし「名人久太郎」と称された",
+   "tiles": [
+    "太",
+    "久",
+    "人",
+    "郎",
+    "名"
+   ],
+   "slots": [
+    "①",
+    "②",
+    "③",
+    "④",
+    "⑤"
+   ],
+   "answer": [
+    4,
+    2,
+    1,
+    0,
+    3
+   ],
+   "label": "試練"
+  },
+  {
+   "id": "AT-48",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "hidemasa",
+   "army": "hashiba",
+   "roleId": "gunshi",
+   "title": "出陣の刻",
+   "type": "clock",
+   "text": "十時に出陣する。支度に15分、移動に10分かかる。何時から支度を始めればよいか（時刻はゲームの設定）",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "十時から25分さかのぼる",
+   "done": "九時三十五分に支度を始めれば、十時の出陣に間に合う",
+   "answer": [
+    9,
+    35
+   ],
+   "start": [
+    10,
+    0
+   ],
+   "label": "試練"
+  },
+  {
+   "id": "AT-49",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "hidemasa",
+   "army": "hashiba",
+   "roleId": "tsukaiban",
+   "title": "書状の仕分け",
+   "type": "slots",
+   "text": "三通の書状を、時刻・場所・人数の箱に振り分けよ",
+   "secret": false,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "使番の仕分けで、本陣の机は片づいた（この書状は創作）",
+   "tiles": [
+    "時刻",
+    "場所",
+    "人数"
+   ],
+   "slots": [
+    "書状「出発時刻」",
+    "書状「集合場所」",
+    "書状「参加人数」"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "tileStyle": "long",
+   "label": "試練"
+  },
+  {
+   "id": "AT-50",
+   "cp": "atsuta",
+   "stage": "atsuta",
+   "bushoId": "hidemasa",
+   "army": "hashiba",
+   "roleId": "shingari",
+   "title": "名人の気配り",
+   "type": "action",
+   "text": "出陣の前に、仲間のために小さな手助けを一つ行え。任務であることを悟られず、自然に",
+   "secret": true,
+   "photo": false,
+   "timed": false,
+   "source": "創作",
+   "hint": "",
+   "done": "気配りもまた、名人の技である",
+   "label": "密命"
+  }
+ ],
+ "common": {
+  "id": "AT-C01",
+  "cp": "atsuta",
+  "stage": "atsuta",
+  "common": true,
+  "title": "勝利の証",
+  "type": "photo",
+  "photo": true,
+  "secret": false,
+  "timed": false,
+  "source": "伝承",
+  "text": "桶狭間の勝利を感謝し、信長が奉納した塀がある。参拝の途中で信長塀を見かけたら、勝利の証を一枚残せ。探さなくてよい",
+  "done": "信長塀は、桶狭間の戦いの戦勝御礼として奉納されたと伝わる",
+  "hint": "",
+  "label": "指令",
+  "short": "参拝の途中で信長塀を見かけたら一枚"
+ },
+ "photoMission": {
+  "id": "AT-P",
+  "cp": "atsuta",
+  "title": "熱田の記録",
+  "text": "両軍の記録係として、熱田の姿を残せ。撮れなかった分は、運営の写真で補う",
+  "shots": [
+   {
+    "slot": "SST0106",
+    "t": "参拝中の仲間の横顔"
+   },
+   {
+    "slot": "SST0107",
+    "t": "出発の様子"
+   }
+  ],
+  "short": "両軍の記録として残せ　撮れなかった分は運営が補う"
+ }
+}
