@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>戦国尾張 運営｜完結編の写真</title>
+<script src="QUEST02DAYv3.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#f3efe7;color:#1f1712;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;height:calc(env(safe-area-inset-top) + 54px);padding:env(safe-area-inset-top) 12px 0;background:#1f1712;color:#fff}
+.top b{font:800 16px "Noto Serif JP",serif;letter-spacing:.05em}
+.top span{border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:6px 12px;font:700 13px sans-serif}
+.info{margin:10px;background:#fff;border:1px solid #ddd2bb;border-radius:10px;padding:12px 14px;font:600 14px/1.7 sans-serif}
+.info b{font-weight:900}.info .st{display:inline-block;border-radius:999px;padding:2px 10px;font:800 13px sans-serif;margin-left:4px}
+.st.pub{background:#d8f0dc;color:#1d6b2c}.st.wait{background:#fff0c2;color:#7a5a00}.st.no{background:#eee;color:#555}
+.chips{display:flex;gap:6px;padding:2px 10px 6px;overflow-x:auto}
+.chips button{flex:none;border:1px solid #cbbd9f;background:#fff;border-radius:999px;padding:7px 12px;font:800 13px sans-serif;color:#1f1712}
+.chips button.on{background:#1f1712;color:#fff;border-color:#1f1712}
+.list{padding:0 10px calc(env(safe-area-inset-bottom) + 90px)}
+.sec{font:900 13px sans-serif;color:#a3201a;letter-spacing:.1em;margin:14px 2px 6px}
+.it{display:flex;gap:10px;align-items:center;background:#fff;margin:6px 0;border-radius:10px;padding:8px;border:1px solid #ddd2bb;width:100%;text-align:left}
+.it.sel{outline:3px solid #b3261e}
+.th{width:92px;height:58px;border-radius:6px;background:#ccc center/cover;flex:none;position:relative}
+.th em{position:absolute;left:3px;bottom:3px;font:800 10px sans-serif;background:rgba(0,0,0,.72);color:#fff;padding:1px 4px;border-radius:3px;font-style:normal}
+.it b{font:800 15px sans-serif;display:block}.it small{font:600 12px sans-serif;color:#6b5a45}
+.tag{margin-left:auto;font:800 11px sans-serif;padding:4px 7px;border-radius:5px;flex:none;white-space:nowrap}
+.g1{background:#d8f0dc;color:#1d6b2c}.g2{background:#fff0c2;color:#7a5a00}.g3{background:#f6d5d2;color:#8e1d16}.g4{background:#dfe7ff;color:#1d3a8e}
+.undo{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:6px;z-index:25}
+.undo button{background:#fff;border:1.5px solid #1f1712;border-radius:999px;padding:10px 14px;font:800 14px sans-serif;color:#1f1712}
+.undo button:disabled{opacity:.35}
+.fab{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);width:62px;height:62px;border-radius:50%;background:#1f1712;color:#fff;border:0;font:900 14px sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4);z-index:25}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}
+.dim.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:#fff;border-radius:16px 16px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);max-height:82vh;overflow:auto;transform:translateY(105%);transition:transform .25s}
+.sheet.on{transform:none}
+.sheet h3{margin:0 0 8px;font:900 18px sans-serif}
+.sheet .sub{font:600 13px sans-serif;color:#6b5a45;margin-bottom:8px}
+.cands{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 12px}
+.cands button{border:0;padding:0;height:74px;border-radius:6px;background:#ccc center/cover;position:relative}
+.cands button.on{outline:4px solid #b3261e;outline-offset:-4px}
+.cands button em{position:absolute;left:3px;bottom:3px;font:800 10px sans-serif;background:rgba(0,0,0,.72);color:#fff;padding:1px 4px;border-radius:3px;font-style:normal}
+.btnR,.btnK,.btnW{display:block;width:100%;border-radius:10px;padding:14px;font:900 16px sans-serif;margin-top:8px;text-align:center;text-decoration:none}
+.btnR{background:#b3261e;color:#fff;border:0}.btnK{background:#1f1712;color:#fff;border:0}.btnW{background:#fff;color:#1f1712;border:2px solid #1f1712}
+.row{display:flex;justify-content:space-between;align-items:center;font:800 15px sans-serif;margin:12px 0 4px}
+.row select{font:800 15px sans-serif;padding:8px 10px;border-radius:999px;border:1.5px solid #1f1712;background:#fff}
+.hr{border-top:1px solid #e3dccd;margin:14px 0}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px}
+.menu button{position:relative;text-align:left;background:#fff;border:1.5px solid #ddd2bb;border-radius:12px;padding:12px 10px 12px 44px;color:#1f1712}
+.menu i{position:absolute;left:10px;top:12px;width:26px;height:26px;border-radius:50%;background:#b3261e;color:#fff;font:900 14px/26px sans-serif;text-align:center;font-style:normal}
+.menu b{display:block;font:900 15px sans-serif}.menu small{display:block;margin-top:2px;font:600 12px sans-serif;color:#6b5a45}
+.prog{height:10px;border-radius:999px;background:#eee;overflow:hidden;margin:8px 0}.prog div{height:100%;background:#b3261e;width:0}
+.gate{max-width:420px;margin:60px auto;padding:20px;text-align:center;font:600 15px/1.8 sans-serif}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#1f1712;color:#fff;padding:10px 16px;border-radius:999px;font:800 14px sans-serif;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="top"><span onclick="history.back()">← 戻る</span><b>運営</b><span id="cnt">27枠</span></div>
+<div id="gate" class="gate">読み込み中…</div>
+<div id="main" hidden>
+  <div class="menu">
+    <button type="button" onclick="A.openDay()"><i>A</i><b>当日の進行</b><small>受付・リハーサル・軍の発表</small></button>
+    <button type="button" onclick="A.openLive()"><i>B</i><b>LIVE MAP・CHAT</b><small id="mLive">確認中…</small></button>
+    <button type="button" onclick="A.openBusho()"><i>C</i><b>武将通信</b><small id="mBusho">確認中…</small></button>
+    <button type="button" onclick="window.scrollTo({top:document.getElementById('info').offsetTop-60,behavior:'smooth'})"><i>D</i><b>完結編</b><small>写真・勝敗・公開</small></button>
+    <button type="button" onclick="A.openProg()"><i>E</i><b>参加者の進み具合</b><small id="mProg">通った地点・ゴール</small></button>
+    <button type="button" onclick="A.openReset()"><i>F</i><b>リハーサルを消す</b><small>ここ1か所で全部消える</small></button>
+  </div>
+  <div class="info" id="info"></div>
+  <div class="chips" id="chips"></div>
+  <div class="list" id="list"></div>
+</div>
+<div class="undo" id="undoBar" hidden><button id="bUndo" type="button" onclick="A.undo()">↶ 1つ戻す</button><button id="bRedo" type="button" onclick="A.redo()">進む ↷</button></div>
+<button class="fab" id="fab" type="button" hidden onclick="A.openOps()">操作</button>
+<div class="dim" id="dim" onclick="A.close()"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+var BUSHO={nobukatsu:['rengo','織田信雄'],ieyasu:['rengo','徳川家康'],tadatsugu:['rengo','酒井忠次'],yasumasa:['rengo','榊原康政'],naomasa:['rengo','井伊直政'],hideyoshi:['hashiba','羽柴秀吉'],nobuyoshi:['hashiba','三好信吉'],tsuneoki:['hashiba','池田恒興'],nagayoshi:['hashiba','森長可'],hidemasa:['hashiba','堀秀政']};
+var CPN={AT:'熱田',HB:'東別院',HK:'日置神社',NG:'名古屋城',KI:'清洲城',IW:'岩倉',KO:'小牧山城',SP:'小牧SP',IN:'犬山城',F:'名前の一枚'};
+var MOVIE_PAGE='QUEST02MOVIEv9.html';
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(id){return document.getElementById(id)}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
+/* 画面の状態。fix＝運営が決めた分だけ（自動の分は毎回計算する）。1つ戻す・進む はこの fix と勝敗の控え */
+var A={day:null,roster:{},meta:{},movie:{},fix:{slots:{},roll:{}},outcome:'pending',view:'all',hist:[],fut:[],thumbs:{},api:null};
+function snap(){return JSON.stringify({fix:A.fix,outcome:A.outcome})}
+function push(){A.hist.push(snap());if(A.hist.length>60)A.hist.shift();A.fut=[]}
+A.undo=function(){if(!A.hist.length)return;A.fut.push(snap());var s=JSON.parse(A.hist.pop());A.fix=s.fix;A.outcome=s.outcome;save();draw();toast('1つ戻しました')};
+A.redo=function(){if(!A.fut.length)return;A.hist.push(snap());var s=JSON.parse(A.fut.pop());A.fix=s.fix;A.outcome=s.outcome;save();draw();toast('進めました')};
+function photos(){var all=Object.keys(A.meta).map(function(pid){return Object.assign({pid:pid},A.meta[pid])});
+  /* 撮り直しで入れ替わった古い写真は出さない */
+  return all.filter(function(p){return !all.some(function(q){return q!==p&&q.uid===p.uid&&q.kind===p.kind&&(p.kind==='face'?q.target===p.target:Q2DAY.codeOf(q)===Q2DAY.codeOf(p))&&(q.at||0)>(p.at||0)})})}
+function resolved(){return{slots:Q2DAY.autoAssign(photos(),A.fix.slots),roll:Q2DAY.autoRoll(A.roster,photos(),A.fix.roll)}}
+function thumb(pid,el){if(!pid)return;if(A.thumbs[pid]){el.style.backgroundImage='url('+A.thumbs[pid]+')';return}
+  A.api.photo(pid).then(function(d){if(d){A.thumbs[pid]=d;document.querySelectorAll('[data-pid="'+pid+'"]').forEach(function(x){x.style.backgroundImage='url('+d+')'})}})}
+function sampleOf(id){return 'photos/'+id+'.jpg'}
+var HOW={first:['第一希望','g1'],next:['次点','g2'],sample:['見本','g3'],fixed:['運営が決めた','g4'],kamon:['家紋のカード','g3']};
+function who(pid){var m=A.meta[pid];if(!m)return '';var r=A.roster[m.uid]||{};return '撮影：'+(r.name||m.name||'')+'さん　'+(m.kind==='face'?'名前の一枚':(CPN[Q2DAY.codeOf(m)]||''))}
+function draw(){var R=resolved(),L=$('list'),h='';
+  var smp=Q2DAY.SLOTS.filter(function(S){return R.slots[S[0]].how==='sample'}).length,nm=Object.keys(A.roster).length;
+  $('chips').innerHTML=[['all','全部'],['sample','見本のまま '+smp],['roll','名前の場面 '+nm+'人']].map(function(x){return '<button type="button" class="'+(A.view===x[0]?'on':'')+'" onclick="A.view=\''+x[0]+'\';draw()">'+x[1]+'</button>'}).join('');
+  if(A.view!=='roll'){h+='<div class="sec">写真の枠（'+Q2DAY.SLOTS.length+'）</div>';
+    Q2DAY.SLOTS.forEach(function(S){var a=R.slots[S[0]];if(A.view==='sample'&&a.how!=='sample')return;var tg=HOW[a.how];
+      h+='<button type="button" class="it" onclick="A.openSlot(\''+S[0]+'\')"><span class="th" data-pid="'+esc(a.pid)+'" style="background-image:url('+(a.pid?'':sampleOf(S[0]))+')"><em>'+S[0]+'</em></span><span><b>'+esc(S[1])+'</b><small>'+(a.pid?esc(who(a.pid)):'見本の写真')+'</small></span><span class="tag '+tg[1]+'">'+tg[0]+'</span></button>'})}
+  if(A.view!=='sample'){h+='<div class="sec">名前の場面（一人ずつ）</div>';
+    var ids=Object.keys(A.roster).sort(function(a,b){var x=A.roster[a],y=A.roster[b];return (x.army>y.army?1:x.army<y.army?-1:0)||String(x.bushoId).localeCompare(String(y.bushoId))});
+    if(!ids.length)h+='<div class="info">参加者がまだいません</div>';
+    ids.forEach(function(uid){var r=A.roster[uid],a=R.roll[uid],tg=HOW[a.how];
+      h+='<button type="button" class="it" onclick="A.openRoll(\''+esc(uid)+'\')"'+(/^sample/.test(uid)?' style="opacity:.6"':'')+'><span class="th" data-pid="'+esc(a.pid)+'" style="background:'+(a.pid?'#ccc':'#2a2118 url('+(r.army==='hashiba'?'QUEST02KAMONHASHIBAv1.png':'QUEST02KAMONTOKUGAWAv1.png')+') center/contain no-repeat')+' center/cover"><em>名前</em></span><span><b>'+esc((BUSHO[r.bushoId]||['',''])[1])+'　'+esc(r.name)+(/^sample/.test(uid)?'（テスト）':'')+'</b><small>'+(a.pid?esc(who(a.pid)):'写真なし')+'</small></span><span class="tag '+tg[1]+'">'+tg[0]+'</span></button>'})}
+  L.innerHTML=h;L.querySelectorAll('[data-pid]').forEach(function(e){var p=e.getAttribute('data-pid');if(p)thumb(p,e)});
+  $('cnt').textContent=Q2DAY.SLOTS.length+'枠';$('bUndo').disabled=!A.hist.length;$('bRedo').disabled=!A.fut.length;info()}
+window.draw=draw;
+function info(){var d=A.day||{},pub=A.movie.pub===true;
+  $('info').innerHTML='<b>'+esc(Number(String(d.round||'c01').slice(1))||1)+'回目</b>（記録：'+esc(d.roundKey||'')+'）<br>出陣の日：'+esc(d.decided||'未定')+(d.reserveRaw?'　予備日：'+esc(d.reserveRaw)+(pub?'（本番済みのため なし）':''):'')+
+   '<br>完結編：'+(pub?'<span class="st pub">公開中</span>':'<span class="st wait">準備中</span>')+'　勝敗：<b>'+({pending:'保留',rengo:'連合軍',hashiba:'羽柴軍',draw:'互角'}[A.outcome])+'</b><br>写真 '+Object.keys(A.meta).length+'枚・参加 '+Object.keys(A.roster).length+'人'}
+function open(html){$('sheet').innerHTML=html;$('sheet').classList.add('on');$('dim').classList.add('on')}
+A.close=function(){$('sheet').classList.remove('on');$('dim').classList.remove('on')};
+function candGrid(list,cur){return '<div class="cands">'+list.map(function(p){return '<button type="button" data-pid="'+esc(p.pid)+'" data-pick="'+esc(p.pid)+'" class="'+(p.pid===cur?'on':'')+'"><em>'+esc(CPN[Q2DAY.codeOf(p)]||p.kind)+'</em></button>'}).join('')+'</div>'}
+function wirePick(cb){$('sheet').querySelectorAll('[data-pick]').forEach(function(b){thumb(b.getAttribute('data-pid'),b);b.onclick=function(){$('sheet').querySelectorAll('[data-pick]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');cb(b.getAttribute('data-pick'))}})}
+A.openSlot=function(id){var S=Q2DAY.SLOTS.filter(function(x){return x[0]===id})[0],R=resolved(),cur=R.slots[id].pid,pick=cur;
+  var list=photos().filter(function(p){return p.kind==='photo'}).sort(function(a,b){var ia=S[2].indexOf(Q2DAY.codeOf(a)),ib=S[2].indexOf(Q2DAY.codeOf(b));return (ia<0?9:ia)-(ib<0?9:ib)||(a.at||0)-(b.at||0)});
+  open('<h3>'+id+'　'+esc(S[1])+'</h3><div class="sub">第一希望：'+(S[2].map(function(c){return CPN[c]}).join('・')||'見本のまま')+'</div>'+(list.length?candGrid(list,cur):'<div class="sub">参加者の写真がまだありません</div>')+
+    '<button class="btnR" id="sDo" type="button">この写真に差し替える</button><button class="btnW" id="sUp" type="button">スマホから写真を入れる</button><button class="btnW" id="sSmp" type="button">見本の写真にする</button><button class="btnW" id="sAuto" type="button">自動に戻す</button>');
+  $('sUp').onclick=function(){upPhoto({kind:'photo',slot:id},function(pid){push();A.fix.slots[id]=pid;save();A.close();draw();toast('入れた写真に差し替えました')})};
+  wirePick(function(p){pick=p});
+  $('sDo').onclick=function(){if(!pick)return;push();A.fix.slots[id]=pick;save();A.close();draw();toast('差し替えました')};
+  $('sSmp').onclick=function(){push();A.fix.slots[id]='';save();A.close();draw();toast('見本にしました')};
+  $('sAuto').onclick=function(){push();delete A.fix.slots[id];save();A.close();draw();toast('自動に戻しました')}};
+A.openRoll=function(uid){var r=A.roster[uid]||{},R=resolved(),cur=R.roll[uid].pid,pick=cur;
+  var list=photos().filter(function(p){return p.kind==='face'||p.kind==='photo'}).sort(function(a,b){return (b.target===uid)-(a.target===uid)||(a.kind==='face'?0:1)-(b.kind==='face'?0:1)||(b.at||0)-(a.at||0)});
+  open('<h3>'+esc((BUSHO[r.bushoId]||['',''])[1])+'　'+esc(r.name)+'</h3><div class="sub">本人が写った写真を選びます（だれかが撮った「名前の一枚」が先に並びます）</div>'+(list.length?candGrid(list,cur):'<div class="sub">写真がまだありません</div>')+
+    '<button class="btnR" id="sDo" type="button">この写真にする</button><button class="btnW" id="sUp" type="button">スマホから写真を入れる</button><button class="btnW" id="sSmp" type="button">家紋のカードにする</button><button class="btnW" id="sAuto" type="button">自動に戻す</button>');
+  $('sUp').onclick=function(){upPhoto({kind:'face',target:uid,name:r.name||'',army:r.army||'',bushoId:r.bushoId||''},function(pid){push();A.fix.roll[uid]=pid;save();A.close();draw();toast('入れた写真にしました')})};
+  wirePick(function(p){pick=p});
+  $('sDo').onclick=function(){if(!pick)return;push();A.fix.roll[uid]=pick;save();A.close();draw();toast('決めました')};
+  $('sSmp').onclick=function(){push();A.fix.roll[uid]='';save();A.close();draw();toast('家紋のカードにしました')};
+  $('sAuto').onclick=function(){push();delete A.fix.roll[uid];save();A.close();draw();toast('自動に戻しました')}};
+A.openOps=function(){var pub=A.movie.pub===true,key=(A.day&&A.day.roundKey)||'quest02';
+  open('<h3>操作</h3><div class="row">勝敗<select id="oOut"><option value="pending">保留</option><option value="rengo">連合軍の勝ち</option><option value="hashiba">羽柴軍の勝ち</option><option value="draw">互角</option></select></div>'+
+   '<div class="sub">勝敗は完結編で発表されます。決まるまでは「保留」のままにしてください。</div>'+
+   '<a class="btnW" href="'+MOVIE_PAGE+'?q='+encodeURIComponent(key)+'&preview=1'+(/mock/.test(location.hash)?'#mock':'')+'" target="_blank">完結編を確認する（運営だけ）</a>'+
+   (pub?'<button class="btnK" id="oUnpub" type="button">公開を取り消す</button>':'<button class="btnR" id="oPub" type="button">完結編を公開する</button>')+
+   '<div class="hr"></div><div class="sub">いまは '+esc(Number(String((A.day||{}).round||'c01').slice(1))||1)+'回目です。次の回（別の日・別の参加者）を始めると、軍議・出陣の儀・本体・完結編がすべて新しい置き場所になります。今回の記録は消えません。</div>'+
+   '<button class="btnW" id="oNext" type="button">次の回を始める</button>');
+  $('oOut').value=A.outcome;$('oOut').onchange=function(){push();A.outcome=this.value;save();info();toast('勝敗を変えました')};
+  if($('oPub'))$('oPub').onclick=function(){if(!confirm('完結編を公開します。\n参加者全員の画面で「完結編を見る」が出ます。よろしいですか？'))return;publish(true)};
+  if($('oUnpub'))$('oUnpub').onclick=function(){if(!confirm('公開を取り消します。参加者の画面から「完結編を見る」が消えます。よろしいですか？'))return;publish(false)};
+  $('oNext').onclick=function(){var nx=Q2DAY.nextRound(A.day.round);if(!confirm('次の回（'+(Number(nx.slice(1)))+'回目）を始めます。\n軍議からやり直しになります。今回の記録は残ります。よろしいですか？'))return;
+    A.api.setKai(nx).then(function(){toast((Number(nx.slice(1)))+'回目を始めました');setTimeout(function(){location.reload()},900)},function(e){alert('切り替えられませんでした（'+(e&&e.message||e)+'）')})}};
+function save(){A.api.saveFix({slots:A.fix.slots,roll:A.fix.roll},A.outcome).catch(function(e){toast('保存できませんでした')})}
+function publish(on){var R=resolved(),sl={},rl={};Object.keys(R.slots).forEach(function(k){sl[k]=R.slots[k].pid||''});Object.keys(R.roll).forEach(function(k){rl[k]=R.roll[k].pid||''});
+  A.api.publish(on,sl,rl,A.outcome).then(function(){A.movie.pub=on;A.close();draw();toast(on?'公開しました':'公開を取り消しました')},function(e){alert('できませんでした（'+(e&&e.message||e)+'）')})}
+function boot(api,day){A.api=api;A.day=day;if(/reset/.test(location.hash))setTimeout(function(){A.openReset()},400);setTimeout(menuState,50);$('gate').hidden=true;$('main').hidden=false;$('undoBar').hidden=false;$('fab').hidden=false;
+  api.listen(function(k,v){if(k==='roster')A.roster=v||{};if(k==='meta')A.meta=v||{};if(k==='movie'){A.movie=v||{};if(!A.loaded){A.loaded=true;var f=A.movie.fix||{};A.fix={slots:f.slots||{},roll:f.roll||{}};A.outcome=A.movie.outcome||'pending'}}draw()})}
+/* ===== A 当日の進行：出陣の儀の運営画面（受付を開ける・リハーサル・軍の発表の合図）へ ===== */
+var START_PAGE='QUEST02STARTv45.html',EVENT_ID='quest02-sengoku-owari',JOIN='c4693a97f08c0df07509f56b83ace8b6dc47849bc0e2827600ffd60d7eebb751';
+A.openDay=function(){open('<h3>A　当日の進行</h3><div class="sub">受付を開ける・リハーサルを始める・軍の発表の合図は、出陣の儀の運営画面で行います。押すと、運営画面が開いた状態で出陣の儀が開きます。</div>'+
+  '<a class="btnR" href="'+START_PAGE+'#'+(/mock/.test(location.hash)?'mock&':'')+'admin">出陣の儀の運営画面を開く</a>'+
+  '<div class="sub" style="margin-top:12px">順番：①朝、受付を開ける（リハーサルの時は「リハーサル」）→ ②熱田に全員そろったら「軍の発表」→ ③走っている間は見守る → ④D 完結編を公開</div>')};
+/* ===== B LIVE MAP・CHAT：戦国尾張用の「場」を一度だけ作る（作った端末が持ち主になる） ===== */
+A.openLive=function(){var st=A.liveState||'確認中';
+  open('<h3>B　LIVE MAP・CHAT</h3><div class="sub">参加者が LIVE MAP と参加者チャットを使うには、戦国尾張用の「場」が必要です。一度だけ作ります（この端末が持ち主になります。当日も同じ端末・同じブラウザで運営してください）。</div>'+
+   '<div class="row">いまの状態<span>'+esc(st==='ok'?'使えます':st==='none'?'まだ作られていません':st)+'</span></div>'+
+   (st==='ok'?'':'<button class="btnR" id="lvMake" type="button">LIVE MAP・CHAT を使えるようにする</button>'));
+  var b=$('lvMake');if(b)b.onclick=function(){b.disabled=true;b.textContent='作っています…';A.api.makeLive(EVENT_ID,JOIN).then(function(){A.liveState='ok';$('mLive').textContent='使えます';A.close();toast('LIVE MAP・CHAT を使えるようにしました')},function(e){b.disabled=false;b.textContent='LIVE MAP・CHAT を使えるようにする';alert('作れませんでした（'+(e&&e.message||e)+'）')})}};
+/* ===== C 武将通信：台本（QUEST02BUSHOv6.json）を、参加者が軍・役職・解放した地点の分だけ読める場所へ入れる ===== */
+function buildRoute(d,cp,side,role){var out=[];d.chapters.filter(function(c){return c.cp===cp&&(c.side==='common'||c.side===side)}).sort(function(a,b){return a.scene-b.scene}).forEach(function(c){
+  c.messages.forEach(function(m){out.push({id:m.id,s:m.speaker,t:m.text})});d.roleBranches.filter(function(r){return r.cp===cp&&r.side===c.side&&r.afterScene===c.scene&&r.roleKey===role}).forEach(function(r){r.messages.forEach(function(m){out.push({id:m.id,s:m.speaker,t:m.text})})})});return out}
+A.openBusho=function(){var m=A.bushoMeta;
+  open('<h3>C　武将通信の台本</h3><div class="sub">台本ファイル（QUEST02BUSHOv6.json）を一度だけ入れます。GitHub には置きません（置くと、誰でも先の会話を読めてしまうため）。</div>'+
+   '<div class="row">いまの台本<span>'+(m?esc(m.version)+'　'+m.total+'発言':'まだ入っていません')+'</span></div>'+
+   '<label class="btnR" style="display:block;cursor:pointer">台本ファイルを選んで入れる<input id="bsFile" type="file" accept=".json,application/json" style="display:none"></label><div class="prog" id="bsProg" hidden><div></div></div><div class="sub" id="bsMsg"></div>');
+  $('bsFile').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var d;try{d=JSON.parse(rd.result)}catch(e){$('bsMsg').textContent='ファイルが読めません';return}
+    if(!d||d.version!=='busho-v6'||!d.chapters||!d.roleBranches||!d.routeStats){$('bsMsg').textContent='第6稿の台本ではありません（version が busho-v6 ではない）';return}
+    var CPS=['01','02','03','04','05','06'],up={},bad=[];
+    d.routeStats.forEach(function(rs){CPS.forEach(function(cp){var r=buildRoute(d,cp,rs.side,rs.roleKey);if(r.length!==rs.cpCounts[cp])bad.push(rs.side+'/'+rs.roleKey+'/'+cp);up['routes/'+rs.side+'/'+rs.roleKey+'/'+cp]=r})});
+    if(bad.length){$('bsMsg').textContent='件数が合いません：'+bad.join(' ');return}
+    var tot=d.chapters.concat(d.roleBranches).reduce(function(a,c){return a+c.messages.length},0);
+    if(!confirm('武将通信の台本を入れます（'+tot+'発言、10通り×6地点）。よろしいですか？'))return;
+    $('bsProg').hidden=false;var keys=Object.keys(up),i=0;
+    (function next(){if(i>=keys.length){A.api.bushoMeta({version:d.version,total:tot,at:Date.now()}).then(function(){A.bushoMeta={version:d.version,total:tot};$('mBusho').textContent=tot+'発言 入っています';$('bsMsg').textContent='入れ終わりました。';toast('武将通信の台本を入れました')});return}
+      var part={};keys.slice(i,i+6).forEach(function(k){part[k]=up[k]});i+=6;
+      A.api.bushoPut(part).then(function(){$('bsProg').firstChild.style.width=Math.round(i/keys.length*100)+'%';next()},function(e){$('bsMsg').textContent='入れられませんでした（'+(e&&e.message||e)+'）'})})()};rd.readAsText(f)}};
+/* ===== E 参加者の進み具合：名簿（出陣の儀）と、本体で着いたと確定した地点（武将通信の解放の記録）を並べる ===== */
+var CPN6={'01':'熱田','02':'名古屋城','03':'清洲','04':'岩倉','05':'小牧山','06':'犬山'},RN={senpo:'先鋒',yugeki:'遊撃',gunshi:'軍師',tsukaiban:'使番',shingari:'殿'};
+A.openProg=function(){A.api.progress().then(function(P){var ros=A.roster||{},ids=Object.keys(ros).sort(function(a,b){return (/^sample/.test(a)-/^sample/.test(b))||String(ros[a].army).localeCompare(String(ros[b].army))});
+  var real=ids.filter(function(id){return !/^sample/.test(id)}).length,goal=ids.filter(function(id){return !/^sample/.test(id)&&P[id]&&P[id]['06']}).length;
+  var h='<h3>E　参加者の進み具合</h3><div class="sub">参加者 '+real+'人（テストの見本は別）・犬山に着いた人 '+goal+'人。地点は、本体で「着いた」と確定した時に記録されます。</div>';
+  h+='<div style="max-height:56vh;overflow:auto">'+ids.map(function(id){var r=ros[id],p=P[id]||{},test=/^sample/.test(id);
+    var cps=['01','02','03','04','05','06'].map(function(c){return '<span style="display:inline-block;margin:2px 3px 0 0;padding:2px 6px;border-radius:4px;font:700 11px sans-serif;'+(p[c]?'background:#b3261e;color:#fff':'background:#eee;color:#999')+'">'+CPN6[c]+'</span>'}).join('');
+    return '<div class="it" style="display:block'+(test?';opacity:.6':'')+'"><b>'+esc((BUSHO[r.bushoId]||['',''])[1])+'　'+esc(r.name||'')+(test?'（テスト）':'')+'</b><small>'+(r.army==='hashiba'?'羽柴軍':'連合軍')+'・'+esc(RN[r.roleId]||'未定')+'</small><div>'+cps+'</div></div>'}).join('')+'</div>';
+  open(h)},function(e){open('<h3>E　参加者の進み具合</h3><div class="sub">読めませんでした（'+esc(e&&e.message||e)+'）。Rules を v21 にしてください。</div>')})};
+/* ===== スマホから写真を入れる：選んだ写真を小さくして置き場所に入れ、その枠に決める ===== */
+function shrinkImg(file,max,q){return new Promise(function(ok,ng){var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};
+  im.onerror=function(){URL.revokeObjectURL(u);ng(new Error('この写真は読めませんでした'))};im.src=u})}
+function upPhoto(meta,done){var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;toast('写真を入れています…');
+    shrinkImg(f,1280,.72).then(function(data){var pid='ad'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      return A.api.putPhoto(pid,meta,data).then(function(){A.meta[pid]=Object.assign({uid:A.api.me||'admin',at:Date.now()},meta);return pid})})
+    .then(done,function(e){alert('入れられませんでした（'+(e&&e.message||e)+'）')})};
+  inp.click()}
+/* ===== F リハーサルを消す：当日の記録・武将通信の進み・参加者チャット・各スマホの記録をまとめて消す ===== */
+A.openReset=function(){open('<h3>F　リハーサルを消す</h3><div class="sub">ここで消すと、次のものが全部なくなり、最初からやり直せます。</div>'+
+  '<div style="margin:8px 0;padding:10px 12px;border:1px solid #d8ccb4;border-radius:10px;background:#fff;font:800 14px/1.7 sans-serif">・受付、軍と役職、合図、通った地点<br>・密命の答え、撮った写真、完結編の設定<br>・武将通信の届いた所と読んだ所<br>・参加者チャットの書き込み<br>・参加者のスマホに残った進み（次に開いた時に消えます）</div>'+
+  '<div class="sub" style="color:#b3261e">元に戻せません。本番の日には押さないでください。</div><button class="btnR" id="rsDo" type="button">すべて消す</button><button class="btnW" type="button" onclick="A.close()">やめる</button>');
+  $('rsDo').onclick=function(){if(!confirm('本当にすべて消しますか？（元に戻せません）'))return;var b=$('rsDo');b.disabled=true;b.textContent='消しています…';
+    A.api.resetAll().then(function(note){Object.keys(localStorage).forEach(function(k){if(/^quest02/i.test(k)&&!/^quest02Admin/.test(k))localStorage.removeItem(k)});
+      try{localStorage.setItem('quest02ResetSeen',String(Date.now()))}catch(e){}
+      open('<h3>消しました</h3><div class="sub">'+(note||'すべて消しました。')+'</div><button class="btnR" type="button" onclick="location.reload()">運営画面を開き直す</button>')},
+    function(e){b.disabled=false;b.textContent='すべて消す';alert('消せませんでした（'+(e&&e.message||e)+'）。Rules を v22 にしてください。')})}};
+function menuState(){A.api.status().then(function(v){A.liveState=v.live;A.bushoMeta=v.busho;$('mLive').textContent=v.live==='ok'?'使えます':'まだ作られていません';$('mBusho').textContent=v.busho?v.busho.total+'発言 入っています':'まだ入っていません'},function(){})}
+window.A=A;
+/* ===== 確認用（#mock）：見本の写真を参加者の写真に見立てる ===== */
+if(/mock/.test(location.hash)){
+  var MK='quest02AdminMock',S;try{S=JSON.parse(localStorage.getItem(MK))}catch(e){}
+  S=S||{movie:{},roster:{a:{name:'山田 太郎',army:'rengo',bushoId:'tadatsugu'},b:{name:'鈴木 花子',army:'hashiba',bushoId:'hideyoshi'},c:{name:'田中 一郎',army:'hashiba',bushoId:'tsuneoki'},me:{name:'あなた',army:'rengo',bushoId:'ieyasu'}},
+    meta:{k1:{uid:'a',kind:'photo',slot:'KI',at:1},k2:{uid:'b',kind:'photo',slot:'NG',at:2},k3:{uid:'c',kind:'photo',slot:'KO',at:3},k4:{uid:'me',kind:'photo',slot:'IN',at:4},k5:{uid:'a',kind:'photo',slot:'IW',at:5},f1:{uid:'me',kind:'face',target:'a',at:6},f2:{uid:'a',kind:'face',target:'b',at:7}}};
+  var SRC={k1:'photos/P11.jpg',k2:'photos/SST0111.jpg',k3:'photos/P19.jpg',k4:'photos/SST0311.jpg',k5:'photos/P12.jpg',f1:'photos/P10.jpg',f2:'photos/P09.jpg'};
+  var put=function(){try{localStorage.setItem(MK,JSON.stringify(S))}catch(e){}};var L=null;
+  boot({photo:function(pid){return Promise.resolve(SRC[pid]||'')},listen:function(cb){L=cb;cb('roster',S.roster);cb('meta',S.meta);cb('movie',S.movie)},
+    saveFix:function(f,o){S.movie.fix=f;S.movie.outcome=o;put();return Promise.resolve()},
+    publish:function(on,sl,rl,o){S.movie.pub=on;S.movie.slots=sl;S.movie.roll=rl;S.movie.outcome=o;put();try{localStorage.setItem('quest02RunMockMovie',JSON.stringify({pub:on}))}catch(e){}return Promise.resolve()},
+    setKai:function(){return Promise.resolve()},
+    status:function(){var m=null,l=null;try{m=JSON.parse(localStorage.getItem('quest02AdminMockBusho')||'null');l=localStorage.getItem('quest02AdminMockLive')}catch(e){}return Promise.resolve({live:l?'ok':'none',busho:m})},
+    makeLive:function(){localStorage.setItem('quest02AdminMockLive','1');return Promise.resolve()},
+    bushoPut:function(p){return Promise.resolve()},
+    putPhoto:function(pid,meta,data){S.meta[pid]=Object.assign({uid:'me',at:Date.now()},meta);SRC[pid]=data;put();return Promise.resolve()},
+    resetAll:function(){S.movie={};S.meta={};put();['quest02RunMockDb','quest02DayMock'].forEach(function(k){localStorage.removeItem(k)});return Promise.resolve('確かめ用の記録を消しました。')},
+    progress:function(){var d={};try{d=JSON.parse(localStorage.getItem('quest02RunMockDb')||'{}').tabirunBushoUnlock||{}}catch(e){}var o={};Object.keys(d).forEach(function(u){o[u==='me'?'me':u]=d[u]});return Promise.resolve(o)},bushoMeta:function(m){localStorage.setItem('quest02AdminMockBusho',JSON.stringify(m));return Promise.resolve()}},{round:'c01',roundKey:'quest02',decided:'2027-01-17',reserveRaw:'2027-01-24'});
+}
+</script>
+<script type="module">
+if(!/mock/.test(location.hash)){
+const {initializeApp,getApp}=await import("https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js");
+const {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup}=await import("https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js");
+const {getDatabase,ref,onValue,get,set,update,serverTimestamp}=await import("https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js");
+const CFG={apiKey:'AIzaSyB0DLoOQa5MQ67jGj6GmqO7XgwrbvQnLl4',authDomain:'sports-live-hub-aichi.firebaseapp.com',databaseURL:'https://sports-live-hub-aichi-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'sports-live-hub-aichi',storageBucket:'sports-live-hub-aichi.firebasestorage.app',messagingSenderId:'931508195062',appId:'1:931508195062:web:90881ea409003f909c66d7'};
+const app=initializeApp({apiKey:'AIzaSyB0DLoOQa5MQ67jGj6GmqO7XgwrbvQnLl4',authDomain:'sports-live-hub-aichi.firebaseapp.com',databaseURL:'https://sports-live-hub-aichi-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'sports-live-hub-aichi',storageBucket:'sports-live-hub-aichi.firebasestorage.app',messagingSenderId:'931508195062',appId:'1:931508195062:web:90881ea409003f909c66d7'},'tabirunPortal');
+const auth=getAuth(app),db=getDatabase(app);
+const gate=document.getElementById('gate');
+onAuthStateChanged(auth,async u=>{
+  if(!u||u.isAnonymous){gate.innerHTML='運営のアカウントでログインしてください。<br><button class="btnR" id="lg" type="button">Googleでログイン</button>';document.getElementById('lg').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{});return}
+  let admin=false;try{admin=(await get(ref(db,'tabirunAdmins/'+u.uid))).val()===true}catch(e){}
+  if(!admin){gate.textContent='この画面は運営だけが使えます。';return}
+  const day=await window.Q2DAY.resolve(p=>get(ref(db,p)).then(x=>x.val()));
+  const K=day.roundKey,M='tabirunDay/'+K+'/movie';
+  window.boot({
+    photo:pid=>get(ref(db,'tabirunDayPhoto/'+K+'/'+pid+'/data')).then(x=>x.val()).catch(()=>null),
+    listen:cb=>{onValue(ref(db,'tabirunDay/'+K+'/roster'),s=>cb('roster',s.val()));onValue(ref(db,'tabirunDayPhotoMeta/'+K),s=>cb('meta',s.val()));
+      /* 出陣の儀（熱田）の写真も候補に入れる：同じ置き場所 */
+      onValue(ref(db,M),s=>cb('movie',s.val()))},
+    saveFix:(f,o)=>update(ref(db,M),{fix:{slots:f.slots,roll:f.roll},outcome:o}),
+    publish:(on,sl,rl,o)=>update(ref(db,M),on?{pub:true,at:serverTimestamp(),slots:sl,roll:rl,outcome:o}:{pub:false}),
+    setKai:k=>set(ref(db,'tabirunQuests/quest02/kai'),k),
+    status:async()=>{let live='none',busho=null;try{const v=(await get(ref(db,'eventSecrets/quest02-sengoku-owari/status'))).val();if(v&&v!=='ended')live='ok'}catch(e){}
+      try{busho=(await get(ref(db,'tabirunBushoV6/meta'))).val()}catch(e){}return{live,busho}},
+    /* LIVE MAP・CHAT の「場」：本体の LIVE と同じアプリ名・匿名ログインで作る（この端末が持ち主） */
+    makeLive:async(id,join)=>{const lap=initializeApp(CFG,'tabirun-live-production-v1');const {getAuth:ga,signInAnonymously}=await import("https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js");
+      const la=ga(lap);const cr=la.currentUser||(await signInAnonymously(la)).user;const ldb=getDatabase(lap);
+      await set(ref(ldb,'eventSecrets/'+id),{ownerUid:cr.uid,joinCode:join,status:'active',createdAt:Date.now()});
+      await set(ref(ldb,'members/'+id+'/'+cr.uid),join)},
+    bushoPut:p=>update(ref(db,'tabirunBushoV6'),p),
+    me:u.uid,
+    putPhoto:(pid,meta,data)=>{const up={};up['tabirunDayPhoto/'+K+'/'+pid]={uid:u.uid,data:data,at:serverTimestamp()};
+      up['tabirunDayPhotoMeta/'+K+'/'+pid]={uid:u.uid,kind:meta.kind,slot:meta.slot||'',name:(meta.name||'').slice(0,20),army:meta.army||'',bushoId:meta.bushoId||'',target:meta.target||'',at:serverTimestamp()};return update(ref(db),up)},
+    resetAll:async()=>{
+      await Promise.all(['tabirunDay/'+K,'tabirunDayPrivate/'+K,'tabirunDayMission/'+K,'tabirunDayPhoto/'+K,'tabirunDayPhotoMeta/'+K,'tabirunBushoUnlock','tabirunBushoRead'].map(p=>set(ref(db,p),null)));
+      await set(ref(db,'tabirunQuests/quest02/resetAt'),Date.now());
+      /* 参加者チャット：LIVE MAP・CHAT の場を作った端末（持ち主）だけが消せる */
+      let note='すべて消しました。';
+      try{let lap;try{lap=getApp('tabirun-live-production-v1')}catch(e){lap=initializeApp(CFG,'tabirun-live-production-v1')}
+        const {getAuth:ga,signInAnonymously}=await import("https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js");
+        const la=ga(lap);const cr=la.currentUser||(await signInAnonymously(la)).user;const ldb=getDatabase(lap);
+        const own=(await get(ref(ldb,'eventSecrets/'+EVENT_ID+'/ownerUid'))).val();
+        if(own===cr.uid)await set(ref(ldb,'events/'+EVENT_ID),null);
+        else note='参加者チャットだけは、LIVE MAP・CHAT を作った端末で「F」を押すと消えます。ほかはすべて消しました。'}
+      catch(e){note='参加者チャットは消せませんでした（'+(e&&e.message||e)+'）。ほかはすべて消しました。'}
+      return note},
+    progress:()=>get(ref(db,'tabirunBushoUnlock')).then(x=>x.val()||{}),
+    bushoMeta:m=>set(ref(db,'tabirunBushoV6/meta'),m)
+  },day);
+});
+}
+</script>
+<script>window.boot=window.boot||null;</script>
+</body>
+</html>
