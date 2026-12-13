@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-10T08:06:09+09:00",
+  "checkedAt": "2026-12-13T22:27:08+09:00",
   "fiscalYear": 2026,
   "sources": {
     "aichi": "https://www.aichi-rk.jp/01nittei.htm",
@@ -11,43 +11,26 @@
   "sourceStatus": {
     "aichi": {
       "ok": true,
-      "events": 17,
-      "at": "2026-11-10T08:06:09+09:00"
+      "events": 19,
+      "at": "2026-12-13T22:27:08+09:00"
     },
     "nagoya": {
       "ok": true,
       "events": 9,
-      "at": "2026-11-10T08:06:09+09:00"
+      "at": "2026-12-13T22:27:08+09:00"
     },
     "owari": {
       "ok": true,
-      "events": 13,
-      "at": "2026-11-10T08:06:09+09:00"
+      "events": 14,
+      "at": "2026-12-13T22:27:08+09:00"
     },
     "nishimikawa": {
       "ok": true,
       "events": 17,
-      "at": "2026-11-10T08:06:09+09:00"
+      "at": "2026-12-13T22:27:08+09:00"
     }
   },
   "events": [
-    {
-      "id": "b7467bc788ad041b2f28",
-      "name": "第3回ラグーナ蒲郡駅伝",
-      "dates": [
-        "2026-01-10"
-      ],
-      "venue": "蒲郡",
-      "source": "nishimikawa",
-      "sourceUrl": "https://www.aichi-rk.jp/01_03nittei.htm",
-      "documents": [
-        {
-          "kind": "要項",
-          "label": "要項",
-          "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_guide.pdf"
-        }
-      ]
-    },
     {
       "id": "28c0a35df66596cf2964",
       "name": "名古屋地区春季第1回陸上競技大会 兼　愛知県国民スポーツ大会選手選考会",
@@ -109,7 +92,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nagoya/2026_0404_01nagoyasyunkirikujo_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "029d8eea6e5b69fe99bf",
@@ -152,7 +136,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0404_nishimikawakirokukai_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "a7a9c886b8e5cb81e5de",
@@ -196,7 +181,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0404_1owarikirokukai_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "2791db61cc361d260009",
@@ -239,7 +225,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nagoya/2026_0411_02nagoyasyunkirikujo_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "c2be7c4dfcbdc358bed9",
@@ -286,7 +273,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0412_nishimikawasyunkirikujo_result1.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "b5e925e3988ba71898d9",
@@ -339,7 +327,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0425_kokuminsports-syunkisenbatsu_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "fae02365aed39da46b79",
@@ -381,7 +370,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0506_1nishimikawa_e-kiroku_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "57ac3d512f9c19e26a01",
@@ -429,7 +419,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0509_72zennihon-jh-tsushin_result2.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "7073f2dc81299bb830d2",
@@ -466,7 +457,8 @@
           "label": "スタート・受付",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0509_1owarisprint_start.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "1000dcf7cec743da4ba5",
@@ -518,7 +510,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0510_5sprintgames_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "6c72b6726f7da8402e9a",
@@ -565,7 +558,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0516_2nishimikawa_e-kiroku_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "0d04c00f0e978ea0aebe",
@@ -598,7 +592,8 @@
           "label": "結果",
           "url": "https://aichi22.com/chukyo103/nans21v/shtml/TimeTable.html"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "63a7f437005ba085a508",
@@ -636,7 +631,8 @@
           "label": "スタート・受付",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0530_72zennnihonjh-tsushintaikai_start.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "79191176218c43433c89",
@@ -680,7 +676,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/0530-0606_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "eb48b00cb74f20418ae1",
@@ -738,7 +735,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nagoya/2026_0606_nagoya-kakirikujo_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "c18feb0acd123c5d63ff",
@@ -780,7 +778,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/0530-0606_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "a5db7b39dcc188914b75",
@@ -827,7 +826,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0614_110nihonrikujo-op_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "f823f2f531544a96b072",
@@ -870,7 +870,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0620_72zennihon_jh-tsushinrikujo_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "d7c1a6672590106b92e2",
@@ -927,7 +928,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0627_29aichi_jh-senbatsu_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "dc6356161173d655cca3",
@@ -974,7 +976,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0627_r8nishio_jh-rikujo_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "01fa1d62b4bb80486585",
@@ -1012,7 +1015,8 @@
           "label": "注意事項",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0627_2owarikirokukai_start.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "688b9956ba9e1eafd57a",
@@ -1064,7 +1068,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0628_nisshinsyokuhin_e-rikujo_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "d56fae83666bdcb7088f",
@@ -1081,7 +1086,8 @@
           "label": "要項",
           "url": "https://www.aichi-rk.jp/photo/2026/nagoya/2026_0628_nagoyachokyorirensyu_guide.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "d52eaede7ed5d515641f",
@@ -1149,7 +1155,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0704-0705_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "335c4e42a8b4e01c2c07",
@@ -1191,7 +1198,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0711_2owarisprint_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "a72ef6000337ac60735e",
@@ -1223,7 +1231,8 @@
           "label": "注意事項",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0711_2owarisprint_start.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "c1adbeeff649661f3fb3",
@@ -1286,7 +1295,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0718_86achirikujo_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "bf5f4fc70454462ca1b6",
@@ -1328,7 +1338,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0720_1nishimikawakyoka_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "1523036415143efe8d78",
@@ -1346,7 +1357,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0725_80aichi_jh-sougotaiiku_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "78471ffd4d53579c09f5",
@@ -1363,7 +1375,8 @@
           "label": "要項",
           "url": "https://www.aichi-rk.jp/photo/2026/nagoya/2026_0728_challengesansyo_guide.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "fde0ec384959398c1d7f",
@@ -1415,7 +1428,8 @@
           "label": "スタート・受付",
           "url": "https://www.aichi-rk.jp/photo/2026/nagoya/2026_0730_2nagoya_e-jhrikujo-night_note3.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "5aa5ef8260353fe6f896",
@@ -1457,7 +1471,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0802_nishimikawa_jh-kakikiroku_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "5b6409f8e3522c0a29f7",
@@ -1499,7 +1514,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0811_2nishimikawakyoka_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "dbe2e50fabbbf729dcb2",
@@ -1533,7 +1549,8 @@
           "label": "注意事項",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0821_tokai_syukuhaku.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "5fa67c37c663ddf8d22c",
@@ -1581,7 +1598,8 @@
           "label": "スタート・受付",
           "url": "https://www.aichi-rk.jp/photo/2026/nagoya/2026_0822_68nagoyashiminsports_start.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "2c829feb18107d809397",
@@ -1629,7 +1647,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0822_78zenmikawa-jh_result2.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "d2c0a9cb61581be8574a",
@@ -1681,7 +1700,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_0830_47aichijr-orinpic_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "35446ed7bba0b3cc9ecb",
@@ -1733,7 +1753,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0830_r8nishimikawa-e_rikujo_result1.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "8a24d0ed1debb6636817",
@@ -1790,7 +1811,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0912_nishimikawa_jh-sinjin_result1.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "9820dc966265b26ff25d",
@@ -1837,7 +1859,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_0913_2026zenmikawa-e_kiroku_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "b43f906d05eda2c19307",
@@ -1874,8 +1897,14 @@
           "kind": "スタート・受付",
           "label": "スタート・受付",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0919_3owarikirokukai_start.pdf"
+        },
+        {
+          "kind": "結果",
+          "label": "結果",
+          "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0919_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "b26966a979f6c6b08846",
@@ -1902,7 +1931,8 @@
           "label": "スタート・受付",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0920_77nishiowari_jhshinjin_start.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "2c505f11f5c33116fa32",
@@ -1946,7 +1976,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_1003_73owaririkujo_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "c018453f9c87f28b7466",
@@ -1993,7 +2024,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1004_ekidenkyoka-toyokawachokyori_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "d56795b8231b8cbc205b",
@@ -2036,7 +2068,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_1011_59nishimikawarikujo_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "a9abc78bd8317050d654",
@@ -2088,7 +2121,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1012_1ekidenkyokachokyori_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "db99943b1d4ff9280ad6",
@@ -2135,7 +2169,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nagoya/2026_1012_54nagoyarikujo-day1_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "584e0622cbae4510f39d",
@@ -2197,7 +2232,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1024_8aichi_jh-shinjin_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "0f63805271177ad0a36d",
@@ -2254,7 +2290,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1025_40aichi_e-rikujo_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "76e1b6b3464f51128fee",
@@ -2302,7 +2339,8 @@
           "label": "結果",
           "url": "https://www.aichi-rk.jp/photo/2026/nagoya/2026_1031_54nagoyarikujo-day2-3_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "e9c0c976396d04459f41",
@@ -2333,8 +2371,19 @@
           "kind": "注意事項",
           "label": "注意事項",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_access.pdf"
+        },
+        {
+          "kind": "スタート・受付",
+          "label": "スタート・受付",
+          "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_1totekikyogi_start.pdf"
+        },
+        {
+          "kind": "結果",
+          "label": "結果",
+          "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_1totekikyogi_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "0106cb3c768e6dbad8a8",
@@ -2365,8 +2414,19 @@
           "kind": "注意事項",
           "label": "注意事項",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_access.pdf"
+        },
+        {
+          "kind": "スタート・受付",
+          "label": "スタート・受付",
+          "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_2ekidenkyokachokyori_start.pdf"
+        },
+        {
+          "kind": "結果",
+          "label": "結果",
+          "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_2ekidenkyokachokyori_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "84af34676a89cfe1b2ae",
@@ -2388,7 +2448,8 @@
           "label": "エントリー",
           "url": "https://nishi-nans21v.com/"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "00281c7bb39a5eac5f9b",
@@ -2424,8 +2485,14 @@
           "kind": "スタート・受付",
           "label": "スタート・受付",
           "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_1115_3nishimikawakyoka_start.pdf"
+        },
+        {
+          "kind": "結果",
+          "label": "結果",
+          "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_1115_3nishimikawakyoka_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
     },
     {
       "id": "56e998143e052851bb8a",
@@ -2461,8 +2528,105 @@
           "kind": "スタート・受付",
           "label": "スタート・受付",
           "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_1115_3owarisprint_start.pdf"
+        },
+        {
+          "kind": "結果",
+          "label": "結果",
+          "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_1115_3owarisprint_result.pdf"
         }
-      ]
+      ],
+      "listingState": "active"
+    },
+    {
+      "id": "070829cfcf27edef60e4",
+      "name": "令和8年度　第1回尾張陸上競技教室",
+      "dates": [
+        "2026-12-12"
+      ],
+      "venue": "一宮",
+      "source": "owari",
+      "sourceUrl": "https://www.aichi-rk.jp/01_02nittei.htm",
+      "documents": [
+        {
+          "kind": "要項",
+          "label": "要項",
+          "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_1212_r8-1owaririkujokyoshitsu_guide.pdf"
+        },
+        {
+          "kind": "エントリー",
+          "label": "エントリー",
+          "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_1212_r8-1owaririkujokyoshitsu_en.xlsx"
+        },
+        {
+          "kind": "注意事項",
+          "label": "注意事項",
+          "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_1212_r8-1owaririkujokyoshitsu_guest.pdf"
+        }
+      ],
+      "listingState": "active"
+    },
+    {
+      "id": "77da6bd7f069fdb61e6c",
+      "name": "第58回新春競歩競技会",
+      "dates": [
+        "2027-01-04"
+      ],
+      "venue": "刈谷",
+      "source": "aichi",
+      "sourceUrl": "https://www.aichi-rk.jp/01nittei.htm",
+      "documents": [
+        {
+          "kind": "要項",
+          "label": "要項",
+          "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0104_58shinsyunkyouho_guide.pdf"
+        },
+        {
+          "kind": "注意事項",
+          "label": "注意事項",
+          "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0104_58shinsyunkyouho_coursemap.pdf"
+        }
+      ],
+      "listingState": "active"
+    },
+    {
+      "id": "b7467bc788ad041b2f28",
+      "name": "第3回ラグーナ蒲郡駅伝",
+      "dates": [
+        "2027-01-10"
+      ],
+      "venue": "蒲郡",
+      "source": "nishimikawa",
+      "sourceUrl": "https://www.aichi-rk.jp/01_03nittei.htm",
+      "documents": [
+        {
+          "kind": "要項",
+          "label": "要項",
+          "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_guide.pdf"
+        },
+        {
+          "kind": "エントリー",
+          "label": "エントリー",
+          "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_en.pdf"
+        },
+        {
+          "kind": "注意事項",
+          "label": "注意事項",
+          "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_note.pdf"
+        }
+      ],
+      "listingState": "active"
+    },
+    {
+      "id": "78665c7aa2eee89794c6",
+      "name": "EKIDENフェスティバル in 刈谷",
+      "dates": [
+        "2027-01-30"
+      ],
+      "venue": "刈谷",
+      "source": "aichi",
+      "sourceUrl": "https://www.aichi-rk.jp/01nittei.htm",
+      "documents": [],
+      "listingState": "active"
     }
   ],
   "documentHashes": {
@@ -2531,7 +2695,21 @@
     "https://www.aichi-rk.jp/photo/2026/owari/2026_1115_3owarisprint_guide.pdf": "0e909329954cbf7c504b3e11e2927f32b206fbeaed4b80be2020577cf262adec",
     "https://www.aichi-rk.jp/photo/2026/owari/2026_1115_3owarisprint_time.pdf": "e428d4d0646cab217cd0cd11c2b1d3f2f2944e6b4c484f9ef25221e60d451c49",
     "https://www.aichi-rk.jp/photo/2026/owari/2026_1115_3owarisprint_note.pdf": "0a30d715d1b9e4042e35d4552f53b0b86771facddb4be1911e37bdb346d0bb84",
-    "https://www.aichi-rk.jp/photo/2026/owari/2026_1115_3owarisprint_start.pdf": "8463f22c1d2ccc82a3435fbf588bf3dbb2ff3ad6b0a94ec054b6ffabdb9d660e"
+    "https://www.aichi-rk.jp/photo/2026/owari/2026_1115_3owarisprint_start.pdf": "8463f22c1d2ccc82a3435fbf588bf3dbb2ff3ad6b0a94ec054b6ffabdb9d660e",
+    "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_1totekikyogi_start.pdf": "f910be27041b555c8e984535edd8a42a4971ec1879fbf41b69abb83ffbc3785b",
+    "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_1totekikyogi_result.pdf": "97b6cba77847866b0782293e4189c74f58fdce48c4e2f58a98f967290378cea2",
+    "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_2ekidenkyokachokyori_start.pdf": "9caa8e38a8e153862db255ca15ddec5c094ae59c469c040e2d090c3a5311f72b",
+    "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_2ekidenkyokachokyori_result.pdf": "d87bf6e7c40bb41bac6140b0d6d58075be43ac41e6837b2a98c1eff1fae2ea87",
+    "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_1115_3nishimikawakyoka_result.pdf": "9c0c9ff3716710f0eea1d561e1c68041899ac2f97f2c7a2f1422288e7d0fdf1f",
+    "https://www.aichi-rk.jp/photo/2026/owari/2026_1115_3owarisprint_result.pdf": "c9f1ddf14a5dcddd785382f4d7135c4e31dfe403e98b243de1dd3a5f7b0cd95c",
+    "https://www.aichi-rk.jp/photo/2026/owari/2026_1212_r8-1owaririkujokyoshitsu_guide.pdf": "822a3bc7feb058dc9d6ee35745699a900b7fe61c1a874bb5adca1077856df740",
+    "https://www.aichi-rk.jp/photo/2026/owari/2026_1212_r8-1owaririkujokyoshitsu_en.xlsx": "a9555c11e1b1bb8b81cfc0a2adb020e4f72c7b200df488a05d4c8b206ccd147b",
+    "https://www.aichi-rk.jp/photo/2026/owari/2026_1212_r8-1owaririkujokyoshitsu_guest.pdf": "f1b7d51a6d25eff98fbbe014d179233cd6cb3190219d5c46c75d4c2b709e787d",
+    "https://www.aichi-rk.jp/photo/2026/aichi/2027_0104_58shinsyunkyouho_guide.pdf": "743d8bb47fc9134fd90d6b0477f8166855bdd4addc0d5658bc0b0565c2f3992c",
+    "https://www.aichi-rk.jp/photo/2026/aichi/2027_0104_58shinsyunkyouho_coursemap.pdf": "83f63ce8267a99a48c7e2679d254c89501df18c209089cba3c9c1cef6d3a33c4",
+    "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_guide.pdf": "ccb2f2fbb72f3ff48a6a73435697b16b4554e7d44d640635fe7709d7640c488d",
+    "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_en.pdf": "4f33a233cf4bfd3c361b553f4c96b8938910c850797c4996eedc5212e0a2aa52",
+    "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_note.pdf": "b835c5c092f9875661b78ef59caaa10b86ce74b82c80114c561c5c8ca8042dc7"
   },
   "errors": []
 }

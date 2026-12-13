@@ -1,6 +1,136 @@
 {
   "changes": [
     {
+      "type": "document_added",
+      "eventId": "b43f906d05eda2c19307",
+      "name": "第3回尾張記録会",
+      "document": {
+        "kind": "結果",
+        "label": "結果",
+        "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_0919_result.pdf"
+      },
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "e9c0c976396d04459f41",
+      "name": "2026年第1回投てき競技会",
+      "document": {
+        "kind": "結果",
+        "label": "結果",
+        "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_1totekikyogi_result.pdf"
+      },
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "e9c0c976396d04459f41",
+      "name": "2026年第1回投てき競技会",
+      "document": {
+        "kind": "スタート・受付",
+        "label": "スタート・受付",
+        "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_1totekikyogi_start.pdf"
+      },
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "0106cb3c768e6dbad8a8",
+      "name": "2026年第2回駅伝強化長距離競技会",
+      "document": {
+        "kind": "結果",
+        "label": "結果",
+        "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_2ekidenkyokachokyori_result.pdf"
+      },
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "0106cb3c768e6dbad8a8",
+      "name": "2026年第2回駅伝強化長距離競技会",
+      "document": {
+        "kind": "スタート・受付",
+        "label": "スタート・受付",
+        "url": "https://www.aichi-rk.jp/photo/2026/aichi/2026_1114_2ekidenkyokachokyori_start.pdf"
+      },
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "00281c7bb39a5eac5f9b",
+      "name": "令和8年度第3回西三河強化競技会",
+      "document": {
+        "kind": "結果",
+        "label": "結果",
+        "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2026_1115_3nishimikawakyoka_result.pdf"
+      },
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "56e998143e052851bb8a",
+      "name": "第3回尾張スプリント競技会",
+      "document": {
+        "kind": "結果",
+        "label": "結果",
+        "url": "https://www.aichi-rk.jp/photo/2026/owari/2026_1115_3owarisprint_result.pdf"
+      },
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "new_event",
+      "eventId": "070829cfcf27edef60e4",
+      "name": "令和8年度　第1回尾張陸上競技教室",
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "new_event",
+      "eventId": "77da6bd7f069fdb61e6c",
+      "name": "第58回新春競歩競技会",
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "event_changed",
+      "field": "dates",
+      "eventId": "b7467bc788ad041b2f28",
+      "name": "第3回ラグーナ蒲郡駅伝",
+      "before": [
+        "2026-01-10"
+      ],
+      "after": [
+        "2027-01-10"
+      ],
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "b7467bc788ad041b2f28",
+      "name": "第3回ラグーナ蒲郡駅伝",
+      "document": {
+        "kind": "注意事項",
+        "label": "注意事項",
+        "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_note.pdf"
+      },
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "b7467bc788ad041b2f28",
+      "name": "第3回ラグーナ蒲郡駅伝",
+      "document": {
+        "kind": "エントリー",
+        "label": "エントリー",
+        "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_en.pdf"
+      },
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
+      "type": "new_event",
+      "eventId": "78665c7aa2eee89794c6",
+      "name": "EKIDENフェスティバル in 刈谷",
+      "at": "2026-12-13T22:27:08+09:00"
+    },
+    {
       "type": "new_event",
       "eventId": "b7467bc788ad041b2f28",
       "name": "第3回ラグーナ蒲郡駅伝",
@@ -351,5 +481,5 @@
       "at": "2026-11-10T08:01:33+09:00"
     }
   ],
-  "checkedAt": "2026-11-10T08:06:09+09:00"
+  "checkedAt": "2026-12-13T22:27:08+09:00"
 }
