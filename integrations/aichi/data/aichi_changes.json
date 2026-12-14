@@ -2,6 +2,28 @@
   "changes": [
     {
       "type": "document_added",
+      "eventId": "78665c7aa2eee89794c6",
+      "name": "EKIDENフェスティバル in 刈谷",
+      "document": {
+        "kind": "要項",
+        "label": "要項",
+        "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_guide.pdf"
+      },
+      "at": "2026-12-14T16:51:37+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "78665c7aa2eee89794c6",
+      "name": "EKIDENフェスティバル in 刈谷",
+      "document": {
+        "kind": "注意事項",
+        "label": "注意事項",
+        "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_coursemap.pdf"
+      },
+      "at": "2026-12-14T16:51:37+09:00"
+    },
+    {
+      "type": "document_added",
       "eventId": "b43f906d05eda2c19307",
       "name": "第3回尾張記録会",
       "document": {
@@ -481,5 +503,5 @@
       "at": "2026-11-10T08:01:33+09:00"
     }
   ],
-  "checkedAt": "2026-12-13T22:27:08+09:00"
+  "checkedAt": "2026-12-14T16:51:37+09:00"
 }

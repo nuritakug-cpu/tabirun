@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-13T22:27:08+09:00",
+  "checkedAt": "2026-12-14T16:51:37+09:00",
   "fiscalYear": 2026,
   "sources": {
     "aichi": "https://www.aichi-rk.jp/01nittei.htm",
@@ -12,22 +12,22 @@
     "aichi": {
       "ok": true,
       "events": 19,
-      "at": "2026-12-13T22:27:08+09:00"
+      "at": "2026-12-14T16:51:37+09:00"
     },
     "nagoya": {
       "ok": true,
       "events": 9,
-      "at": "2026-12-13T22:27:08+09:00"
+      "at": "2026-12-14T16:51:37+09:00"
     },
     "owari": {
       "ok": true,
       "events": 14,
-      "at": "2026-12-13T22:27:08+09:00"
+      "at": "2026-12-14T16:51:37+09:00"
     },
     "nishimikawa": {
       "ok": true,
       "events": 17,
-      "at": "2026-12-13T22:27:08+09:00"
+      "at": "2026-12-14T16:51:37+09:00"
     }
   },
   "events": [
@@ -2625,7 +2625,18 @@
       "venue": "刈谷",
       "source": "aichi",
       "sourceUrl": "https://www.aichi-rk.jp/01nittei.htm",
-      "documents": [],
+      "documents": [
+        {
+          "kind": "要項",
+          "label": "要項",
+          "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_guide.pdf"
+        },
+        {
+          "kind": "注意事項",
+          "label": "注意事項",
+          "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_coursemap.pdf"
+        }
+      ],
       "listingState": "active"
     }
   ],
@@ -2709,7 +2720,9 @@
     "https://www.aichi-rk.jp/photo/2026/aichi/2027_0104_58shinsyunkyouho_coursemap.pdf": "83f63ce8267a99a48c7e2679d254c89501df18c209089cba3c9c1cef6d3a33c4",
     "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_guide.pdf": "ccb2f2fbb72f3ff48a6a73435697b16b4554e7d44d640635fe7709d7640c488d",
     "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_en.pdf": "4f33a233cf4bfd3c361b553f4c96b8938910c850797c4996eedc5212e0a2aa52",
-    "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_note.pdf": "b835c5c092f9875661b78ef59caaa10b86ce74b82c80114c561c5c8ca8042dc7"
+    "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_note.pdf": "b835c5c092f9875661b78ef59caaa10b86ce74b82c80114c561c5c8ca8042dc7",
+    "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_guide.pdf": "6fb3ad024f385631c099d7f1a2a0c5cbb2cbc984324506dff892ff63347f9c65",
+    "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_coursemap.pdf": "cb5980ffa181c5f7d8f77172def5750afd9f981c688b4eda6fc0276061b8b906"
   },
   "errors": []
 }
