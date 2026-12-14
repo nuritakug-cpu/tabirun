@@ -1,3 +1,8 @@
+<!-- TOP RUN PORTAL v545 | 2026-12-14 | Parent v544。Rules v545 が必要（v533 に、写真の一覧の「残す日数 d」と、メッセージの写真の「受付係のID m・公開の終わり e」を足しただけ。他は同じ）。受付係 v4（v3 でも動く）。写真の画質を上げた：新しく送る写真は「くっきり」（長い辺2560px・約1MB、細長い画像は900万画素まで）を受付係（動画と同じ保存場所）に置き、90日公開・1年保存。チャットの一覧に出す見本（640px）は今まで通り Firebase に置き、90日たつまで消さない。拡大表示・保存はくっきり版を使う（スマホの中には残さない）。くっきり版を送れなかったときは、今までの方法（Firebase・250KB）で送る（写真が送れないことはない）。今までの写真はそのまま（作り直さない・消さない）。 -->
+<!-- TOP RUN PORTAL v544 | 2026-12-14 | Parent v543。Rules v533 のまま。受付係 v4 と合わせて使う（v3 のままでも動く）。同じ動画を2回目に開いたとき、再生画面の上に「この動画は前にも見ています（2回目）。何度も見るなら、スマホに保存すると通信を使わずに見られます」と出し、「このまま見る」「スマホに保存」を選べる。選ぶまで本体は読まない。何回見たかはこのスマホの中だけで数える（最大300件、通信なし）。止めることはしない。受付係 v4：再生用の札（3時間有効）の間は、スマホに残った分で見直せる。 -->
+<!-- TOP RUN PORTAL v543 | 2026-12-14 | Parent v542。Rules v533・受付係 v3 のまま。iPhone の動画の「保存」は、スマホに読み込んでから「写真に保存する」（共有の画面で「ビデオを保存」）。すぐ見直すときは同じアドレスを使い回して通信を減らす。iPhone でファイルの「開く」「保存」を押すと「about:blank」の白い画面のまま止まる件：先に空の窓を開いてから行き先を入れる方式をやめた（iPhone のホーム画面から開いたPORTALでは、空の窓に後から行き先を入れられない）。→ 画面に出た動画・ファイルのカードの分だけ、見るための札（3時間有効・本体は読まない）を受け取って「開く」「保存」を普通のリンクにしておく。押すとそのまま開く。札がまだ無い時は受け取ってから「開く」ボタンを出す。札は2.5時間で取り直す。 -->
+<!-- TOP RUN PORTAL v542 | 2026-12-14 | Parent v541。Rules v533・受付係 v3 のまま。Android で「① 読み込み」のまま止まる原因：元の動画を、コマ・音の1つずつの切れ端（数千個）をつないだ形で作り、それを読み出そうとしていた。Android ではこの形の読み出しが返ってこないことがある（記録：5MB・48秒の動画で「① 読み込み」から進まない）。→ 元の動画は先頭から順に8MBずつ読んで端末のメモリに写してから並べる（切れ端をつないだ形を作らない）。変換するときの音声も同じ。そのまま送る動画のコマ・音の中身が元とまったく同じことを確認。「① 元の動画を読み込み中」の％が読み込みに合わせて進む。 -->
+<!-- TOP RUN PORTAL v541 | 2026-12-14 | Parent v540。Rules v533・受付係 v3 のまま。動画の送信が「① 読み込み」の手前で止まって何も反応しない件：(1)「取消」を押したら、何を待っていても必ずすぐ止まるようにした（以前は変換・読み込みが終わるまで取消が効かなかった）。(2) 送り始めたらすぐ「① 準備中…」と出す。(3) 20秒（送信中は45秒）進みがなければ「進みが止まっています…」と知らせ、「取消」「記録をコピー」を出す。(4) 記録は書くたびに残す（固まっても、あとで記録をコピーできる）。各段階の始まりも記録。(5) 画面を暗くしない設定は1.5秒で待つのをやめる。 -->
 <!-- TOP RUN PORTAL v540 | 2026-12-13 | Parent v539。Rules v533・受付係 v3 のまま。(1) Android で＋→「動画」を押すと、iPhone と同じようにカメラ（撮る）とファイルを選ぶ画面（ダウンロードなど）が出るようにした（動画以外の種類も混ぜて指定すると Android は Googleフォトの選ぶ画面ではなく、カメラとファイルを選べる画面を出す）。iPhone は今まで通り。動画以外を選んだときは「この動画は送れません」。(2) スマホの中に全部入っていない動画（Googleフォト・iCloud などネット上にある動画）は送らない（v539 の「途中まで送る」をやめた）。理由とやること（Android：Googleフォトで開く→「⋮」→「ダウンロード」→選び直す／iPhone：写真アプリで最後まで読み込んでから選び直す）を出し、ボタンは「閉じる」だけ。 -->
 <!-- TOP RUN PORTAL v539 | 2026-12-13 | Parent v538。Rules v533・受付係 v3 のまま。Android で止まった動画の本当の原因：元の動画ファイルが途中までしか保存されていなかった（23秒の動画の表に対して中身が13.5MBしかなく、14秒あたりから先が入っていない）。それに気づかず先まで読もうとして「Decoder error」になっていた。以前の「送れたが途中で止まる」も同じ原因（入っていない所まで写していた）。→ 読み込みの最初に、動画の表がファイルの外を指していないか必ず確かめる。途中までしか入っていない動画は「元のファイルが途中までしか保存されていません（23秒のうち14秒まで）」と知らせ、入っている所（最後のキーのコマまで）だけをきれいに送る（送るボタンは「14秒まで送る」）。 -->
 <!-- TOP RUN PORTAL v538 | 2026-12-13 | Parent v537。Rules v533・受付係 v3 のまま。Android で「Decoder error」（元の動画の読み解きが途中で止まる）→ 変換・確認とも、端末の部品（ハードウェア）で止まったらソフトでの読み解きに切り替えて自動でやり直す。止まったコマの位置を記録に残す（以前は「closed codec」という二次的な表示しか出なかった）。速さ：(1)「軽め」でも元がもともと軽い動画（H.264・1080p以下・約6.5Mbps以下）は作り直さずにそのまま送る。(2) 作り直していない動画の確認は、並び・長さ・音声の照合＋最初と最後の約2秒の再生（全部のコマの再生はしない）。(3) 試し変換を約2.5秒分→約1.5秒分に。 -->
@@ -7701,7 +7706,7 @@ html[data-portal-personal-color="clear"]{--tcp-tint:#111}
         <div class="portalPanelHead"><small>ACCOUNT / DEVICE</small><b>他の端末で同じマイページを使う</b></div>
         <span class="portalPanelAction">本人引継ぎコードを発行 ›</span>
       </button>
-    <div class="portalVersionPill" aria-label="バージョン"><b>v540</b></div>
+    <div class="portalVersionPill" aria-label="バージョン"><b>v545</b></div>
   </div>
 </div>
 
@@ -7995,7 +8000,7 @@ html[data-portal-personal-color="clear"]{--tcp-tint:#111}
       </div>
     </details>
     </section>
-    <div class="portalVersionPill" aria-label="バージョン"><b>v540</b></div>
+    <div class="portalVersionPill" aria-label="バージョン"><b>v545</b></div>
   </div>
 </div>
 
@@ -23798,6 +23803,18 @@ if(!/^[A-Za-z0-9_-]{6,100}$/.test(target?.id||'')||!e||!metric||!goal)
       // v400: Rules v374 に chatImageQuota がないため書かない（書くと参加者の写真が全部断られていた）。1日の枚数は端末で数える。
       await dbMod.update(ref(''),u);
     };
+    // v545: くっきりした写真の本体は受付係（Cloud Storage）に置く。Firebase には見本と一覧（日時と残す日数 d）だけ書く。
+    gate.chatImagePutV545=async(id,thumb,days)=>{
+      if(!gate.canSendChat()||auth.currentUser?.uid!==gate.uid)throw Error('本人認証・利用承認が必要です');
+      if(!/^i[A-Za-z0-9_]{8,60}$/.test(String(id||'')))throw Error('画像IDが不正です');
+      const pre='data:image/jpeg;base64,';
+      if(typeof thumb!=='string'||!thumb.startsWith(pre)||thumb.length>90000)throw Error('見本の画像が大きすぎます');
+      const at=Date.now(),d=Math.max(1,Math.min(400,Math.round(Number(days)||90)));
+      const u={};
+      u['chatImageThumbs/'+id]={uid:gate.uid,at,data:thumb};
+      u['chatImageIndex/'+id]={uid:gate.uid,at,d};
+      await dbMod.update(ref(''),u);
+    };
     // v370: 今日送った写真の枚数（Firebaseの記録）。日付が違えば0。
     gate.chatImageQuotaGet=async()=>{
       if(!gate.uid||auth.currentUser?.uid!==gate.uid)return 0;
@@ -23815,8 +23832,10 @@ if(!/^[A-Za-z0-9_-]{6,100}$/.test(target?.id||'')||!e||!metric||!goal)
     gate.chatImageCleanup=async(days)=>{
       if(gate.role!=='developer'||!gate.roleVerified||auth.currentUser?.uid!==gate.uid)return 0;
       const cut=Date.now()-Math.max(1,Number(days)||30)*86400000;
-      const snap=await dbMod.get(dbMod.query(ref('chatImageIndex'),dbMod.orderByChild('at'),dbMod.endAt(cut),dbMod.limitToFirst(50)));
-      const ids=Object.keys(snap.val()||{}).filter(x=>/^i[A-Za-z0-9_]{8,60}$/.test(x));
+      const snap=await dbMod.get(dbMod.query(ref('chatImageIndex'),dbMod.orderByChild('at'),dbMod.endAt(cut),dbMod.limitToFirst(200)));
+      // v545: 残す日数（d）が付いた写真（くっきり写真＝90日公開）は、その日数が過ぎるまで見本を消さない
+      const all=snap.val()||{},now=Date.now();
+      const ids=Object.keys(all).filter(x=>/^i[A-Za-z0-9_]{8,60}$/.test(x)).filter(x=>{const d=Number(all[x]&&all[x].d)||0;return !(d>0&&Number(all[x].at)+d*86400000>now);}).slice(0,50);
       for(const id of ids){
         await Promise.allSettled([dbMod.remove(ref('chatImages/'+id)),dbMod.remove(ref('chatImageThumbs/'+id))]);
         await dbMod.remove(ref('chatImageIndex/'+id)).catch(()=>{});
@@ -30462,6 +30481,8 @@ window.__trFilePickStart=function(input){
   const LIMIT=10,PER_MSG=5,FULL_MAX=1600,FULL_BYTES=250*1024,THUMB_MAX=640,KEEP_DAYS=30; // v240: 見本を320→640pxに（くっきり表示）
   const ID_RE=/^i[A-Za-z0-9_]{8,60}$/;
   const PLACE=/^📷 写真( ?\d+枚)?$/;
+  // v545: くっきり写真（本体は受付係）。id -> {m:受付係のID, e:公開の終わり}
+  const HQ_LONG=2560,HQ_DAYS=90;const photoM=new Map(),archived=new Set();
   const say=(t,m)=>{try{window.showActionFeedback?window.showActionFeedback(t,m):alert(t+'\n'+m);}catch(_){}};
   let dbp=null;
   function idb(){if(dbp)return dbp;dbp=new Promise(res=>{try{const r=indexedDB.open('trChatImg',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch(_){res(null);}});return dbp;}
@@ -30473,6 +30494,12 @@ window.__trFilePickStart=function(input){
     if(mem.has(k))return Promise.resolve(mem.get(k));
     if(inflight.has(k))return inflight.get(k);
     const p=(async()=>{
+
+      // v545: くっきり写真の本体は、受付係から見るためのアドレスを受け取る（スマホの中には残さない）
+      const pm=kind==='full'?photoM.get(String(id)):null;
+      if(pm&&window.__trMediaUrlV545){let u=null;try{u=await window.__trMediaUrlV545(pm.m);}catch(e){u=null;}
+        if(u&&u.archived){archived.add(String(id));u='';}
+        inflight.delete(k);return u&&u.url?u.url:(u===''?'':null);}
       let v=await cget(k);
       if(!v){try{v=/^q/.test(String(id))?await g()?.noticeImageGet?.(id,kind):await g()?.chatImageGet?.(id,kind);}catch(e){v=null;}if(v)cput(k,v);} // v482: q…＝お知らせの画像
       if(v!==null&&v!==undefined)mem.set(k,v);
@@ -30486,7 +30513,9 @@ window.__trFilePickStart=function(input){
     const raw=m&&m.images;
     if(raw&&typeof raw==='object')arr=(Array.isArray(raw)?raw:Object.keys(raw).sort().map(k=>raw[k]));
     if(!arr.length&&m&&m.image)arr=[m.image];
-    return arr.filter(x=>x&&ID_RE.test(String(x.id||''))).slice(0,PER_MSG);
+    arr=arr.filter(x=>x&&ID_RE.test(String(x.id||''))).slice(0,PER_MSG);
+    arr.forEach(x=>{if(x.m&&/^m[A-Za-z0-9_-]{10,30}$/.test(String(x.m)))photoM.set(String(x.id),{m:String(x.m),e:Number(x.e)||0});});
+    return arr;
   }
   const imgOnly=new Set();
   window.__trChatThumbV531=id=>ID_RE.test(String(id||''))?load(id,'thumb').then(v=>v?blobUrl('thumb:'+id,v):(v===''?'':null)):Promise.resolve(null); // v531: 検索結果の見本（見えたものだけ）
@@ -30532,7 +30561,7 @@ window.__trFilePickStart=function(input){
     if(mem.has(k)&&mem.get(k)){put(el,k,mem.get(k));return;}
     load(id,'thumb').then(v=>{
       if(v){put(el,k,v);}
-      else if(v===''){el.classList.add('trImgGone');el.textContent='写真は保存期間（'+KEEP_DAYS+'日）を過ぎたため削除されました';}
+      else if(v===''){el.classList.add('trImgGone');const pm=photoM.get(String(id));el.textContent=pm?'写真の公開期間（'+HQ_DAYS+'日）が終わりました（保存されています）':'写真は保存期間（'+KEEP_DAYS+'日）を過ぎたため削除されました';}
       else{const n=(tries.get(id)||0)+1;tries.set(id,n);if(n<2)el.dataset.trFilled='';}
     });
   }
@@ -30558,7 +30587,7 @@ window.__trFilePickStart=function(input){
     function show(){
       const id=ids[i];const t=mem.get('thumb:'+id);img.src=t||'';full='';reset();
       note.textContent=(ids.length>1?(i+1)+' / '+ids.length+'　':'')+'読み込み中…';
-      load(id,'full').then(f=>{if(!v.isConnected||ids[i]!==id)return;if(f){img.src=f;full=f;}note.textContent=(ids.length>1?(i+1)+' / '+ids.length:'')+(f?'':(f===''?'　写真は削除されました':'　読み込めませんでした'));});
+      load(id,'full').then(f=>{if(!v.isConnected||ids[i]!==id)return;if(f){img.src=f;full=f;}note.textContent=(ids.length>1?(i+1)+' / '+ids.length:'')+(f?'':(f===''?(archived.has(String(id))?'　公開期間が終わりました（保存されています）':'　写真は削除されました'):'　読み込めませんでした'));});
     }
     const go=d=>{i=(i+d+ids.length)%ids.length;wideOff();show();};
     // v459: 細長い画像は「横幅で読む」（画面の幅いっぱいに出して、上下に指でスクロール）。拡大の倍率に頼らないので、iPhoneでも崩れず、文字を読める。
@@ -30646,7 +30675,7 @@ window.__trFilePickStart=function(input){
   function hookTake(){
     const X=window.__trChatExtras;if(!X||X.__v233)return !!X;
     const o=X.take.bind(X);
-    X.take=function(k,text){const out=o(k,text)||{};if(pending&&pending.k===k){out.image=pending.images[0];out.images=pending.images;pending=null;}return out;};
+    X.take=function(k,text){const out=o(k,text)||{};if(pending&&pending.k===k){const f0=pending.images[0];out.image={id:f0.id,w:f0.w,h:f0.h};/* v545: 古い版のための1枚目には m・e を入れない（Rules） */out.images=pending.images;pending=null;}return out;};
     X.__v233=true;return true;
   }
   // v249: 大きな写真を丸ごと展開しない（iPhoneのメモリ不足で読み込み直されるのを防ぐ）。<img>で読み、必要な大きさだけ描く。
@@ -30666,6 +30695,12 @@ window.__trFilePickStart=function(input){
     const s=Math.min(1,Math.sqrt(area/Math.max(1,sw*sh)),TALL_LONG/Math.max(sw,sh,1));const w=Math.max(1,Math.round(sw*s)),h=Math.max(1,Math.round(sh*s));
     const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(src,0,0,w,h);return c;
   }
+  // v545: 長い辺を max にそろえる（元より大きくはしない）
+  function drawLong(src,max){
+    const sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height;
+    const s=Math.min(1,max/Math.max(sw,sh,1));const w=Math.max(1,Math.round(sw*s)),h=Math.max(1,Math.round(sh*s));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(src,0,0,w,h);return c;
+  }
   function draw(src,max){
     const sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height;
     // v400: 細長い画像は長辺ではなく総画素数で縮める（幅が細くなりすぎて読めないのを防ぐ）。長辺は4096pxまで。
@@ -30676,7 +30711,10 @@ window.__trFilePickStart=function(input){
     // v249: 元の写真から描くのは1回だけ。小さくするときは描いた画像から縮める（元の大きな写真を何度も描かない）。
     const src=await decode(file);
     const sw0=src.naturalWidth||src.width||1,sh0=src.naturalHeight||src.height||1,tall=Math.max(sw0,sh0)/Math.max(1,Math.min(sw0,sh0))>=TALL_RATIO;
-    let c;try{c=tall?drawTall(src,TALL_AREA):draw(src,FULL_MAX);}finally{release(src);}
+    let c,hqc=null;try{c=tall?drawTall(src,TALL_AREA):draw(src,FULL_MAX);
+      // v545: くっきり版（長い辺2560px。細長い画像は900万画素まで）。元の写真から1回だけ描く
+      try{if(window.__trMediaUploadV545)hqc=tall?drawTall(src,TALL_AREA):drawLong(src,HQ_LONG);}catch(_){hqc=null;}
+    }finally{release(src);}
     const fits=tall?(d=>d.length*0.75<=TALL_BYTES&&d.length<=815000):(d=>d.length*0.75<=FULL_BYTES&&d.length<=355000);
     let full='';
     for(let i=0;i<7;i++){
@@ -30687,7 +30725,10 @@ window.__trFilePickStart=function(input){
     if(!fits(full)||full.indexOf('data:image/jpeg;base64,')!==0)throw Error('画像を小さくできませんでした');
     let thumb='';for(const [mx,q] of [[THUMB_MAX,0.72],[THUMB_MAX,0.6],[520,0.6],[400,0.55]]){thumb=draw(c,mx).toDataURL('image/jpeg',q);if(thumb.length<=85000)break;}
     const w=c.width,h=c.height;
-    return {full,thumb,w,h};
+    let hq=null;
+    if(hqc){for(const q of [0.86,0.8,0.72]){try{hq=await new Promise(r=>hqc.toBlob(r,'image/jpeg',q));}catch(_){hq=null;}if(hq&&hq.size<=2.2*1024*1024)break;}
+      if(hq&&hq.size>7.5*1024*1024)hq=null;hqc.width=hqc.height=1;}
+    return {full,thumb,w,h,hq};
   }
   const today=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
   const countKey=()=>'trChatImgCount_'+(g()?.uid||'')+'_'+today();
@@ -30730,9 +30771,21 @@ window.__trFilePickStart=function(input){
       const images=[];
       for(const r of list){
         const id='i'+Date.now()+'_'+Math.random().toString(36).slice(2,12).replace(/[^A-Za-z0-9]/g,'x');
-        await gate.chatImagePut(id,r.full,r.thumb,isDev()?0:used()+images.length+1); // v370: 今日の何枚目か（Rulesが上限10枚を確認）
-        mem.set('full:'+id,r.full);mem.set('thumb:'+id,r.thumb);cput('full:'+id,r.full);cput('thumb:'+id,r.thumb);
-        images.push({id,w:r.w,h:r.h});
+        // v545: くっきり版を受付係に送る。うまくいかなければ今までの方法（Firebase・250KB）で送る（送れないことはないように）
+        let hqm=null;
+        if(r.hq&&window.__trMediaUploadV545&&gate.chatImagePutV545){
+          try{hqm=await window.__trMediaUploadV545({kind:'photo',size:r.hq.size,place:ctx==='room'?'room:'+roomId:'common'},r.hq);}catch(e){console.warn('[TOP RUN v545] 写真をくっきりで送れなかったので今までの方法で送る',String(e?.message||e).slice(0,80));hqm=null;}
+        }
+        if(hqm){
+          await gate.chatImagePutV545(id,r.thumb,HQ_DAYS);
+          mem.set('thumb:'+id,r.thumb);cput('thumb:'+id,r.thumb);
+          photoM.set(id,{m:hqm.id,e:hqm.expiresAt});
+          images.push({id,w:r.w,h:r.h,m:hqm.id,e:hqm.expiresAt||Date.now()+HQ_DAYS*86400e3});
+        }else{
+          await gate.chatImagePut(id,r.full,r.thumb,isDev()?0:used()+images.length+1); // v370: 今日の何枚目か（Rulesが上限10枚を確認）
+          mem.set('full:'+id,r.full);mem.set('thumb:'+id,r.thumb);cput('full:'+id,r.full);cput('thumb:'+id,r.thumb);
+          images.push({id,w:r.w,h:r.h});
+        }
       }
       pending={k:ctx==='room'?'room:'+roomId:'common',images};
       const text=caption||('📷 写真'+(images.length>1?' '+images.length+'枚':''));
@@ -41364,6 +41417,26 @@ textarea.trMdIn{min-height:44px}
 .trMdBlock li{margin:3px 0}
 .trMdBtns.trMdOne{grid-template-columns:1fr}
 .trMdL[hidden],.trMdModes[hidden],.trMdCare[hidden],.trMdNote[hidden],.trMdBtns [hidden]{display:none!important}
+/* v541: 進みが止まったときの知らせ */
+#trMdProg .trMdStall{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff3cd;border:1.5px solid #c9a417}
+#trMdProg .trMdStall[hidden]{display:none}
+#trMdProg .trMdStall p{margin:0 0 7px;font-size:13.5px;font-weight:800;line-height:1.5;color:#3a2f06}
+#trMdProg .trMdStall button{margin-right:6px}
+a.trMdA{text-decoration:none!important;color:inherit}
+.trMdV a.trMdA{color:#fff!important}
+.trMdF a.trMdA{color:#3a2f06!important}
+body.portalChatIsolated > #trMdSave{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.trMdSvBar{display:block;height:8px;margin-top:8px;border-radius:5px;background:rgba(0,0,0,.12);overflow:hidden}
+.trMdSvBar i{display:block;height:100%;width:0;background:#c9a417;transition:width .3s}
+.trMdSvLine{font-size:15px!important;font-weight:800;color:#1f2422!important}
+/* v544: 2回目に開いたときの保存のすすめ（再生画面の上） */
+#trMdRe{position:absolute;left:12px;right:12px;top:64px;z-index:6;background:#f1e6b4;color:#22261f;border:1.5px solid #d4b12c;border-radius:14px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35);line-height:1.5;text-align:left}
+#trMdRe b{display:block;font-size:16px;font-weight:900}
+#trMdRe p{margin:4px 0 0;font-size:14px;font-weight:800}
+#trMdRe div{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:10px}
+#trMdRe button{min-height:46px!important;border-radius:11px!important;font-size:15px!important;font-weight:900!important;font-family:inherit;padding:0 6px!important;white-space:nowrap}
+#trMdRe button[data-r="go"]{background:#fff!important;color:#22261f!important;border:1.5px solid #b89a22!important}
+#trMdRe button[data-r="save"]{background:#e2c339!important;color:#1d2219!important;border:1.5px solid #d4b12c!important}
 </style>
 <script id="v533-trmedia">
 /* TOP RUN MEDIA v1 — スマホの中だけで動画を投稿用のMP4にする（外部サービス・AIは使わない）
@@ -41654,6 +41727,23 @@ async function encoderCandidates(tw,th,vbps,fps){
   if(!list.length)throw Error('この端末ではH.264に変換できません');
   return list;
 }
+// v4: たくさんのサンプルの中身を、ファイルの先頭から順に8MBずつ読んで写す（返す順は samples と同じ）
+async function loadData(file,samples,onProgress,signal){
+  const idx=samples.map((s,i)=>i).sort((x,y)=>samples[x].off-samples[y].off);
+  const out=new Array(samples.length);const W=8*1024*1024;let k=0;const total=idx.length||1;
+  while(k<idx.length){
+    if(signal&&signal.aborted)throw Error('取り消しました');
+    const start=samples[idx[k]].off;let end=start;let j=k;
+    while(j<idx.length&&samples[idx[j]].off+samples[idx[j]].size-start<=W){end=Math.max(end,samples[idx[j]].off+samples[idx[j]].size);j++;}
+    if(j===k){const s=samples[idx[k]];out[idx[k]]=await readAt(file,s.off,s.size);k++;continue;} // 8MBより大きい1つ
+    const buf=await readAt(file,start,end-start);
+    if(buf.length!==end-start)throw Error('元の動画を最後まで読み取れませんでした');
+    for(let m=k;m<j;m++){const s=samples[idx[m]];out[idx[m]]=buf.slice(s.off-start,s.off-start+s.size);}
+    k=j;onProgress&&onProgress(Math.min(0.99,k/total));
+    await new Promise(r=>setTimeout(r,0));
+  }
+  return out;
+}
 async function readSamples(file,samples,from,to){
   // 近い位置のサンプルはまとめて読む（最大8MB）
   let i=from;const out=[];
@@ -41724,11 +41814,15 @@ async function encodeRange(info,p,cfg,count,onProgress,signal,log,limitBytes,wat
 async function convert(info,opt,onProgress,signal){
   const p=plan(info,opt);const log=opt.log||(()=>{});log('変換の方法 '+p.mode+(p.tw?' '+p.tw+'x'+p.th+' '+Math.round(p.vbps/1000)+'kbps':'')+' 元'+Math.round(info.fps)+'コマ/秒');
   const v=info.video,a=info.audio;
-  const audio=a?{...a,video:false,stsd:cleanAudioStsd(a),samples:a.samples.map(s=>({dts:s.dts,cts:s.cts,size:s.size,key:true,blob:info.file.slice(s.off,s.off+s.size)}))}:null;
+  // v4: 元のファイルの切れ端を何千個もつないだ Blob は、Android で読み出しが止まる（返事が来ない）ことがある。
+  //     そのため中身は先頭から順に大きく読んで、この端末のメモリに写してから並べる（切れ端の Blob は作らない）。
   if(p.mode==='copy'){
+    const both=v.samples.concat(a?a.samples:[]);
+    const data=await loadData(info.file,both,onProgress,signal);
+    const audio=a?{...a,video:false,stsd:cleanAudioStsd(a),samples:a.samples.map((s,i)=>({dts:s.dts,cts:s.cts,size:s.size,key:true,data:data[v.samples.length+i]}))}:null;
     // 元にマイナスのずれ（iPhone）があれば、まとめてずらして編集リストで打ち消す（表示の時刻は元のまま）
     let neg=0;for(const s of v.samples)neg=Math.max(neg,s.dts-s.cts);
-    const video={...v,video:true,stsd:v.stsdRaw,shift:neg,samples:v.samples.map(s=>({dts:s.dts,cts:s.cts+neg,size:s.size,key:s.key,blob:info.file.slice(s.off,s.off+s.size)}))};
+    const video={...v,video:true,stsd:v.stsdRaw,shift:neg,samples:v.samples.map((s,i)=>({dts:s.dts,cts:s.cts+neg,size:s.size,key:s.key,data:data[i]}))};
     onProgress&&onProgress(1);
     return {blob:mux({movieTimescale:info.movieTimescale,video,audio}),plan:p};
   }
@@ -41787,6 +41881,8 @@ async function convert(info,opt,onProgress,signal){
   }
   if(!res)throw Error('この端末では、動画を目標の容量に収められませんでした');
   const {out,desc,usToCts}=res;
+  const adata=a?await loadData(info.file,a.samples,null,signal):[];
+  const audio=a?{...a,video:false,stsd:cleanAudioStsd(a),samples:a.samples.map((s,i)=>({dts:s.dts,cts:s.cts,size:s.size,key:true,data:adata[i]}))}:null;
   if(out.length!==N){log('本番でコマが減った '+out.length+'/'+N);throw Error('変換でコマが減ってしまいました（'+out.length+'/'+N+'）');}
   const pts=out.map(o=>{const c=usToCts.get(o.us);return c!==undefined?c:Math.round(o.us*ts/1e6);});
   const fin=orderSamples(out.map((o,i)=>({pts:pts[i],key:o.key,data:o.data})));
@@ -42149,13 +42245,13 @@ function cardHtml(m,x){
       '<span class="trMdPlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>'+
       (x.d?'<span class="trMdDur">'+fmtClock(x.d)+'</span>':'')+'</span>'+
       '<span class="trMdInfo"><b>'+esc(main)+'</b><small>'+sub+'</small>'+warn+'</span>'+
-      '<span class="trMdBar"><span class="trMdA" role="button" tabindex="0" data-mda="play">▶ 再生</span><span class="trMdA" role="button" tabindex="0" data-mda="save">保存</span>'+edit+'</span></span>';
+      '<span class="trMdBar"><span class="trMdA" role="button" tabindex="0" data-mda="play">▶ 再生</span><a class="trMdA" target="_blank" rel="noopener" data-mda="save">保存</a>'+edit+'</span></span>';
   }
   const ft=FT[String(x.x||'')]||['FILE','#59615e'];
   return '<span class="trMd trMdF"'+data+'>'+
     '<span class="trMdRow"><span class="trMdIc" style="background:'+ft[1]+'">'+ft[0]+'</span>'+
     '<span class="trMdInfo"><b>'+esc(main)+'</b><small>'+sub+'</small>'+warn+'</span></span>'+
-    '<span class="trMdBar"><span class="trMdA" role="button" tabindex="0" data-mda="open">開く</span><span class="trMdA" role="button" tabindex="0" data-mda="save">保存</span>'+edit+'</span></span>';
+    '<span class="trMdBar"><a class="trMdA" target="_blank" rel="noopener" data-mda="open">開く</a><a class="trMdA" target="_blank" rel="noopener" data-mda="save">保存</a>'+edit+'</span></span>';
 }
 function hookDecor(){
   const D=window.__trChatDecor;if(!D||D.__v535)return !!D;
@@ -42223,19 +42319,33 @@ function linkSheet(url,label){
 async function act(card,a){
   const id=card.dataset.md,title=card.dataset.mdt||'',name=card.dataset.mdn||'',kind=card.dataset.mdk;
   if(a==='title'){editTitle(card);return;}
-  // 先に窓を開いておく（待っている間に開くとスマホが止めることがあるため）
-  let w=null;if(a!=='play'){try{w=window.open('','_blank');}catch(_){w=null;}}
-  else{try{window.TRViewer?.prepare?.(title||name);}catch(_){}} // v536: 押した瞬間に再生画面を開いて全画面にする
+  {const old=document.getElementById('trMdRe');if(old)old.remove();}
+  if(a==='play'&&!card.__mdGo){
+    // v544: 同じ動画を2回目に開いたら、保存をすすめる（数はこのスマホの中だけで数える）。選ぶまでは本体を読まない
+    const n=viewCount(id);
+    if(n>=1){
+      try{window.TRViewer?.prepare?.(title||name);}catch(_){}
+      rewatchAsk(card,n+1);return;
+    }
+  }
+  card.__mdGo=false;
+  if(a==='play')viewAdd(id);
+  // v543: 空の窓を先に開くと iPhone では「about:blank」のまま止まる。開く・保存は札を受け取ってリンクにしておく（下の linkFill）。
+  //   まだリンクになっていない時だけここに来る：札を受け取って、押せるボタンを出す。
+  let w=null;
+  if(a==='play'){try{window.TRViewer?.prepare?.(title||name);}catch(_){}} // v536: 押した瞬間に再生画面を開いて全画面にする
   card.classList.add('trMdBusy');
   try{
-    const t=await api('/api/media/ticket',{id});
+    // v543: 同じ札（同じアドレス）を使い回すと、すぐ見直したときはスマホに残っている分を使えて通信が減る
+    const l=links.get(id);
+    const t=(a==='play'&&l&&Date.now()-l.at<LINK_MS)?{ok:true,url:l.url}:await api('/api/media/ticket',{id});
     if(!t.ok){if(w)try{w.close();}catch(_){}
       if(a==='play')try{window.TRViewer?.close();}catch(_){}
       if(t.archived||/削除|公開期間/.test(t.error||'')){card.classList.add('trMdGoneNow');}
       say(a==='play'?'再生できません':'開けません',t.error||'もう一度お試しください。');return;}
     if(a==='play'){if(window.TRViewer)window.TRViewer.open(t.url,title||name,Number(card.dataset.mdf)||30);return;}
+    links.set(id,{url:t.url,at:Date.now()});linkApply(card);
     const url=a==='save'?t.url+'&dl='+encodeURIComponent(title||name||'toprun'):t.url;
-    if(w&&!w.closed){try{w.location.href=url;return;}catch(_){}}
     linkSheet(url,a==='save'?'保存する':'開く');
   }catch(e){if(w)try{w.close();}catch(_){}if(a==='play')try{window.TRViewer?.close();}catch(_){}say('うまくいきませんでした',String(e?.message||e));}
   finally{card.classList.remove('trMdBusy');}
@@ -42243,9 +42353,87 @@ async function act(card,a){
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('.trMd [data-mda]');if(!b)return;
   const card=b.closest('.trMd');if(!card||card.classList.contains('trMdGone'))return;
+  // v543: iPhone の動画の「保存」：リンクで開くと「ファイル」にしか入らない（写真に入らない）。スマホに読み込んでから「写真に保存」の画面を出す
+  if(b.dataset.mda==='save'&&card.dataset.mdk==='v'&&IOS&&navigator.canShare){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();void iosSave(card);return;}
+  // v543: すでに札の付いたリンクなら、そのまま開く（ブラウザに任せる）
+  if(b.tagName==='A'&&b.getAttribute('href')){e.stopPropagation();e.stopImmediatePropagation();return;}
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   void act(card,b.dataset.mda);
 },true);
+// ---------- v544: 同じ動画を何回見たか（このスマホの中だけ。最大300件） ----------
+const VIEWK='trMdViewsV544';
+function viewsGet(){try{return JSON.parse(localStorage.getItem(VIEWK)||'{}')||{};}catch(_){return {};}}
+function viewCount(id){return Number(viewsGet()[id]||0);}
+function viewAdd(id){try{const v=viewsGet();const n=(Number(v[id])||0)+1;delete v[id];v[id]=Math.min(99,n);const ks=Object.keys(v);if(ks.length>300)ks.slice(0,ks.length-300).forEach(k=>delete v[k]);localStorage.setItem(VIEWK,JSON.stringify(v));}catch(_){}}
+function rewatchAsk(card,nth){
+  const st=document.getElementById('trvStage');if(!st)return;
+  let d=$('trMdRe');if(d)d.remove();
+  d=document.createElement('div');d.id='trMdRe';
+  d.innerHTML='<b>この動画は前にも見ています（'+nth+'回目）</b><p>何度も見るなら、スマホに保存すると通信を使わずに見られます。</p><div><button type="button" data-r="go">このまま見る</button><button type="button" data-r="save">スマホに保存</button></div>';
+  st.appendChild(d);
+  const m=document.getElementById('trvMsg');if(m)m.hidden=true;
+  d.addEventListener('click',e=>{const r=e.target.closest('[data-r]')?.dataset.r;if(!r)return;
+    d.remove();
+    if(r==='go'){card.__mdGo=true;void act(card,'play');return;}
+    try{window.TRViewer?.close();}catch(_){}
+    if(IOS&&navigator.canShare){void iosSave(card);return;}
+    const l=links.get(card.dataset.md),nm=card.dataset.mdt||card.dataset.mdn||'toprun';
+    if(l&&Date.now()-l.at<LINK_MS){const a=document.createElement('a');a.href=l.url+'&dl='+encodeURIComponent(nm);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
+    else void act(card,'save');
+  });
+}
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function iosSave(card){
+  const id=card.dataset.md,nm=(card.dataset.mdt||card.dataset.mdn||'toprun').replace(/\.(mov|mp4|m4v)$/i,'').replace(/[\\/:*?"<>|]/g,'_').slice(0,60)||'toprun';
+  let s=$('trMdSave');if(s)s.remove();
+  s=document.createElement('div');s.id='trMdSave';s.className='trMdOverlay';
+  s.innerHTML='<div class="trMdSheet trMdSmall"><b class="trMdH">動画をスマホに保存</b><p class="trMdNote trMdSvLine">スマホに読み込んでいます…</p><span class="trMdSvBar"><i></i></span>'+
+    '<p class="trMdNote trMdSvHelp" hidden>次の画面で「<b>ビデオを保存</b>」を選ぶと、写真アプリに入ります。</p>'+
+    '<div class="trMdBtns"><button type="button" data-a="no">やめる</button><button type="button" class="trMdOk" data-a="ok" disabled>写真に保存する</button></div></div>';
+  document.body.appendChild(s);
+  const q=c=>s.querySelector(c),ac=new AbortController();let file=null;
+  s.addEventListener('click',async e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+    if(a==='no'){ac.abort();s.remove();return;}
+    if(a==='ok'&&file){try{await navigator.share({files:[file]});s.remove();}catch(x){if(x&&x.name==='AbortError')return;q('.trMdSvLine').textContent='保存の画面を出せませんでした：'+String(x&&x.message||x).slice(0,80);}}});
+  try{
+    const l=links.get(id);const t=(l&&Date.now()-l.at<LINK_MS)?{ok:true,url:l.url}:await api('/api/media/ticket',{id});
+    if(!t.ok){q('.trMdSvLine').textContent=t.error||'保存できません';return;}
+    const r=await fetch(t.url,{signal:ac.signal});if(!r.ok)throw Error('受け取れませんでした（'+r.status+'）');
+    const total=Number(r.headers.get('Content-Length'))||0,rd=r.body.getReader(),parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
+      q('.trMdSvLine').textContent='スマホに読み込んでいます '+(total?Math.round(got/total*100)+'%':fmtMB(got));q('.trMdSvBar i').style.width=(total?Math.round(got/total*100):50)+'%';}
+    file=new File(parts,nm+'.mp4',{type:'video/mp4'});
+    if(!navigator.canShare({files:[file]}))throw Error('この端末では写真に保存できません');
+    q('.trMdSvLine').textContent='読み込みました（'+fmtMB(file.size)+'）';q('.trMdSvBar i').style.width='100%';
+    q('.trMdSvHelp').hidden=false;q('[data-a="ok"]').disabled=false;
+  }catch(x){if(ac.signal.aborted)return;q('.trMdSvLine').textContent='保存できませんでした：'+String(x&&x.message||x).slice(0,80);}
+}
+// ---------- v543: 開く・保存を、押してすぐ開けるリンクにしておく ----------
+// 画面に出たカードの分だけ、見るための札（3時間有効）を受け取ってリンクにする。本体は押すまで読まない。
+const links=new Map(); // mediaId -> {url,at}
+const LINK_MS=2.5*3600e3;
+function linkApply(card){
+  const id=card.dataset.md,l=links.get(id);if(!l||Date.now()-l.at>LINK_MS)return false;
+  const nm=card.dataset.mdt||card.dataset.mdn||'toprun';
+  card.querySelectorAll('a[data-mda]').forEach(a=>{a.href=a.dataset.mda==='save'?l.url+'&dl='+encodeURIComponent(nm):l.url;});
+  card.dataset.mdl='1';return true;
+}
+const linkWait=new Set();let linkT=null;
+const lio=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){lio.unobserve(e.target);linkWant(e.target);}},{rootMargin:'300px 0px'}):null;
+function linkWant(card){if(linkApply(card))return;linkWait.add(card);clearTimeout(linkT);linkT=setTimeout(linkFlush,150);}
+async function linkFlush(){
+  const cards=[...linkWait].filter(c=>c.isConnected);linkWait.clear();
+  const ids=[...new Set(cards.map(c=>c.dataset.md))].slice(0,40);if(!ids.length)return;
+  try{const r=await api('/api/media/tickets',{ids});
+    if(r.ok&&r.urls){const now=Date.now();for(const id of ids)if(r.urls[id])links.set(id,{url:r.urls[id],at:now});}
+  }catch(_){}
+  cards.forEach(c=>{if(c.isConnected)linkApply(c);});
+}
+function scanLinks(){
+  document.querySelectorAll('.trMd:not(.trMdGone)[data-md]:not([data-mdo2])').forEach(c=>{c.dataset.mdo2='1';if(!c.querySelector('a[data-mda]'))return;if(lio)lio.observe(c);else linkWant(c);});
+}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1&&(n.matches?.('.trMd')||n.querySelector?.('.trMd'))){scanLinks();return;}}}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(()=>{document.querySelectorAll('.trMd[data-mdl]').forEach(c=>{const l=links.get(c.dataset.md);if(!l||Date.now()-l.at>LINK_MS){c.removeAttribute('data-mdl');c.querySelectorAll('a[data-mda]').forEach(a=>a.removeAttribute('href'));linkWant(c);}});},60000);
 // カードの上の長押し・タップでメッセージのメニューが開かないようにする（操作は上のボタンで）
 ['pointerdown','touchstart','mousedown','contextmenu'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('.trMd [data-mda]'))e.stopPropagation();},{capture:true,passive:true}));
 
@@ -42424,13 +42612,15 @@ function progShow(title,steps){
   el.innerHTML='<div class="trMdPHead"><b></b><button type="button" data-p="cancel">取消</button></div>'+
     '<div class="trMdSteps">'+steps.map((t,i)=>'<span data-s="'+i+'">'+'①②③④'[i]+' '+esc(t)+'</span>').join('')+'</div>'+
     '<small class="trMdPLine"></small><span class="trMdPBar"><i></i></span>'+
+    '<div class="trMdStall" hidden><p>進みが止まっています。動画がスマホに全部入っていない（ネット上にある）か、電波が弱い可能性があります。</p><button type="button" data-p="cancel2">取消</button><button type="button" data-p="copy">記録をコピー</button></div>'+
     '<div class="trMdPAct" hidden><button type="button" data-p="light" hidden>軽めで送り直す</button><button type="button" data-p="retry">もう一度送る</button><button type="button" data-p="copy">記録をコピー</button><button type="button" data-p="close">閉じる</button></div>';
   el.querySelector('b').textContent=title;el.hidden=false;place();return el;
 }
-const stepT={i:-1,at:0};
+const stepT={i:-1,at:0,last:0};
 function progStep(i,line,ratio){
   const el=$('trMdProg');if(!el)return;
   if(stepT.i!==i){stepT.i=i;stepT.at=Date.now();}
+  stepT.last=Date.now();const st=el.querySelector('.trMdStall');if(st)st.hidden=true;
   el.querySelectorAll('.trMdSteps span').forEach(sp=>{const k=Number(sp.dataset.s);sp.className=k<i?'done':k===i?'now':'';});
   const r=Math.max(0,Math.min(1,ratio||0)),el2=Date.now()-stepT.at;
   let eta='';if(r>0.04&&r<0.995&&el2>2500){const left=el2*(1-r)/r/1000;eta=left<60?'　残り約'+Math.max(5,Math.round(left/5)*5)+'秒':'　残り約'+Math.round(left/60)+'分';}
@@ -42443,7 +42633,7 @@ function progEnd(state,line,opts){
   el.querySelector('.trMdPLine').textContent=line;
   el.querySelector('.trMdPBar i').style.width=state==='done'?'100%':'0%';
   if(state==='done')el.querySelectorAll('.trMdSteps span').forEach(sp=>sp.className='done');
-  el.querySelector('[data-p="cancel"]').hidden=true;
+  el.querySelector('[data-p="cancel"]').hidden=true;{const st=el.querySelector('.trMdStall');if(st)st.hidden=true;}stepT.last=0;
   el.querySelector('.trMdPAct').hidden=state!=='fail';
   el.querySelector('[data-p="light"]').hidden=!(opts&&opts.light);
   el.querySelector('[data-p="retry"]').hidden=!!(opts&&opts.noRetry);
@@ -42457,11 +42647,15 @@ function place(){
   const bottom=inp?Math.max(10,Math.round(window.innerHeight-top+10)):96;
   el.style.bottom=bottom+'px';
 }
-setInterval(place,700);window.addEventListener('resize',place);
+setInterval(place,700);
+// v541: 一定の時間進まなければ知らせる（送信中は1回の送りに時間がかかるので長めに待つ）
+setInterval(()=>{const el=$('trMdProg');if(!el||el.hidden||!busy||!stepT.last)return;
+  const lim=/送信/.test(el.querySelector('.trMdPLine')?.textContent||'')?45000:20000;
+  if(Date.now()-stepT.last>lim){const st=el.querySelector('.trMdStall');if(st&&st.hidden)st.hidden=false;}},1000);window.addEventListener('resize',place);
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('#trMdProg [data-p]');if(!b)return;
   const a=b.dataset.p;
-  if(a==='cancel'&&prog?.abort){prog.abort.abort();}
+  if((a==='cancel'||a==='cancel2')&&prog?.abort){prog.abort.abort();}
   if(a==='close'){$('trMdProg').hidden=true;prog=null;}
   if(a==='retry'&&prog?.job&&!busy){void run(prog.job);}
   if(a==='light'&&prog?.job&&!busy){const j=prog.job;j.mode='l';j.res=null;j.fin=null;j.up=null;void run(j);}
@@ -42481,13 +42675,19 @@ function runCheck(){
 async function run(job){
   const {ctx,rid,file,kind,info}=job;
   busy=true;const abort=new AbortController();prog={job,abort};
-  const t0=Date.now(),log=[];const L=m=>{log.push(Math.round((Date.now()-t0)/100)/10+'s '+m);};
-  L('v540 '+navigator.userAgent.slice(0,140));
+  // v541: 記録は書くたびに残す（固まって最後まで行かなくても、あとで「記録をコピー」で見られるように）
+  const t0=Date.now(),log=[];const L=m=>{log.push(Math.round((Date.now()-t0)/100)/10+'s '+m);try{localStorage.setItem(LOGK,log.join('\n').slice(-6000));}catch(_){}};
+  L('v542 '+navigator.userAgent.slice(0,140));
   L((kind==='v'?'動画 ':'ファイル ')+file.name+' '+file.size+'B'+(info?' '+info.codec+' '+info.width+'x'+info.height+' '+info.duration.toFixed(2)+'s '+info.video.samples.length+'コマ'+(info.cut?' 元のファイルが途中まで（'+info.cut.full.toFixed(2)+'s中'+info.cut.keep.toFixed(2)+'sまで）':''):''));
   const pl=kind==='v'?job.plans[job.mode].p:null;
   const steps=kind==='v'?[pl.mode==='copy'?'読み込み':'変換','確認','送信']:['確認','送信'];
   progShow(job.title||file.name,steps);
-  let wake=null;try{wake=await navigator.wakeLock?.request('screen');}catch(_){}
+  progStep(0,'① 準備中…',null);
+  // v541: 取消を押したら、何を待っていても必ずすぐ止める
+  const stopP=new Promise((_,rej)=>abort.signal.addEventListener('abort',()=>rej(Error('取り消しました')),{once:true}));stopP.catch(()=>{});
+  const race=p=>Promise.race([p,stopP]);
+  let wake=null;try{wake=await race(Promise.race([navigator.wakeLock?navigator.wakeLock.request('screen'):Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),1500))]));}catch(_){}
+  L('準備OK');
   runMark({at:Date.now(),kind,name:file.name});
   try{const r=JSON.parse(window.__trPickGet?.()||'null');if(r){r.stage='work';r.at=Date.now();window.__trPickSet(JSON.stringify(r));}}catch(_){}
   const placeName=ctx==='room'?'room:'+rid:'common';
@@ -42500,27 +42700,29 @@ async function run(job){
       if(!job.fin){
         // ① 変換（または読み込み）
         if(pl.mode==='copy'){
-          const res=await T.convert(info,opt,null,abort.signal);
-          job.fin=await T.finalize(res.blob,r=>progStep(0,'① 元の動画を読み込み中',r),abort.signal);
+          L('① 読み込み');progStep(0,'① 元の動画を読み込み中',0);
+          const res=await race(T.convert(info,opt,r=>progStep(0,'① 元の動画を読み込み中',r*0.9),abort.signal));
+          L('① 仕上げ');
+          job.fin=await race(T.finalize(res.blob,r=>progStep(0,'① 元の動画を読み込み中',0.9+r*0.1),abort.signal));
         }else{
           progStep(0,'① この端末に合う設定を確かめています…',null);
-          const res=await T.convert(info,opt,r=>progStep(0,'① 変換中',r*0.97),abort.signal);
-          job.fin=await T.finalize(res.blob,r=>progStep(0,'① 変換中',0.97+r*0.03),abort.signal);
+          const res=await race(T.convert(info,opt,r=>progStep(0,'① 変換中',r*0.97),abort.signal));
+          job.fin=await race(T.finalize(res.blob,r=>progStep(0,'① 変換中',0.97+r*0.03),abort.signal));
         }
         L('① 完了 '+job.fin.blob.size+'B');
         if(job.fin.blob.size>VIDEO_MAX)throw Object.assign(Error('上限（150MB）を超えました。短く切るか「軽め」で送ってください。'),{light:job.mode!=='l'});
         // ② 確認：全部のコマを実際に再生（デコード）できるか、長さ・コマの数・音声が元と同じか
-        const v=await T.verify(job.fin.blob,info,r=>progStep(1,pl.mode==='copy'?'② 並び・長さ・再生を確認中':'② 最後まで再生できるか確認中',r),abort.signal,{quick:pl.mode==='copy',log:L});
+        const v=await race(T.verify(job.fin.blob,info,r=>progStep(1,pl.mode==='copy'?'② 並び・長さ・再生を確認中':'② 最後まで再生できるか確認中',r),abort.signal,{quick:pl.mode==='copy',log:L}));
         L('② 確認 '+JSON.stringify(v));
         if(!v.ok){const fin=job.fin;job.fin=null;void fin;throw Object.assign(Error('作った動画に問題が見つかったため、送信していません（'+v.reason+'）'),{light:job.mode!=='l',noRetry:true});}
       }
       const out=job.fin.blob;
       let th=job.thumbId||'';
       if(!th){progStep(2,'③ 送信の準備中',0);
-        try{const tb=job.thumbBlob||await withTimeout(T.thumbnail(info),15000);if(tb&&tb.size){const u=await upload({kind:'thumb',size:tb.size,place:placeName},tb,()=>{},abort.signal);th=u.id;job.thumbId=th;}}catch(e){if(abort.signal.aborted)throw e;L('見本なし '+String(e?.message||e));}}
+        L('③ 見本');try{const tb=job.thumbBlob||await race(withTimeout(T.thumbnail(info),15000));if(tb&&tb.size){const u=await race(withTimeout(upload({kind:'thumb',size:tb.size,place:placeName},tb,()=>{},abort.signal),30000));th=u.id;job.thumbId=th;}}catch(e){if(abort.signal.aborted)throw e;L('見本なし '+String(e?.message||e));}}
       if(!job.up){
         const [W,H]=info.__wh||[info.width,info.height];
-        job.up=await upload({kind:'video',size:out.size,name:file.name,title:job.title,durationMs:Math.round(info.duration*1000),w:W,h:H,place:placeName},out,r=>progStep(2,'③ 送信中（'+fmtMB(out.size)+'）',r),abort.signal,job.fin.crc32c);
+        L('③ 送信');job.up=await race(upload({kind:'video',size:out.size,name:file.name,title:job.title,durationMs:Math.round(info.duration*1000),w:W,h:H,place:placeName},out,r=>progStep(2,'③ 送信中（'+fmtMB(out.size)+'）',r),abort.signal,job.fin.crc32c));
         L('③ 送信 完了');
       }
       if(th)api('/api/media/thumb',{id:job.up.id,thumb:th}).catch(()=>{});
@@ -42530,8 +42732,8 @@ async function run(job){
       const fps=Math.round((Number(info.fps)||0)*100)/100;if(fps>0&&fps<=240)media.f=fps;
     }else{
       const ext=extOf(file.name);
-      if(!job.crc)job.crc=await window.TRMedia.crc32cOf(file,r=>progStep(0,'① 確認中',r),abort.signal);
-      if(!job.up)job.up=await upload({kind:'file',ext,size:file.size,name:file.name,title:job.title,place:placeName},file,r=>progStep(1,'② 送信中（'+fmtMB(file.size)+'）',r),abort.signal,job.crc);
+      L('① 確認');if(!job.crc)job.crc=await race(window.TRMedia.crc32cOf(file,r=>progStep(0,'① 確認中',r),abort.signal));
+      L('② 送信');if(!job.up)job.up=await race(upload({kind:'file',ext,size:file.size,name:file.name,title:job.title,place:placeName},file,r=>progStep(1,'② 送信中（'+fmtMB(file.size)+'）',r),abort.signal,job.crc));
       media={k:'f',id:job.up.id,n:String(file.name||'file').slice(0,120),s:file.size,x:ext,e:job.up.expiresAt||Date.now()+FILE_DAYS*86400e3};
     }
     if(job.title)media.t=job.title;
@@ -42540,7 +42742,7 @@ async function run(job){
     const text=(((kind==='v'?'🎬 動画：':'📎 ファイル：')+(job.title||file.name)).replace(/\s+/g,' ').slice(0,100)+(job.comment?'\n'+job.comment:'')).slice(0,1000);
     pendingMedia={k:ctx==='room'?'room:'+rid:'common',media};
     const x=g();
-    if(ctx==='room')await x.roomSend(rid,text);else await x.sendChat(text);
+    L('チャットに載せる');if(abort.signal.aborted)throw Error('取り消しました');if(ctx==='room')await x.roomSend(rid,text);else await x.sendChat(text);
     pendingMedia=null;
     const input=$(ctx==='room'?'trRoomInput':'portalChatInput');
     if(input&&job.draft&&String(input.value||'').trim()===job.draft){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}
@@ -42560,7 +42762,20 @@ async function run(job){
   }
 }
 
-function tick(){hookDecor();hookTake();addItems();scanThumbs();}
+// ---------- v545: 写真（くっきり版）用の入口。写真の送信・表示の部品から使う ----------
+window.__trMediaUploadV545=async(meta,blob)=>{
+  const crc=window.TRMedia?await window.TRMedia.crc32cOf(blob):'';
+  return upload(meta,blob,()=>{},null,crc);
+};
+window.__trMediaUrlV545=async(m)=>{
+  const l=links.get(m);if(l&&Date.now()-l.at<LINK_MS)return {url:l.url};
+  const t=await api('/api/media/ticket',{id:m});
+  if(t.ok){links.set(m,{url:t.url,at:Date.now()});return {url:t.url};}
+  if(t.archived||/公開期間/.test(t.error||''))return {archived:true};
+  if(/削除/.test(t.error||''))return '';
+  return null;
+};
+function tick(){hookDecor();hookTake();addItems();scanThumbs();scanLinks();}
 tick();
 let n=0;const iv=setInterval(()=>{tick();if(++n>120)clearInterval(iv);},1000);
 new MutationObserver(()=>addItems()).observe(document.body,{childList:true});
