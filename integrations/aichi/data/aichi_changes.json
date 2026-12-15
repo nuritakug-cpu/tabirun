@@ -5,6 +5,28 @@
       "eventId": "78665c7aa2eee89794c6",
       "name": "EKIDENフェスティバル in 刈谷",
       "document": {
+        "kind": "エントリー",
+        "label": "エントリー",
+        "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_en.zip"
+      },
+      "at": "2026-12-15T19:04:37+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "78665c7aa2eee89794c6",
+      "name": "EKIDENフェスティバル in 刈谷",
+      "document": {
+        "kind": "エントリー",
+        "label": "エントリー",
+        "url": "https://athleticfamily.jaaf.or.jp/"
+      },
+      "at": "2026-12-15T19:04:37+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "78665c7aa2eee89794c6",
+      "name": "EKIDENフェスティバル in 刈谷",
+      "document": {
         "kind": "要項",
         "label": "要項",
         "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_guide.pdf"
@@ -503,5 +525,5 @@
       "at": "2026-11-10T08:01:33+09:00"
     }
   ],
-  "checkedAt": "2026-12-14T16:51:37+09:00"
+  "checkedAt": "2026-12-15T19:04:37+09:00"
 }

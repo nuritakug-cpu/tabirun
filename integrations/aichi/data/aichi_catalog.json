@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-14T16:51:37+09:00",
+  "checkedAt": "2026-12-15T19:04:37+09:00",
   "fiscalYear": 2026,
   "sources": {
     "aichi": "https://www.aichi-rk.jp/01nittei.htm",
@@ -12,22 +12,22 @@
     "aichi": {
       "ok": true,
       "events": 19,
-      "at": "2026-12-14T16:51:37+09:00"
+      "at": "2026-12-15T19:04:37+09:00"
     },
     "nagoya": {
       "ok": true,
       "events": 9,
-      "at": "2026-12-14T16:51:37+09:00"
+      "at": "2026-12-15T19:04:37+09:00"
     },
     "owari": {
       "ok": true,
       "events": 14,
-      "at": "2026-12-14T16:51:37+09:00"
+      "at": "2026-12-15T19:04:37+09:00"
     },
     "nishimikawa": {
       "ok": true,
       "events": 17,
-      "at": "2026-12-14T16:51:37+09:00"
+      "at": "2026-12-15T19:04:37+09:00"
     }
   },
   "events": [
@@ -2632,6 +2632,16 @@
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_guide.pdf"
         },
         {
+          "kind": "エントリー",
+          "label": "エントリー",
+          "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_en.zip"
+        },
+        {
+          "kind": "エントリー",
+          "label": "エントリー",
+          "url": "https://athleticfamily.jaaf.or.jp/"
+        },
+        {
           "kind": "注意事項",
           "label": "注意事項",
           "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_coursemap.pdf"
@@ -2722,7 +2732,8 @@
     "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_en.pdf": "4f33a233cf4bfd3c361b553f4c96b8938910c850797c4996eedc5212e0a2aa52",
     "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0110_ragunaekiden_note.pdf": "b835c5c092f9875661b78ef59caaa10b86ce74b82c80114c561c5c8ca8042dc7",
     "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_guide.pdf": "6fb3ad024f385631c099d7f1a2a0c5cbb2cbc984324506dff892ff63347f9c65",
-    "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_coursemap.pdf": "cb5980ffa181c5f7d8f77172def5750afd9f981c688b4eda6fc0276061b8b906"
+    "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_coursemap.pdf": "cb5980ffa181c5f7d8f77172def5750afd9f981c688b4eda6fc0276061b8b906",
+    "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_en.zip": "68701d1373ff69bf66aab61e12ee5d136efab62ca86097286baa0d9878e36431"
   },
   "errors": []
 }
