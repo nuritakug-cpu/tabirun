@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-15T19:04:37+09:00",
+  "checkedAt": "2026-12-16T14:56:07+09:00",
   "fiscalYear": 2026,
   "sources": {
     "aichi": "https://www.aichi-rk.jp/01nittei.htm",
@@ -12,22 +12,22 @@
     "aichi": {
       "ok": true,
       "events": 19,
-      "at": "2026-12-15T19:04:37+09:00"
+      "at": "2026-12-16T14:56:07+09:00"
     },
     "nagoya": {
       "ok": true,
       "events": 9,
-      "at": "2026-12-15T19:04:37+09:00"
+      "at": "2026-12-16T14:56:07+09:00"
     },
     "owari": {
       "ok": true,
       "events": 14,
-      "at": "2026-12-15T19:04:37+09:00"
+      "at": "2026-12-16T14:56:07+09:00"
     },
     "nishimikawa": {
       "ok": true,
       "events": 17,
-      "at": "2026-12-15T19:04:37+09:00"
+      "at": "2026-12-16T14:56:07+09:00"
     }
   },
   "events": [
