@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-22T09:32:43+09:00",
+  "checkedAt": "2026-12-22T22:57:58+09:00",
   "fiscalYear": 2026,
   "sources": {
     "aichi": "https://www.aichi-rk.jp/01nittei.htm",
@@ -12,22 +12,22 @@
     "aichi": {
       "ok": true,
       "events": 19,
-      "at": "2026-12-22T09:32:43+09:00"
+      "at": "2026-12-22T22:57:58+09:00"
     },
     "nagoya": {
       "ok": true,
       "events": 9,
-      "at": "2026-12-22T09:32:43+09:00"
+      "at": "2026-12-22T22:57:58+09:00"
     },
     "owari": {
       "ok": true,
       "events": 15,
-      "at": "2026-12-22T09:32:43+09:00"
+      "at": "2026-12-22T22:57:58+09:00"
     },
     "nishimikawa": {
       "ok": true,
-      "events": 17,
-      "at": "2026-12-22T09:32:43+09:00"
+      "events": 18,
+      "at": "2026-12-22T22:57:58+09:00"
     }
   },
   "events": [
@@ -2671,6 +2671,29 @@
         }
       ],
       "listingState": "active"
+    },
+    {
+      "id": "a08d9f1f30f5e187e159",
+      "name": "令和8年度西三河強化普及練習会",
+      "dates": [
+        "2027-01-30"
+      ],
+      "venue": "岡崎",
+      "source": "nishimikawa",
+      "sourceUrl": "https://www.aichi-rk.jp/01_03nittei.htm",
+      "documents": [
+        {
+          "kind": "要項",
+          "label": "要項",
+          "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0130_r8nishimikawakyokafukyu_guide.pdf"
+        },
+        {
+          "kind": "エントリー",
+          "label": "エントリー",
+          "url": "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0130_r8nishimikawakyokafukyu_en.zip"
+        }
+      ],
+      "listingState": "active"
     }
   ],
   "documentHashes": {
@@ -2758,7 +2781,9 @@
     "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_coursemap.pdf": "cb5980ffa181c5f7d8f77172def5750afd9f981c688b4eda6fc0276061b8b906",
     "https://www.aichi-rk.jp/photo/2026/aichi/2027_0130_ekidenfestival_en.zip": "68701d1373ff69bf66aab61e12ee5d136efab62ca86097286baa0d9878e36431",
     "https://www.aichi-rk.jp/photo/2026/owari/2027_0109_r8-2owaririkujokyoshitsu_guide.pdf": "7715be21ccac186cf5c9d340623191a7b70b87d435dce37fed64850c7800db5d",
-    "https://www.aichi-rk.jp/photo/2026/owari/2027_0109_r8-2owaririkujokyoshitsu_en.xlsx": "d4d5c09593d00e399448b033e2d3bb380a5cc33332e4a1f01391213ff77e3d38"
+    "https://www.aichi-rk.jp/photo/2026/owari/2027_0109_r8-2owaririkujokyoshitsu_en.xlsx": "d4d5c09593d00e399448b033e2d3bb380a5cc33332e4a1f01391213ff77e3d38",
+    "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0130_r8nishimikawakyokafukyu_guide.pdf": "1fdb2f190d2ee3170a6c778c72832878a688542c0ba796795678ed2587bbba21",
+    "https://www.aichi-rk.jp/photo/2026/nishimikawa/2027_0130_r8nishimikawakyokafukyu_en.zip": "928978df5917c7e2de153d52517533eae3d1d2a02aa7d9a92324784cd066368d"
   },
   "errors": []
 }
