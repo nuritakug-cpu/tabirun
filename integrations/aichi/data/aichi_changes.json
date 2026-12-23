@@ -1,6 +1,39 @@
 {
   "changes": [
     {
+      "type": "document_added",
+      "eventId": "77da6bd7f069fdb61e6c",
+      "name": "第58回新春競歩競技会",
+      "document": {
+        "kind": "注意事項",
+        "label": "注意事項",
+        "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0104_58shinsyunkyouho_note.pdf"
+      },
+      "at": "2026-12-23T22:45:23+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "77da6bd7f069fdb61e6c",
+      "name": "第58回新春競歩競技会",
+      "document": {
+        "kind": "タイムテーブル",
+        "label": "タイムテーブル",
+        "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0104_58shinsyunkyouho_time.pdf"
+      },
+      "at": "2026-12-23T22:45:23+09:00"
+    },
+    {
+      "type": "document_added",
+      "eventId": "77da6bd7f069fdb61e6c",
+      "name": "第58回新春競歩競技会",
+      "document": {
+        "kind": "スタート・受付",
+        "label": "スタート・受付",
+        "url": "https://www.aichi-rk.jp/photo/2026/aichi/2027_0104_58shinsyunkyouho_start.pdf"
+      },
+      "at": "2026-12-23T22:45:23+09:00"
+    },
+    {
       "type": "new_event",
       "eventId": "a08d9f1f30f5e187e159",
       "name": "令和8年度西三河強化普及練習会",
@@ -537,5 +570,5 @@
       "at": "2026-11-10T08:01:33+09:00"
     }
   ],
-  "checkedAt": "2026-12-23T14:58:28+09:00"
+  "checkedAt": "2026-12-23T22:45:23+09:00"
 }
